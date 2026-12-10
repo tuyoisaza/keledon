@@ -13,6 +13,9 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm install
 COPY . .
+ARG RAILWAY_GIT_COMMIT_SHA
+ARG PHDK_BUILD_VERSION=5.0.0
+RUN RAILWAY_GIT_COMMIT_SHA="$RAILWAY_GIT_COMMIT_SHA" PHDK_BUILD_VERSION="$PHDK_BUILD_VERSION" node scripts/write-build-info.cjs
 RUN npx prisma@5.22.0 generate && \
     npx tsc -p tsconfig.mvp.json
 RUN npm install --omit=dev
@@ -24,6 +27,7 @@ RUN mkdir -p /app/models && \
     curl -L https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip -o /tmp/vosk-en.zip && \
     unzip -q /tmp/vosk-en.zip -d /app/models && \
     rm /tmp/vosk-en.zip
+COPY --from=builder /app/build-info.json ./build-info.json
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/src/listening-sessions/vosk.worker.js ./dist/listening-sessions/vosk.worker.js
 COPY --from=builder /app/node_modules ./node_modules

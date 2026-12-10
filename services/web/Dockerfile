@@ -12,7 +12,9 @@ RUN rm -f tsconfig.json tsconfig.node.json tsconfig.app.json
 ARG VITE_API_URL=
 ENV VITE_API_URL=
 ENV VITE_API_URL=$VITE_API_URL
-RUN npx vite build
+COPY phdk-standards/VERSION ./.phdk-version
+ARG RAILWAY_GIT_COMMIT_SHA
+RUN RAILWAY_GIT_COMMIT_SHA="$RAILWAY_GIT_COMMIT_SHA" npx vite build
 
 FROM nginx:alpine
 RUN apk add --no-cache ca-certificates
