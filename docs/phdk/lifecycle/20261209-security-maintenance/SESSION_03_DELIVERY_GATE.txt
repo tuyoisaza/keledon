@@ -1,0 +1,3 @@
+PASS: remote origin/main SHA=37440eb75e18f136fbd3d3c4d69ca397f2a5bc08 VERSION=5.10.0
+Claim: delivery; declared coverage only, not a security certification.
+Note: PR merge/reviews and product acceptance must also be independently verified.
