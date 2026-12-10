@@ -1,5 +1,26 @@
+## Bounded test execution (v3.4.0)
+
+Use the existing milestone's technical gate to run one bounded hermetic local test profile per `PHDK_TEST_AUTOMATION_STANDARD.md` where configured and necessary; do not add a new workstream or many review loops for automated test cases. Keep concrete failures and untested UAT risks distinct from delivery evidence. Explicit-only UAT remains independent.
+
+## ULEDS incident-to-development governance (v4.2.1)
+
+The current owner may explicitly select a `PHDK_HEAL_STANDARD.md` proposal based on `PHDK_ULEDS_STANDARD.md` and `PHDK_DEVELOPMENT_LEDGER_STANDARD.md` evidence. Only **approved** and dependency-ready changes become PHDK milestones; `PHDK_CONTINUOUS_IMPROVEMENT_STANDARD.md` support messages, raw errors and unapproved proposals never grant work/merge/deployment/UAT authority. Preserve WIP-one stop-loss, active goal scope, privacy/RBAC and source-specific feasibility; no background incident-to-Auto queue or paid infrastructure.
+
 # PHDK PMO Standard
 
+## Delivery-first WIP control (v3.3.0)
+
+Apply `PHDK_DELIVERY_STOP_LOSS_STANDARD.md`: one dependency-ready value milestone active by default, with disjoint workers only inside it. Reuse current git/PR target evidence in carried delivery_watch. Publish each coherent, permitted-check-verified milestone PR/merge and read back target before opening the next. At FOCUS stop new fronts, at RECOVER integrate existing work, at STOP_LOSS publish only if safe or provide a precise preserved-state handoff. No new approval ceremony, unsafe merge or mandatory UAT.
+
+## Versioned project documents in PMO (v2.73.0)
+
+Use [PHDK_DOCUMENTATION_STANDARD.md](PHDK_DOCUMENTATION_STANDARD.md) and the active `docs/INDEX.md` baselines (or verified legacy root files) to assign workstreams. Record the exact intent/brief/plan/ADR versions each workstream consumes. A material design, scope or architecture decision creates/updates its governed versioned document and refreshes the index within the authorized milestone, without copying PMO's live coordination files into `docs/` or spinning off approval ceremonies. Reconcile worker outputs against the active baseline at integration.
+
+
+
+## Human-workday effort visibility (v2.75.0)
+
+After PMO confirms milestone/workstream dependencies, before executing the first implementation milestone, show an initial **PHDK Development ETA** panel using [PHDK_EFFORT_ESTIMATION_STANDARD.md](PHDK_EFFORT_ESTIMATION_STANDARD.md): baseline focused human workdays (8 h/day by default), confidence, work-weighted bar and remaining workdays. It is an **informational pause** only; continue authorized Auto/Force. Standalone PMO reports it once the portfolio is concrete. After meaningful verified milestones or non-overlapping functional slices, update `PMO_STATUS.md` / `PMO_PROGRESS_REPORT.md` and current-run `EFFORT_STATE.json`; preserve original estimate and report material increases. Wall-clock time alone never consumes work.
 
 ## Mandatory milestone execution and proportional project control
 
@@ -7,7 +28,11 @@ PMO applies `PHDK_PROJECT_MANAGEMENT_STANDARD.md` and executes the `MILESTONE_PL
 
 For each active milestone, maintain material status across governance, scope, schedule, finance, stakeholders, resources and risk, using proportional detail. PMO coordinates initiation/planning adjustments, execution, monitoring/control and closure as overlapping focus areas rather than rigid ceremony. Do not invent dates, budgets, owners, probabilities or approvals.
 
-Inside Auto/Auto Force, after all workstreams included in one milestone meet their definition of done and the milestone's required development evidence is satisfied through permitted non-UAT checks, PMO integrates that milestone and runs the milestone publication gate from `PHDK_PROJECT_MANAGEMENT_STANDARD.md`: relevant checks, current-main reconciliation, SemVer bump, version-prefixed commit, PR/merge to `main`, remote version/SHA verification, evidence update, then immediate execution of the next milestone. Full UAT requires a separate fresh explicit `PHDK uat` invocation; a milestone merge is development-delivery evidence, not behavioral acceptance. Auto/Auto Force keep Prep/UAT/Fix `DEFERRED — OWNER OPT-IN` and report `UAT NOT RUN`.
+Inside Auto/Auto Force, after all workstreams included in one milestone meet their definition of done and the milestone's required development evidence is satisfied through permitted non-UAT checks, PMO integrates that milestone and runs the milestone publication gate from `PHDK_PROJECT_MANAGEMENT_STANDARD.md`: relevant checks, current-main reconciliation, SemVer bump, version-prefixed commit, PR/merge to `main`, remote version/SHA verification, local main fast-forward and scoped safe branch/worktree retirement under PHDK_GIT_WORKSPACE_CLOSEOUT.md when a local checkout exists (or an explicit remote-only disposition), evidence update, then the next milestone from synchronized main. Full UAT requires a separate fresh explicit `PHDK uat` invocation; a milestone merge is development-delivery evidence, not behavioral acceptance. Auto/Auto Force keep Prep/UAT/Fix `DEFERRED — OWNER OPT-IN` and report `UAT NOT RUN`.
+
+## Post-integration Git hygiene (coordinator-owned)
+
+After each verified merged milestone the PMO coordinator—not individual workers—finishes `PHDK_GIT_WORKSPACE_CLOSEOUT.md`: safe local main fast-forward and retirement of only proven-integrated clean **local** branches/worktrees. GitHub remote branches remain untouched even when merged; record `REMOTE_BRANCH=RETAINED_BY_POLICY` / `ALREADY_ABSENT`. The first eligible local Auto/Force after adoption also performs a bounded historical **local** audit. Preserve open PRs, active branches and unknown data. Do not create extra workstreams or ask to delete remote branches as routine hygiene.
 
 ## Mandatory PMO control center and portfolio expansion
 
@@ -101,7 +126,7 @@ If no credible fronts are detected, ask which fronts the owner wants to advance 
 
 Do not activate proposed fronts without owner confirmation.
 
-Decomposing an already-authorized product goal into implementation workstreams requires no repeat approval. Complete missing code for its confirmed requirements in the same invocation, using sequential implementation when parallel workers are unnecessary or unavailable. Reserve confirmation for genuine new scope or a materially ambiguous portfolio.
+Decomposing an already-authorized product goal into implementation workstreams requires no repeat approval. Within the parent Auto session budget in `PHDK_AUTO_CONTINUITY.md`, complete missing code for its confirmed requirements, using sequential implementation when parallel workers are unnecessary or unavailable. Reserve confirmation for genuine new scope or a materially ambiguous portfolio.
 
 The confirmation establishes the PMO portfolio for this active conversation. When PMO is running as the discovery stage of a generic `PHDK auto` invocation, that confirmed portfolio becomes Auto's identified goal for the remainder of the lifecycle. It does not authorize unrelated future fronts.
 
@@ -298,7 +323,7 @@ Integration review must:
 4. Verify cross-workstream API/schema/data/navigation contracts.
 5. Resolve ordinary integration conflicts while preserving intended outcomes.
 6. Recheck requirement traceability across the combined candidate.
-7. Run applicable integrated source/static/typecheck/safe-build gates; do not run behavioral tests or acceptance in Auto.
+7. Run applicable integrated source/static/typecheck/safe-build gates and inspected hermetic local unit/contract tests; do not run live product/browser/provider tests or acceptance in Auto.
 8. Produce one coherent integrated candidate.
 9. Finalize project version/changelog according to repository standards.
 10. Record integration evidence in `PMO_STATUS.md`.
@@ -393,4 +418,4 @@ PMO completes when:
 - residual blockers/decisions are explicit;
 - no worker remains active.
 
-For standalone PMO, exit and stop after the requested portfolio outcome, reporting any unfinished work accurately. Inside Auto, return the integrated candidate and immediately continue applicable SEO/AEO, non-UAT Check/remediation and delivery; leave stages 45/50/60 `DEFERRED — OWNER OPT-IN`. A broad PMO goal does not replace explicit UAT authorization. Do not treat PMO coordination or Plan completion as completed product development, and do not invent a new portfolio.
+For standalone PMO, exit and stop after the requested portfolio outcome, reporting any unfinished work accurately. Inside Auto, return the integrated candidate, check the session boundary, then continue within the open session through applicable SEO/AEO, non-UAT Check/remediation and delivery; leave stages 45/50/60 `DEFERRED — OWNER OPT-IN`. A broad PMO goal does not replace explicit UAT authorization. Do not treat PMO coordination or Plan completion as completed product development, and do not invent a new portfolio.

@@ -2,6 +2,10 @@
 
 **Scope:** all products with existing, planned or plausible multi-tenancy; single-tenant products record NOT APPLICABLE to cross-tenant controls while retaining ordinary security/privacy duties. This standard is consulted during Capture, Plan, Auto/implementation, UAT Prep, UAT and Check. Read with `ADMIN_CONSOLE_STANDARD.md`, `DEVSECOPS.md` and `PHDK_PRODUCTION_VERIFICATION.md`.
 
+## ULEDS and tenant privacy (v4.2.1)
+
+`PHDK_ULEDS_STANDARD.md` events, `PHDK_CONTINUOUS_IMPROVEMENT_STANDARD.md` support tickets and `PHDK_DEVELOPMENT_LEDGER_STANDARD.md` history are scoped tenant/customer data, not unrestricted developer logs. Assign project/tenant/actor identity on the trusted server; enforce read/write/row/field RBAC, pseudonymization and retention, and protect event/ticket references. `PHDK_HEAL_STANDARD.md` may access only authorized redacted evidence; cross-project comparisons require separately approved aggregate-only data. Public 🤖 intake never exposes confidential tickets, tenant routes or private error traces. Missing deployed negative access tests remain UNVERIFIED until explicit UAT.
+
 ## 1. Outcome and decision authority
 
 Protect each tenant as an independent security boundary across all data and execution paths. A request authenticated to tenant A must not read, infer, update, delete, export, restore or trigger actions against tenant B's information. Encryption does not substitute for authorization or separation; "military-grade" is not a technical assurance level or certification.
@@ -57,6 +61,10 @@ Shared vs dedicated options must distinguish **logical isolation, administrative
 ### Encryption escalation decision
 
 Always protect tenant traffic and sensitive stored data/backups. For data requiring extra protection (e.g. high-impact personal/medical/financial fields, tenant-controlled secrets, contractual key segregation), assess authenticated field-level encryption (such as a supported AEAD implementation using AES-256-GCM), envelope encryption with KMS-managed key-encryption keys, key per tenant, separation of duties, key rotation/revocation and recoverability. These are **conditional** controls—not universal directives to encrypt every column or buy KMS. Account for search/indexing, accessibility, backup restore, key loss, audit and performance. Never implement encryption merely as a UI toggle; never store a key next to its protected data or expose plaintext in logs/AI prompts. Do not use reversible encryption for passwords.
+
+### Post-quantum coverage across tenant boundaries (v4.4.0)
+
+Apply [PHDK_CRYPTOGRAPHY_STANDARD.md](PHDK_CRYPTOGRAPHY_STANDARD.md) to applicable tenant-data transport, key protection and signatures. Base urgency on exposure and required confidentiality lifetime, including capture-now/decrypt-later risk. Implement supported compatible PQC within authorized scope at every identified relevant hop, and link one shared inventory/exception record from the tenant assessment. A verified edge connection neither proves origin/database coverage nor changes tenant authorization or isolation. Unknown provider support and scoped, expiring compatibility exceptions remain explicit; PQC does not require a new risk tier, dedicated database, per-tenant KMS purchase or automatic provider/key migration.
 
 ## 6. Lifecycle contract and decision gates
 

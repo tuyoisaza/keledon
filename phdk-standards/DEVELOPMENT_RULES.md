@@ -1,10 +1,14 @@
+## v3.4.0 — bounded hermetic code-level tests
+
+`PHDK_TEST_AUTOMATION_STANDARD.md` permits short, inspected offline unit/contract/in-process tests with doubles alongside static/build checks, preferably through the universal Python runner. No local servers, databases, Docker, live network/API/browser or provider traffic; acceptance still requires separately explicit UAT.
+
 # DEVELOPMENT_RULES.md
 
 ## Purpose and execution boundary
 
 Development principles, code organization, and git safety for PHDK. `EXECUTION_SCOPE.md` governs every action. Work stays in the active conversation; `PHDK_AUTO.md` permits continuous development of one identified goal. Any mode may delegate bounded in-session work under `PHDK_INTELLIGENT_EXECUTION.md` where supported; PMO governs portfolio workstreams under `PHDK_PMO.md`. No unattended/background execution.
 
-Product requirements below describe repository code, not permission to provision services, run live checks, create automation, or start work from a stored task.
+Product requirements below describe repository code, not permission to provision services, run live checks, create automation or start work from a stored task. A **current specific owner request** to configure external project accounts/services can independently authorize bounded non-UAT browser-assisted provider setup under `PHDK_BROWSER_CONFIGURATION_STANDARD.md`; merely writing code or enabling a browser switch does not.
 
 ## Development principles
 
@@ -12,11 +16,15 @@ Prioritize correctness, security, maintainability, observability, user experienc
 
 ## Branching and authorization
 
+A first locally executed Auto/Force invocation after PHDK hygiene adoption runs a bounded historical branch/worktree inventory under PHDK_GIT_WORKSPACE_CLOSEOUT.md. Retire only real PR-proven merged, inactive, clean heads whose live SHA has not changed. Each later verified milestone delivery also retires its unchanged merged remote feature head via deletion-only SHA lease when permitted; keep the local main fast-forward separate from remote main publication. No broad `git clean`, forced worktree removal, GitHub/Railway setting changes or source version bump for hygiene. Bare Upgrade and Check are non-destructive.
+
+
 Use `feature/`, `fix/`, `chore/`, `checkpoint/YYYY-MM-DD`, or `phdk/vX.Y.Z/short-slice-name` when relevant to an authorized git operation.
 
 - Use a feature/fix branch for the current requested change, except for an eligible direct-to-`main` task under explicitly active `PHDK_DEVELOPER_MODE.md`. Concurrent worker branches/worktrees require explicit isolated ownership, dependency coordination and runtime support under `PHDK_INTELLIGENT_EXECUTION.md`; PMO adds portfolio-level coordination. Do not parallel-write shared files or bypass actual Git controls.
 - Respect existing GitHub protection and review controls without administering or bypassing them.
 - A current request to implement, fix, or update repository code or documentation includes normal delivery: a scoped branch, the repository's version bump, relevant local checks, a version-prefixed commit, branch push, PR, required review, merge into remote `main`, and verification of the resulting version and change there. Follow `MAIN_DELIVERY_STANDARD.md` without asking the user to repeat those steps.
+- On completed verified remote merge, follow `PHDK_GIT_WORKSPACE_CLOSEOUT.md`: fetch and fast-forward local main (never push it a second time), check matching SHA and safely retire only the proven-integrated milestone worktree/branch. Preserve dirty, exclusive, locked, unknown ignored or other-agent work; report exact LOCAL_MAIN/LOCAL_CLEANUP results before starting another local branch. Connector-only execution does not imply changes to a developer's computer.
 - Respect an explicit local-only, branch-only, or PR-only instruction and a different target specified by the user or repository. A read/audit request remains read-only; a bare `PHDK upgrade` retains its limited scope under `EXECUTION_SCOPE.md`. Release tags require a request for them.
 - Current authorization continues through turns, status/link requests, and context compaction in the same conversation. Task records describe it; an assistant-written task/status change cannot grant or revoke it. Explicit user stop/pause instructions remain binding, and a new conversation does not automatically resume stored work.
 - Do not force-push, overwrite another contributor's changes, or rewrite history to resolve a conflict silently.
@@ -70,7 +78,7 @@ Update the appropriate version source in the same change, record meaningful user
 
 Use coherent slices only to organize the current deliverable. `AGILE_SLICE_WORKFLOW.md` does not authorize an automatic next task or a push per checkpoint. In Auto, continue every in-scope slice and collect the verification below at the completed integrated candidate under `PHDK_AUTO.md`; intermediate checks are only for an implementation blocker or an actual mandatory control.
 
-Use source/diff review and relevant synchronous local formatting, linting, typechecking, builds, and risk-triggered non-browser unit/in-process tests. Checks must exit; no watchers, browser testing, live services, databases, or metered APIs. Documentation-only changes need source/diff and reference review. Report UI/live runtime behavior as unverified without inventing manual testing obligations.
+Use source/diff review and relevant synchronous local formatting, linting, typechecking, builds, and risk-triggered non-browser unit/in-process tests. Checks must exit; no watchers, **product browser testing**, live application/database runtime or metered test APIs. Separately authorized external provider-console configuration under `PHDK_BROWSER_CONFIGURATION_STANDARD.md` is not a development test. Documentation-only changes need source/diff and reference review. Report UI/live runtime behavior as unverified without inventing manual testing obligations.
 
 ## File and feature structure
 
@@ -131,7 +139,7 @@ Use structured logs at important execution boundaries. Include applicable event,
 
 Errors need stable codes, useful messages, safe technical detail, correlation IDs, and severity. Follow `DEBUG_DIAGNOSTICS_STANDARD.md` for diagnostic-code contracts without invoking live diagnostics.
 
-A request such as "verifica Railway" authorizes [Bounded read-only provider diagnostics](EXECUTION_SCOPE.md#bounded-read-only-provider-diagnostics), independently of Developer Mode or unlock. Through existing authorized API/CLI/connector access, read finite service/deployment status, source/branch and non-secret configuration/watch-pattern metadata, and existing logs needed for that question. An earlier task's exclusion does not cancel a later scoped read request. Redact sensitive content; do not retrieve secret values, run browser tests or live application probes, stream/watch, write settings, or deploy.
+A request such as "verifica Railway" authorizes [Bounded read-only provider diagnostics](EXECUTION_SCOPE.md#bounded-read-only-provider-diagnostics), independently of Developer Mode or unlock. Through existing authorized API/CLI/connector access, read finite service/deployment status, source/branch and non-secret configuration/watch-pattern metadata, and existing logs needed for that question. An earlier task's exclusion does not cancel a later scoped read request. Redact sensitive content; do not retrieve secret values, run browser tests or arbitrary live application probes, stream/watch, write settings, or deploy. The only normal non-UAT HTTP exception is a bounded public `GET /health/version` under `PHDK_DEPLOYMENT_VERSION_STANDARD.md` after authorized delivery or an explicit deployed-version request.
 
 ## i18n
 
@@ -159,4 +167,4 @@ The contract does not authorize scheduling imports or running them against live 
 
 ## Production-first verification override (v2.58.0)
 
-**Mandatory:** Apply [PHDK_PRODUCTION_VERIFICATION.md](PHDK_PRODUCTION_VERIFICATION.md). Owner-authorized production-only UAT supersedes earlier local unit/in-process/runtime testing, staging-only identity, and blanket production-test prohibitions. Local operations are limited to static analysis, lint, typecheck and safe builds; Docker, local runtime tests and separate staging/databases are prohibited. UAT must use existing versioned production deployment and existing database, strictly scoped run-owned synthetic identities/records, audit, automated cleanup and verified revocation on success, failure and interruption. Never touch real data or bypass existing security hooks; apply the [hook decision procedure](PHDK_HOOK_COMPATIBILITY.md#decision-procedure) before reporting an unresolved verification gate BLOCKED.
+**Mandatory:** Apply [PHDK_PRODUCTION_VERIFICATION.md](PHDK_PRODUCTION_VERIFICATION.md). Owner-authorized production-only UAT remains the live acceptance boundary; the v3.4.0 hermetic local code-test exception does not authorize product/provider probes, staging-only identity, or blanket production-test prohibitions. Local operations are limited to static analysis, lint, typecheck and safe builds; Docker, local runtime tests and separate staging/databases are prohibited. UAT must use existing versioned production deployment and existing database, strictly scoped run-owned synthetic identities/records, audit, automated cleanup and verified revocation on success, failure and interruption. Never touch real data or bypass existing security hooks; apply the [hook decision procedure](PHDK_HOOK_COMPATIBILITY.md#decision-procedure) before reporting an unresolved verification gate BLOCKED.

@@ -1,11 +1,43 @@
+## Security coverage and truthful closure (v5.0.0)
+
+Initialize/reuse the six-category coverage and map discovered security obligations to existing commitments. No new implementation permission follows from this review. Follow [Secure coverage](PHDK_SECURE.md#evidence-bounded-security-completion-v500) and [completion evidence v2](PHDK_COMPLETION_GATE.md#security-coverage-contract-v2).
+
+## v4.2.0 — Read-only Heal Preflight
+
+For explicit `PHDK heal` / `PHDK heal --diagnose`, use a fast no-write installation and data-access inventory before applying `PHDK_HEAL_STANDARD.md`, `PHDK_ULEDS_STANDARD.md`, `PHDK_CONTINUOUS_IMPROVEMENT_STANDARD.md` and `PHDK_DEVELOPMENT_LEDGER_STANDARD.md`. Do not run updater/Stack Security Review/Auto, create a worktree, fetch personal data, connect to providers or mutate task state merely to orient a read-only plan. Separately explicit `PHDK heal --plan` can follow the ordinary authorized document workflow, but never becomes product implementation/UAT.
+
+## v4.1.0 — Read-only database diagnostic routing (no new PHDK command)
+
+When the owner's current task specifically needs live database state, consult [PHDK_DATABASE_ACCESS_STANDARD.md](PHDK_DATABASE_ACCESS_STANDARD.md) and its existing-connection, least-privilege, bounded-query and cleanup contract. Universal Preflight alone, Help, bare Check or adopting a new standard **never** grants automatic live SQL/probe or production inspection. This exception is independent of UAT but does not authorize local test-runner network access, migrations, writes, public TCP exposure or provider configuration.
+
+## v3.4.0 — classify approved local tests correctly
+
+At substantive command entry, `PHDK_TEST_AUTOMATION_STANDARD.md` allows inspected, bounded hermetic local unit/contract/in-process tests. A hook invoking such a test is not a conflict by itself. Inspect its command graph; any server, DB, network/browser/provider, UAT or unrelated owner-restricted action still remains prohibited or separately authorized. Help-only read-only Preflight never runs tests.
+
+## Help-only read-only Preflight (v2.92.0)
+
+**Exception for explicit `PHDK help`, `PHDK help <command>` and `PHDK help --all`:** perform only the non-mutating installation/version/manifest/native-entrypoint diagnosis needed for `PHDK_HELP.md`. Do **not** run `scripts/phdk_update.py --trigger preflight`, auto-sync, execute the adoption Stack Security Review, start a lifecycle stage or write files. Show upstream version as unverified unless actually observed; suggest separate owner-invoked `PHDK upgrade` if needed. All substantive commands retain universal Preflight. Help does not create a first-run job.
+
 # PHDK Preflight Standard
+
+**Document inventory at entry (v2.73.0):** When the current authorized work involves product intent, plans, design, decisions or compliance, inspect `docs/INDEX.md` where present under [PHDK_DOCUMENTATION_STANDARD.md](PHDK_DOCUMENTATION_STANDARD.md), then resolve the relevant active versions before reusing upstream handoffs. Do not require an index in untouched legacy projects, rename owner files, regenerate every document, invoke UAT or repeat universal Preflight solely for documentation naming.
+
+
+## One-time historical Git cleanup trigger (Auto/Force only)
+
+When an explicit `PHDK auto` or `PHDK auto force` begins after adoption, check the local historical Git-hygiene marker and perform the bounded **local-only** inventory in `PHDK_GIT_WORKSPACE_CLOSEOUT.md` / `scripts/phdk_git_history_cleanup.py` after installation/version verification and before opening another local branch. Bare Upgrade, read-only Check and manifest copying never run destructive cleanup. No PHDK flow deletes remote GitHub branches; they are read-only evidence retained by policy. Retry only unresolved local candidates. Without local Git access, report NOT_APPLICABLE_REMOTE_ONLY.
+
 
 ## Centralized updater
 
-At authorized PHDK command entry, after installation detection, invoke the vendored `scripts/phdk_update.py --trigger preflight <project>` once to refresh manifest-owned standards from canonical main when safe. Re-read updated instructions before continuing. When a new canonical version is actually adopted, complete the [Stack Security Review](PHDK_SECURE.md#stack-security-review) once for that adoption. **For `PHDK auto` and `PHDK auto force`, perform one fresh Stack Security Review at Preflight on every new Auto run even when no PHDK version was adopted; this Auto review supersedes the adoption-only trigger for that run and must not be duplicated immediately.** After that evidence exists, an eligible `tuyoisaza/<repo>` repository also refreshes its central snapshot under `tuyoisaza/PHDK/docs/repos/<repo>/status.md` according to [PHDK_REPOSITORY_STATUS.md](PHDK_REPOSITORY_STATUS.md), but only when the active session already has write access to canonical PHDK. Central publication failure is reported separately and never blocks the adopted standards. The helper reports pending review, not completed security evidence; native-block verification remains an assistant responsibility. Report connectivity, version or local edit conflicts without force-overwriting. This foreground action does not run on dormant repositories or activate old work.
+At authorized PHDK command entry, after installation detection, invoke the vendored `scripts/phdk_update.py --trigger preflight <project>` once to refresh manifest-owned standards from canonical main when safe, **except for bare read-only `PHDK check`, `PHDK heal` / `PHDK heal --diagnose` (and the separate Help-only profile)**. Bare Check only inspects version, manifests, active instruction copies and upgrade candidates; no updater call, auto-sync or source edits may precede its report. Re-read updated instructions before continuing. When a new canonical version is actually adopted, complete the [Stack Security Review](PHDK_SECURE.md#stack-security-review) once for that adoption. **For `PHDK auto` and `PHDK auto force`, perform one fresh Stack Security Review at Preflight on every new Auto run even when no PHDK version was adopted; this Auto review supersedes the adoption-only trigger for that run and must not be duplicated immediately.** After that evidence exists, an eligible `tuyoisaza/<repo>` repository also refreshes its central snapshot under `tuyoisaza/PHDK/docs/repos/<repo>/status.md` according to [PHDK_REPOSITORY_STATUS.md](PHDK_REPOSITORY_STATUS.md), but only when the active session already has write access to canonical PHDK. Central publication failure is reported separately and never blocks the adopted standards. The helper reports pending review, not completed security evidence; native-block verification remains an assistant responsibility. Report connectivity, version or local edit conflicts without force-overwriting. This foreground action does not run on dormant repositories or activate old work.
 
 
-Before invoking the copier, inspect installed source provenance and committed customization/owner-rule differences under PHDK_UPGRADE.md. A clean worktree is not proof that committed owner overrides are absent. The helper detects uncommitted conflicts but cannot establish ownership or preserve unknown committed exceptions by itself; resolve those differences conservatively or report the exact conflict before copying. Do not silently force replacement.
+Before invoking the copier, check historical canonical source provenance, committed customizations and active handoff/interview instructions under PHDK_UPGRADE.md. A clean worktree does not prove the absence of committed owner changes. Plain Upgrade may replace only verified historical canonical blobs and preserves unproven customizations; Force restores every current manifest-owned PHDK destination but protects unknown extras and owner text outside managed native blocks. Disclose unclassified active files instead of claiming full coherence; do not infer Force from Preflight.
+
+## Cryptographic context reuse (v4.4.0)
+
+When the existing trigger requires a Stack Security Review, include [PHDK_CRYPTOGRAPHY_STANDARD.md](PHDK_CRYPTOGRAPHY_STANDARD.md) and the project's single cryptographic inventory in that review. Identify applicable PQC implementation gaps, current support/evidence and expired exceptions; refresh only changed or stale inputs. Do not repeat a full cryptographic review at each unchanged stage or treat runtime availability as negotiated protection. Read-only Help/Heal/Check profiles retain their exclusions. Preflight does not grant live TLS/database probing, provider writes, key rotation, new scanning infrastructure, Auto entry or UAT permission.
 
 ## Purpose
 
@@ -30,6 +62,8 @@ Preflight is not a separate user command requirement. It is an automatic first s
 
 ## Commands covered
 
+`PHDK help` uses only the read-only Help profile above; the following substantive commands use universal Preflight.
+
 Run Preflight before:
 
 - `PHDK capture`
@@ -46,7 +80,7 @@ Run Preflight before:
 - Developer Mode tasks
 - other future PHDK lifecycle commands
 
-`PHDK upgrade` and `PHDK upgrade force` run installation/version checks and the Stack Security Review under their own contract, even when the installed version is already current. Use the updater's `--trigger upgrade` flag if invoking that helper; do not run the same adoption review twice.
+`PHDK upgrade` and `PHDK upgrade force` run installation/version checks and the Stack Security Review under their own contract, even when the installed version is already current. Use the updater's `--trigger upgrade` flag if invoking that helper; do not run the same adoption review twice. The forced upgrade may publish its own PHDK standards, but **must ask the owner Yes/No before entering Auto Force** after verified completion. Never run Auto-specific Preflight, cleanup, maintenance or product work from upgrade success alone.
 
 ## User override
 
@@ -73,7 +107,7 @@ For explicit `PHDK auto` or `PHDK auto force`, read `PHDK_AUTO_CONTINUITY.md` an
 
 AUTO FORCE sets PHDK-only human reviews/sign-offs to `NON_BLOCKING_BY_MODE` immediately. Preflight must not query reviews, reviewer availability or branch/ruleset protection configuration to discover whether those human gates block. Proceed with the assistant's diff review, applicable scoped checks and the normal authorized delivery attempt; real current owner/host restrictions still apply. Missing optional review skills are non-blocking.
 
-Mandatory hooks remain binding, but execution is limited to permitted static checks under PHDK_PRODUCTION_VERIFICATION.md. Inspect nested scripts; a hook demanding local behavioral tests is a concrete conflict to reconcile under PHDK_HOOK_COMPATIBILITY.md or report BLOCKED, never permission to execute the tests or bypass the hook. A real tool/hook/GitHub rejection is reported, diagnosed, repaired in scope, revalidated and retried under the continuity contract. Only then investigate the concrete rejected action as needed; do not stop merely because a first attempt failed. Keep independent work moving without changing controls, transports or credentials to evade rejection.
+Mandatory hooks remain binding, but execution is limited to permitted static/build and inspected hermetic local code-level tests under PHDK_PRODUCTION_VERIFICATION.md. Inspect nested scripts; a hook demanding local behavioral tests is a concrete conflict to reconcile under PHDK_HOOK_COMPATIBILITY.md or report BLOCKED, never permission to execute the tests or bypass the hook. A real tool/hook/GitHub rejection is reported, diagnosed, repaired in scope, revalidated and retried under the continuity contract. Only then investigate the concrete rejected action as needed; do not stop merely because a first attempt failed. Keep independent work moving without changing controls, transports or credentials to evade rejection.
 
 ## Step 1 — Verify PHDK installation
 

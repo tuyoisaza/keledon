@@ -1,7 +1,57 @@
+## Security coverage and truthful closure (v5.0.0)
+
+Carry every pending security evaluation/action into the active mandate and next action. A successful milestone publication does not erase it or justify COMPLETED. Follow [Secure coverage](PHDK_SECURE.md#evidence-bounded-security-completion-v500) and [completion evidence v2](PHDK_COMPLETION_GATE.md#security-coverage-contract-v2).
+
+## Universal test budget and carryover (v3.4.0)
+
+Use one bounded local profile from `PHDK_TEST_AUTOMATION_STANDARD.md` to verify a milestone without spending chat allowance re-running every case. Persist only the latest relevant report path, candidate SHA, actual failures/untested risks and necessary next fix in existing Auto state. Failed checks do not reset delivery_watch or justify an indefinite repair loop. Hermetic unit/contract tests are permitted locally; live application/browser/provider/UAT remains separately explicit-only.
+
 # Auto continuity and Auto Force
+
+## Delivery stop-loss across sessions (v3.3.0)
+
+Apply `PHDK_DELIVERY_STOP_LOSS_STANDARD.md` before new Auto/Force work and at handoff. Maintain `delivery_watch` within existing schema-v1 AUTO_STATE with real git/PR source, active milestones, product/PHDK file counts and cumulative foreground minutes without verified merge. The read-only advisor returns `FOCUS_DELIVERY`, `RECOVER_DELIVERY` or `DELIVERY_STOP_LOSS`: focus on completion, safely integrate existing code or end speculative allowance consumption with an exact preserved-code/branch/blocker handoff. New conversations, PHDK upgrades, commits and draft PRs do not reset the window. Missing fields are internal REPAIR_STATE; provider allowance is UNKNOWN unless observed.
+
+## Post-UAT Export Modules continuity (v2.91.0)
+
+Keep only material reusable observations in Auto's existing retrospective and preserve source revision in the normal delivery handoff. Do not scan modules or launch UAT on a session boundary. When the owner later explicitly starts UAT, its accepted revision controls a separate read-only post-UAT review under `PHDK_POST_UAT_EXPORT_STANDARD.md`; the stable review key prevents duplicate proposals. A historical state file never authorizes UAT, code publication, or resuming an export task.
+
+**Document context at resume (v2.73.0):** When reloading `AUTO_STATE.json`, resolve active versioned intent, brief, ADR and plan artifacts through `docs/INDEX.md` under [PHDK_DOCUMENTATION_STANDARD.md](PHDK_DOCUMENTATION_STANDARD.md). Store links/IDs and the observed revision in the existing state/handoff rather than copying entire documents or launching a new task. A stale/missing legacy index is a recoverable documentation gap, not a new permission or a reason to restart Capture.
+
+
+## Bounded work sessions
+
+One authorized goal may need several foreground conversations. At entry record a stable session identifier and start time in the existing run state. Preserve both through messages, compaction, worktree/worker changes and mode switches. Before dispatching or beginning any new slice, after a milestone or tool wait, and after a context warning, compare the trustworthy clock, remaining work and expected closeout cost. Use four hours per session as the default ceiling. Honor a shorter owner/host limit. Start closing at the last safe checkpoint if the next slice plus publication, readback and handoff would not fit. Close early for material context pressure, repeated reconstruction, or unreliable session history. Unknown timing is a reason for an early safe handoff. The elapsed session clock is independent of PMO human-workday estimates.
+
+When the boundary is due, end assignment of new work in both modes. Collect and stop owned workers safely, preserve in-flight operations and record unfinished details. Finish an already authorized coherent milestone through its normal PR, remote main readback and bounded production readback under `PHDK_DEPLOYMENT_VERSION_STANDARD.md` for an applicable service if feasible within the boundary. A partial milestone stays on the owned branch or draft PR. Never force a release to satisfy the timer or leave a worker running. If remote writes are unavailable, provide a portable scoped handoff/patch when authorized, explain what is local-only and leave merge/deployment unverified. Respect an explicit stop immediately. Honor any ban on further writes and present only permitted existing evidence. A handoff keeps the outstanding goal open and doesn't grant fresh conversation authority.
+
+The existing advisor reads the additive `session` object in schema v1. Use the same `id` and timezone-qualified ISO `started_at` throughout this conversation. Optional `budget_minutes` is 1–240 (default 240), `next_slice_minutes` is the current work estimate, and `closeout_minutes` reserves time for delivery and handoff (default 15). Set `close_early` for context pressure or unknown timing and `closed` at handoff. The advisor returns `SESSION_HANDOFF` before dispatch when due. On a legacy record, reconstruct the original start from observed history, or set `close_early` and close immediately. Only an actual new owner-invoked conversation enters another session under this run. Do not reset the clock to repair an old record.
+
+### Session close package
+
+Use `docs/phdk/lifecycle/<run-id>/sessions/<NN>/HANDOFF.md` for each closure, with `status.json` and `board/status-01.svg` in that same numbered folder. From the active TASK, plan, milestone ledger, current AUTO_STATE and observed delivery evidence, produce a short HANDOFF.md, a derived status snapshot and the standard status image. Stage these artifacts in the current authorized change or checkpoint them on the owned working branch. Include the handoff prompt text in HANDOFF.md and in the final reply. Add the verified URLs in the reply once the branch or merge SHA is known. For facts observed after merge, supply real links in the response with optional existing evidence records; do not cause another release just to record its own SHA. Link these artifacts in the current run record. Retain prior session folders when advancing to the next session. Redact credentials, provider secrets, tenant data and private URLs beyond the project's permitted audience.
+
+For the image, use the vendored `scripts/phdk_session_status.py SNAPSHOT.json OUTPUT_DIR` with a new/empty output directory. Use the [sample JSON](examples/session-status.example.json) and [design](docs/images/session-status/v1/session-status.example.svg). The output is one or more accessible 1920×1080 SVGs. Show page one inline and provide all pages. If the host needs bitmap images, convert with an available offline renderer. With image or write tools unavailable, deliver the full textual equivalent plus the portable source when available and state which output could not be rendered/saved. Map each actual roadmap milestone to DONE (green), IN_PROGRESS (yellow), PENDING (red) or BLOCKED (red labeled), in plan order. Tie the active-work panel to its milestone IDs. The image shows the session, goal, current work, confirmed configuration names/status, next steps and separate publication, deployment and acceptance evidence. Missing proof stays unverified. Deferred UAT is not a failed milestone. Do not silently discard overflow. The same board also closes completed, blocked or stopped sessions where permitted.
+
+When work remains on rollover, deliver one directly copyable text block in the owner's language. Place the original unquoted mode on its own first line. Treat the rest of that owner-sent message as the scoped brief. Fill every applicable slot with actual observed values and absolute repository URLs, including inside the block; name unavailable artifacts. Local paths alone do not suffice in a different workspace.
+
+```text
+PHDK auto
+Resume [goal] in [repository URL]. Use run [run ID]. Preserve [scope, target and exclusions].
+Start from [handoff URL at actual branch or immutable ref]. Read [TASK URL], [active intent/index and plan URLs],
+[milestone ledger URL] and [AUTO_STATE URL]. Board: [status image URLs].
+At close: [completed milestone + PR/main SHA/link]; [current milestone, partial branch/PR and revision];
+[deployment proof or exact reason unverified]; [acceptance status]. [Configuration established and limits].
+Remaining: [milestone IDs]. The first next action is [concrete task]. [Blockers and applicable constraints].
+Recheck current main, candidate branch and PR before writing. Reuse verified work, reconcile changes
+since the checkpoint and honor the active session handoff standard.
+```
+
+Use `PHDK auto force` on line one only if that mode applies. At rollover explicitly say that execution in this conversation has stopped. Ordinary replies, compaction, and a newly spawned worker do not start another session. In a fresh conversation the owner's pasted instruction activates the indicated scope. Verify current remote state, reconcile drift and actual authority, retain the run and start a new session clock. A historical file or copied quotation alone never triggers work. When the goal is complete, present its final board and real delivery evidence with no fabricated next task.
 
 ## Contents
 
+- [Bounded work sessions](#bounded-work-sessions)
 - Command and review policy
 - Design choices and mode continuity
 - Persistent mandate and current authority
@@ -24,11 +74,19 @@ Complete normal versioned branch push → PR → merge into the identified remot
 
 The latest user instruction still defines scope and exclusions. A genuine current user stop or specifically retained owner restriction is not a PHDK review gate. FORCE does not invent approval for new spending, new access, destructive operations, unrelated projects, provider administration or production tests outside `PHDK_PRODUCTION_VERIFICATION.md`. Apply existing user decisions without reopening them. Installation, quoted commands and requests to edit this standard do not activate Auto or resume another project's PRs.
 
+## Local Git continuity after verified merge
+
+After each published milestone, Auto/Force must apply PHDK_GIT_WORKSPACE_CLOSEOUT.md before new local development: reconcile `origin/main` and local `main` using safe fast-forward, verify matching SHA, and retire only clean, task-owned, proven-merged branches/worktrees. A published remote target can remain true while LOCAL_MAIN/LOCAL_CLEANUP are blocked; preserve the active mandate, record the exact dirty/divergent/locked worktree and repair only within scope. Remote-only connector sessions explicitly mark local closeout NOT_APPLICABLE_REMOTE_ONLY. Never assume a GitHub merge cleaned the owner's computer or issue another redundant main push.
+
+## Historical and remote branch continuity
+
+Within a currently initiated Auto/Force run, perform the bounded historical **local-only** Git inventory once after adoption and retain unresolved local candidates in `.git/phdk/git-hygiene-state.json`. After every verified PR merge, synchronize local main and retire only independently proven integrated, clean **local** branches/worktrees. GitHub remote branches are read-only evidence and intentionally retained (`REMOTE_BRANCH=RETAINED_BY_POLICY`) even if merged. Retention never blocks continuation or completion. GitHub-only agents mark local cleanup NOT_APPLICABLE_REMOTE_ONLY; they must not claim to clean the user's PC or delete remote refs.
+
 ## Design choices and mode continuity
 
-`PHDK_DESIGN.md` is the specific product-input exception to ordinary Auto's generic no-stage-approval/no-interview wording. Stage **25-design** follows technical/content Plan and precedes dependent UI implementation. **Auto asks one unresolved visual question at a time and waits for the owner's selection/preview approval. Auto Force compares alternatives, chooses, records `AGENT_SELECTED_AUTO_FORCE` with rationale and continues.** Neither mode may fabricate owner approval or runtime visual evidence. Reuse valid prior owner choices instead of repeating the interview.
+`PHDK_DESIGN.md` is the specific product-input exception to ordinary Auto's generic no-stage-approval/no-interview wording. Stage **25-design** follows technical/content Plan and precedes dependent UI implementation. **Auto presents one complete coded visual/motion choice map, recommended bundle and combined preview for a single approve-all/override owner answer. Auto Force compares alternatives, chooses, records `AGENT_SELECTED_AUTO_FORCE` with rationale and continues.** Neither mode may fabricate owner approval or runtime visual evidence. Reuse valid prior owner choices instead of repeating the interview.
 
-A pending ordinary design choice is `design_choice`, not `phdk_human_review`, `real_failure`, or a new security/scope decision. Keep the Design selection as a pending `work` step and make dependent UI steps depend on it. Record the current options/preview evidence, source, observation time and single next unanswered question. Normal Auto reports stage BLOCKED with reason `DESIGN_AWAITING_OWNER`; it retains the active mandate and performs independent authorized work without implementing the dependent UI. The owner's answer resumes the same goal, not a fresh development authorization.
+A pending ordinary design choice is `design_choice`, not `phdk_human_review`, `real_failure`, or a new security/scope decision. Keep the Design selection as a pending `work` step and make dependent UI steps depend on it. Record the decision-map revision, pending codes, recommendation bundle, combined preview/transition storyboard evidence or limits, source, observation time and **one next approve-all/override request**. Normal Auto reports stage BLOCKED with reason `DESIGN_AWAITING_OWNER`; it retains the active mandate and performs independent authorized work without implementing the dependent UI. The owner's answer resumes the same goal, not a fresh development authorization.
 
 In FORCE, the advisor returns a concrete selection action instead of an owner wait. Perform that selection, record the chosen baseline/assets and limitations in `UX_UI_DECISIONS.md`, resolve the blocker and only then mark the Design work step done. Do not jump directly to UI implementation merely because the human wait was removed. A valid agent-selected baseline is not falsely relabeled owner-approved.
 
@@ -56,7 +114,7 @@ AUTO FORCE carries its operating instructions into the active context through th
 
 At entry/recovery and before treating a gap as a reason to ask or stop, reread the current Auto Force/communication contract and relevant domain rule, reconcile with the latest user instruction, and discard obsolete interpretations or restrictions invented by the agent. This short refresh does not rerun the full preflight or rescan every standard at each message. In progress updates keep the operative reminder visible; use newly relevant source when needed. A rule refresh preserves actual user restrictions and host controls. PHDK-only human reviews remain nonblocking immediately, without investigating their approval history or protections. For Design, use the current mode's decision policy rather than a stale assistant-created owner wait.
 
-Before a proposed interruption ask internally: **Does this impediment affect the entire goal or only particular operations? What can I implement, repair, define or prepare now within the current mandate?** Execute an eligible action when one exists. A partial delivery updates progress and is followed by the next in-scope task; writing its report does not close the goal. Ordinary Auto's actual unanswered Design input blocks only dependent UI work.
+Before a proposed interruption ask internally: **Does this impediment affect the entire goal or only particular operations? What can I implement, repair, define or prepare now within the current mandate?** Execute an eligible action when one exists. Within an open session, a partial delivery updates progress and is followed by the next in-scope task; writing its report does not close the goal. Ordinary Auto's actual unanswered Design input blocks only dependent UI work.
 
 ## Propose missing definitions and solutions
 
@@ -71,7 +129,7 @@ For an environment problem, propose and execute an already permitted repair or i
 ## Continue, repair and retry
 
 1. Select the next dependency-ready step inside the authorized goal. Treat PHDK-only human reviews as nonblocking in FORCE immediately; do not research or reconstruct their approval history. Resolve design choices according to the current mode before dependent UI work.
-2. Perform technical review, required permitted checks and necessary delivery operation. Continue from each satisfied stage into the next eligible action in the same active invocation.
+2. Perform technical review, required permitted checks and necessary delivery operation. Before the next eligible action, check the bounded session. Continue only while it remains open.
 3. **If the operation actually fails or is rejected: report the observed failure briefly, investigate its cause, repair it, revalidate affected permitted checks, and retry push/PR/merge.** Keep the mandate active throughout. A rejected write is not a revoked grant.
 4. Repair bounded hook/toolchain errors, test-source failures caused by the change, formatting, ordinary integration conflicts, stale head/version metadata and clearly fixable source defects. Refresh the target and intended diff before retrying a stale write; preserve other contributors' work and evidence already valid for unchanged content.
 5. Repeat while there is a new correction or useful diagnostic step. Do not blindly resend an unchanged failing command, poll indefinitely, skip a hook, remove meaningful checks, forge approval, force-push or change credentials/protections just to defeat enforcement.
@@ -82,7 +140,7 @@ Do not classify a merely pending permitted mandatory check as an external blocke
 
 ## Required checks
 
-`PHDK_PRODUCTION_VERIFICATION.md` governs the current Auto/Auto Force goal: local source/static analysis, lint, typecheck, formatting and safe builds are permitted; local unit/in-process/mock/runtime tests, Docker, local application servers and new staging/databases are not. Inspect actual commands and side effects. Do not invent application commands in the standards repository or treat a command's name as proof that it is static.
+`PHDK_PRODUCTION_VERIFICATION.md` and `PHDK_TEST_AUTOMATION_STANDARD.md` govern this Auto/Force goal: local source/static analysis, lint, typecheck, formatting, safe builds and inspected bounded hermetic unit/contract/in-process tests are permitted; local app servers, databases, network/browser/provider probes and acceptance are prohibited outside separately explicit UAT.
 
 When a build, packaging check or Git hook has ambiguous effects or conflicts with local verification policy, load and apply the [decision procedure](PHDK_HOOK_COMPATIBILITY.md#decision-procedure) **before executing the command, declaring BLOCKED, or requesting user input**. Inspect the actual command chain and provenance; run permitted static steps and repair only proven PHDK-managed or legacy PHDK-generated steps within the authorized task. Preserve independent owner/external/unknown controls and prepare a concrete gate-change proposal if authorization is missing. Never request a prohibited local-runtime exception or initiate UAT to satisfy the gate.
 
@@ -95,12 +153,17 @@ Use one factual JSON record, not multiple competing authorization ledgers. Keep 
 ```json
 {
   "schema_version": 1,
+  "session": {"id": "01", "started_at": "2026-10-17T09:00:00Z"},
   "run_id": "2026-10-17-current-goal",
   "mode": "auto_force",
   "repository": "owner/project",
   "target_branch": "main",
   "goal": "The currently requested outcome",
   "candidate_ref": "Observed branch SHA or dated working-copy checkpoint",
+  "delivery_watch": {"window_started_at": "2026-10-17T09:00:00Z",
+    "active_minutes_before_session": 0, "active_milestones": ["MS-001"],
+    "product_files_pending": 0, "standards_files_pending": 0,
+    "nonprogress_cycles": 0, "observed_source": "actual git/PR snapshot"},
   "authorization": {
     "source_ref": "Actual current user message or dated quotation reference",
     "instruction": "Actual user instruction, without secrets",
@@ -152,11 +215,21 @@ When permitted and useful, the static-state advisor can inspect the factual reco
 python phdk-standards/scripts/phdk_auto_gate.py --state docs/phdk/lifecycle/<run-id>/AUTO_STATE.json --mode auto_force
 ```
 
-Use `scripts/phdk_auto_gate.py` directly in the PHDK source repository. Supply mode from the current active instruction, never infer authority from a saved mode. The advisor makes no network calls, queries no reviews/protections, runs no external commands and changes no state. Its dispositions remain `CONTINUE`, `REPAIR_AND_RETRY`, `REPAIR_STATE`, `WAITING_EXTERNAL`, `VERIFY_DELIVERY` and `STOPPED`. For ordinary Auto's Design input, `WAITING_EXTERNAL` carries reason `DESIGN_AWAITING_OWNER`; this means a user answer, not a technical failure. Independent work is returned as executable while the choice remains waiting. FORCE returns the selection action, never a skip-design instruction. Multiple otherwise ready Design choices are presented one at a time.
+Use `scripts/phdk_auto_gate.py` directly in the PHDK source repository. Supply mode from the current active instruction, never infer authority from a saved mode. The advisor makes no network calls, queries no reviews/protections, runs no external commands and changes no state. Its dispositions include `FOCUS_DELIVERY`, `RECOVER_DELIVERY`, `DELIVERY_STOP_LOSS`, `SESSION_HANDOFF`, `CONTINUE`, `REPAIR_AND_RETRY`, `REPAIR_STATE`, `WAITING_EXTERNAL`, `VERIFY_DELIVERY` and `STOPPED`. For ordinary Auto's Design input, `WAITING_EXTERNAL` carries reason `DESIGN_AWAITING_OWNER`; this means a user answer, not a technical failure. Independent work is returned as executable while the choice remains waiting. FORCE returns the selection action, never a skip-design instruction. Multiple otherwise ready Design choices are presented one at a time.
 
 `REPAIR_STATE` means fix bookkeeping internally and continue, not wait for approval. This helper is not a hook, publication prerequisite, permission grant, product runtime test or proof of owner approval. If unavailable or execution is excluded by current controls, apply this contract directly. Do not run behavioral/unit tests of the helper locally contrary to `PHDK_PRODUCTION_VERIFICATION.md`.
 
 `VERIFY_DELIVERY` does not mean COMPLETED. Use `PHDK_COMPLETION_GATE.md` for real remote target/content/version evidence; its generic review wording never restores a PHDK human gate in FORCE. The record and advisor cannot detect a fabricated observation or substitute for real checks, selected design evidence or current user instructions.
+
+## Human-effort estimate must not block Auto
+
+At the post-PMO pre-implementation point and material evidence-backed milestones, apply [PHDK_EFFORT_ESTIMATION_STANDARD.md](PHDK_EFFORT_ESTIMATION_STANDARD.md). The original and remaining human-equivalent days and progress bar are **reporting projections**, not a wait condition, new `AUTO_STATE.json` step kind, authorization token or AI ETA. Link the factual current-run `EFFORT_STATE.json` without duplicating mandates; do not create `owner_decision` solely to display effort. Both Auto and Force continue the next authorized action. Preserve real owner/Design/security/external blockers and explicit-only UAT.
+
+## Owner-confirmed Upgrade Force handoff (v4.0.0)
+
+After an exact Upgrade Force publishes the pinned standards milestone, **stop at the owner confirmation gate in `PHDK_UPGRADE.md`**. Do not open/recover an active AUTO_STATE.json, assign runnable Auto steps or resume an earlier mandate while the answer is absent or negative. Only after a fresh affirmative answer to the post-upgrade Yes/No question may Auto Force carry the currently authorized scope forward. Then record remaining security/lock remediation, Check, delivery, deployed-revision checks and local closeout as runnable steps in AUTO_STATE.json; keep any other verified unresolved scope commitments in the optional unresolved_commitments string list. The original upgrade PR is only one completed milestone, not a full-run completion signal. Report any later canonical upstream SHA as new-version information, not permission to create a second forced upgrade loop in the same invocation.
+
+The read-only phdk_auto_gate.py advisor treats a stale assistant-written authorization.status=completed with outstanding steps or commitments as REPAIR_STATE rather than STOPPED, and likewise refuses VERIFY_DELIVERY when unresolved_commitments remain. Reconstruct the real scope from the current instruction and GitHub evidence; continue eligible work while the session remains open. Do not override a real owner stop or assert that a state file itself supplies authorization. A genuine session boundary triggers an honest handoff and prompt, never background work. UAT remains separately opt-in, and no PHDK-only reviewer wait blocks AUTO FORCE.
 
 ## Progress and closure
 
@@ -168,6 +241,6 @@ RECORDATORIO: recargar las reglas vigentes, reconciliar bloqueos heredados, busc
 SIGUIENTE PASO: [acción concreta]. Continúo con el trabajo autorizado.
 ```
 
-The reminder is an instruction to apply, not a claim that a reread, repair or proposal already happened. Report completed actions only with actual evidence. Normal Auto retains its mandate/next-action cue. Execute the stated eligible action in the same invocation; do not end the turn with a promise to continue while permitted work is ready. On a rejection the next action is diagnosis/repair/retry. When a definition is missing, propose and resolve what can be decided inside the current mandate before asking about a remaining indispensable decision. For normal Auto awaiting Design input, state the actual question and waiting condition, not a claim that dependent coding continues.
+The reminder is an instruction to apply, not a claim that a reread, repair or proposal already happened. Report completed actions only with actual evidence. Normal Auto retains its mandate/next-action cue. While the current session remains open, execute the stated eligible action in the same invocation; do not end the turn with a promise to continue while permitted work is ready. On a rejection the next action is diagnosis/repair/retry. When a definition is missing, propose and resolve what can be decided inside the current mandate before asking about a remaining indispensable decision. For normal Auto awaiting Design input, state the actual question and waiting condition, not a claim that dependent coding continues.
 
 At actual development completion report the verified result and target link, the actual `DEVELOPMENT COMPLETE` / `PARTIALLY DELIVERED` / `BLOCKED` outcome, and `UAT NOT RUN` separately. Offer optional future `PHDK uat` without waiting for an answer as a delivery gate. Mark the development goal complete only from its required evidence; do not claim an active mandate to start unrelated work. On a genuine user stop, exhausted external dependency or required normal Auto Design input, report the factual limitation and one precise resume action/question. Preserve the existing PHDK version, lifecycle and final-link contract without repeating long permission prose.

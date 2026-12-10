@@ -1,3 +1,35 @@
+## Security coverage and truthful closure (v5.0.0)
+
+Audit the six-category coverage, major-runtime assessment and every cryptographic boundary against actual source. Report omitted evaluations; bare Check remains audit-only and check --fix retains its existing bounded authorization. Follow [Secure coverage](PHDK_SECURE.md#evidence-bounded-security-completion-v500) and [completion evidence v2](PHDK_COMPLETION_GATE.md#security-coverage-contract-v2).
+
+## v4.3.0 — Juleth microphone dictation source audit
+
+For authorized Juleth implementations in interactive products, review `PHDK_CONTINUOUS_IMPROVEMENT_STANDARD.md` compliance: an in-drawer microphone button alongside editable typed text, browser support/secure-context detection, explicit start/permission, visible listening/stop/cancel, editable transcript, no automatic submit, honest unsupported/denied fallback, no app-side raw audio persistence and disclosure of possible remote browser speech processing. Check source, hermetic tests and privacy/RBAC evidence without executing a live microphone/browser test. Record unavailable runtime evidence as UAT NOT RUN/UNVERIFIED; an unapproved brownfield adoption remains ADOPTION_NOT_AUTHORIZED, not an excuse to mutate other products.
+
+## v4.2.0 — Read-only ULEDS/🤖 support quality audit
+
+For applicable interactive apps, review code and available evidence against `PHDK_ULEDS_STANDARD.md`, `PHDK_CONTINUOUS_IMPROVEMENT_STANDARD.md`, `PHDK_DEVELOPMENT_LEDGER_STANDARD.md` and `PHDK_HEAL_STANDARD.md`: all four logical event sources, real schema/receiver, deployment provenance, safe route/component/correlation, redaction/retention/cost, RBAC/tenant isolation, user ticket storage/clarification, contextual selection, and always-visible `vX.Y.Z [clipboard] [trash] [🤖]` UI with proper keyboard behavior. Missing sources are NOT_IMPLEMENTED/SOURCE_UNAVAILABLE, not PASS. Bare Check never invokes Heal, inspects live app/browser/DB opportunistically or configures provider infrastructure; Check Fix and Auto remain authorization-limited. A PHDK standards update does not prove production data is being collected.
+
+## v4.2.1 — ULEDS adoption applicability
+
+For new interactive apps, missing `PHDK_ULEDS_STANDARD.md` intake, `PHDK_CONTINUOUS_IMPROVEMENT_STANDARD.md` support/🤖 widget or `PHDK_DEVELOPMENT_LEDGER_STANDARD.md` storage is an actionable implementation GAP. For a pre-existing brownfield app **without owner-approved ULEDS adoption**, report `ADOPTION_NOT_AUTHORIZED / PLANNED` rather than silently blocking unrelated delivery or launching remediation. API-only services may mark public widget/frontend sources NOT_APPLICABLE while keeping relevant service diagnostics. `PHDK_HEAL_STANDARD.md` can propose an adoption milestone but cannot authorize it. Optional external observability exporters stay opt-in and absent deployment feed is SOURCE_UNAVAILABLE, not a fabricated PASS.
+
+## v4.1.0 — Database diagnostic policy audit
+
+For a relevant data-backed project, audit whether source, roles and operational instructions respect [PHDK_DATABASE_ACCESS_STANDARD.md](PHDK_DATABASE_ACCESS_STANDARD.md). **Bare Check remains read-only and non-probing**: do not establish a live DB connection simply to complete the audit. If a current, independently owner-authorized data/incident question genuinely requires a particular live fact, handle only that read via the separate scoped diagnostic exception; never use Check to run UAT or provider/database writes.
+
+## Universal test automation evidence (v3.4.0)
+
+Audit `PHDK_TEST_AUTOMATION_STANDARD.md` only when code-level test risk is material: inspect the project's `tests/phdk-tests.json`, actual native scripts, risk coverage, last bounded `local` JSON report and exact SHA. Distinguish PASS/FAIL/BLOCKED/NOT_RUN from deployed verification and explicit UAT. A missing manifest is NOT_CONFIGURED, not an invented green test suite. Bare `PHDK check` reports only; it does not execute local test commands, create fixtures or initiate UAT.
+
+## Delivery stop-loss audit (v3.3.0)
+
+Auto/Force must honor `PHDK_DELIVERY_STOP_LOSS_STANDARD.md`: only observed merged PR/remote target SHA/version proves a PUBLISHED milestone; changed files, documents, static PASS, branch push or open PR are not delivery. Audit active WIP, product/PHDK pending-file counts, carried delivery_watch and concrete blockers. No optional UAT or final portfolio Check as a per-milestone publication gate. At STOP_LOSS report a preserved precise blocked/partial state rather than start an audit loop; keep required safety gates.
+
+## Optional Workspace scope and integrity (v3.1.0)
+
+When a resource is owner-enabled under `PHDK_FLEXIBLE_DATA_WORKSPACE_STANDARD.md`, check the *selected* advanced grid behaviors and backend field/record/tenant/role protections, metadata lifecycle, query limits, accessibility source evidence and documented exceptions. Disabled, declined or inapplicable advanced features are NOT GAPS. Mandatory CRUD and eligible import/export checks remain independent; catalog `SPECIFICATION_ONLY` is not evidence of a released module. Only explicitly initiated UAT verifies runtime behavior.
+
 **Hybrid Secure (v2.63.0):** During Auto/Force, perform milestone security deltas and a consolidated `PHDK secure` gate after integration and before final Check/delivery, following [PHDK_SECURE.md](PHDK_SECURE.md). Secure is development validation only: it never initiates UAT Prep/UAT/Fix, forbidden local runtime tests, Docker, new infrastructure or paid scans. Remediate authorized vulnerabilities, preserve real security gates, record evidence and residual risk; Critical/High confirmed issues block clearance absent an explicit permitted owner risk decision.
 
 ## Tenant-risk assessment and isolation compliance gate
@@ -5,6 +37,42 @@
 Apply `PHDK_TENANT_RISK_STANDARD.md` to actual/proposed multi-tenant projects. Check `TENANT_RISK_ASSESSMENT.md`, owner-approved inherent/residual tier, baseline authorization/isolation across database/storage/cache/search/AI/jobs/exports/backups, TLS and at-rest encryption, risk-proportional key/field encryption, evidence-backed negative tenant access and safe UAT cleanup. Do not require a dedicated database for all tenants if the approved risk can be controlled with demonstrably enforced shared isolation. Missing decision is DECISION REQUIRED, missing baseline is GAP, leakage/bypass is Critical/High, and missing evidence within explicitly authorized acceptance is UNVERIFIED. Under Auto, runtime acceptance is deferred and cannot become a delivery blocker. Bare Check stays read-only; `check --fix` does not authorize infrastructure or risk acceptance. Obey `PHDK_PRODUCTION_VERIFICATION.md`.
 
 # PHDK Check Standard
+
+## Effective cryptography and PQC compliance (v4.4.0)
+
+Audit [PHDK_CRYPTOGRAPHY_STANDARD.md](PHDK_CRYPTOGRAPHY_STANDARD.md) against actual source, the shared cryptographic inventory, Stack Security Review and current retained evidence. Readiness alone is not compliance. Require applicable, compatible PQC implementation in authorized development scope; missing implementation is `PQC_GAP`, configured but unobserved protection is `PQC_IMPLEMENTED`, and unsupported/unknown runtime claims must not be relabeled `PQC_VERIFIED`. Evidence applies only to its named hop, purpose and revision; hybrid TLS key establishment is separate from signature/certificate authentication.
+
+Validate scoped exceptions, their compatibility evidence, owner, review/expiry and next action. An expired or unsupported exception cannot conceal a gap. `NOT_APPLICABLE` requires an actual purpose/applicability rationale; unknown Railway or database support is `UNVERIFIED`, not N/A or a fabricated exception. Reuse the existing report's severity and remediation categories without treating every PQC gap as Critical. Missing optional UAT remains `DEFERRED — OWNER OPT-IN`; it does not erase known source gaps or permit a runtime PASS.
+
+Bare Check inspects existing evidence and reports; it never probes TLS endpoints, opens a database connection, changes provider settings or initiates UAT. In authorized remediation, use the offline `scripts/phdk_crypto_validate.py` and focused hermetic checks where applicable, then update the existing evidence. Its successful result proves only inventory consistency. Check Fix/Auto implement compatible in-scope source changes; provider/key operations, new expenses, breaking migrations and residual-risk decisions retain their actual authorization boundaries.
+
+## Node.js 26 LTS policy conformity (v3.2.0)
+
+For a new Node-based product, compare actual `engines`, version files, locks, builders/images and hosted configuration with patched **Node.js 26.x Active LTS** declared in `technical_stack.md`. An older Node 24/22 new-project exception needs compatibility evidence, supported EOL and an ADR. For an existing product, inspect the Node 26 migration recommendation, impact/rollback plan and current security patch; a patched supported older major with a documented plan is not automatically a GAP. Node 20/EOL is a security finding, while unauthorised major changes are DECISION REQUIRED rather than a Check Fix. Actual deployed patch/major without observation is UNVERIFIED. Bare Check remains read-only, and only separately authorized UAT validates behavior.
+
+## Portfolio-first consistency (v2.74.0)
+
+When relevant, inspect the project's adopted `TECHNICAL_STACK.md` baseline and ADRs, Plan's REUSE/ADAPT/BUILD reasoning, and `PHDK_REUSE_CATALOG_STANDARD.md`. Flag unjustified duplication, unsupported implementation/reuse claims, and undocumented material stack drift proportionately. Do not block delivery on a separate catalog contribution, imply that specification-only starters are usable, upgrade consumers, run local behavioral tests or administer a host. Local lint, static analysis, typechecks and safe builds remain permitted under `PHDK_PRODUCTION_VERIFICATION.md`.
+
+## Mandatory documentation and nomenclature audit (v2.73.0)
+
+Apply [PHDK_DOCUMENTATION_STANDARD.md](PHDK_DOCUMENTATION_STANDARD.md) to the **current candidate**. For new or materially revised project documents, audit the category paths, `kebab-case.vN.md` names, truthful front-matter version/status/authority/dates, unique active baseline per document ID, stable ADR supersession, matching `docs/INDEX.md`, root `TASK.md` links, milestone/intent/decision/evidence cross-references, and stale duplicate root documents. Prefer the vendored read-only `phdk-standards/scripts/phdk_docs_audit.py --root . --check` plus `--changed` for in-scope paths, and inspect semantic links manually; static filename checks alone are insufficient.
+
+Bare `PHDK check` is read-only: **never** run `--sync-index` or migrate documents during its audit. Classify new mismatches as GAP/PARTIAL, missing access as UNVERIFIED, and untouched brownfield root paths as LEGACY_COMPATIBLE/low-priority debt rather than a blanket deployment blocker. Inside authorized Auto/Auto Force or explicit Check Fix, repair in-scope documents, update the index, rerun the read-only audit and record evidence without expanding the product scope or invoking UAT. The index is a locator, not proof of implemented features or approval.
+
+
+## Live deployment-version endpoint compliance (non-UAT)
+
+For PHDK-managed HTTP applications or APIs with an existing reachable production hostname, apply `PHDK_DEPLOYMENT_VERSION_STANDARD.md` and inspect the actual `GET /health/version` source route, public safe JSON payload, authoritative application version, exact deployed full SHA provenance, vendored PHDK version, immutable build timestamp, and `Cache-Control: no-store` headers. Require source test coverage for stale/missing provenance and SPA catch-all failures; absence of the route is GAP, incomplete/mocked implementation is PARTIAL, unreachable deployment evidence is UNVERIFIED, and genuinely non-HTTP workloads are NOT_APPLICABLE. In an authorized delivery/version-check task only, permit the single bounded non-UAT GET per `EXECUTION_SCOPE.md`; bare read-only Check never starts application probing, provider writes, UAT or new infrastructure. Separate PUBLISHED, DEPLOYED_REVISION_CONFIRMED, health and ACCEPTED evidence.
+
+
+## Historical and remote Git cleanup evidence check (read-only)
+
+Inspect the one-time **local-only** historical inventory, `.git/phdk/git-hygiene-state.json` where accessible, verified merged PR/head SHA facts, retained blocked worktrees and local closeout evidence per milestone. GitHub remote branches are **preserved by policy**; presence of merged branches never fails Check and remote deletion is no gate. Bare `PHDK check` runs no `--apply`, deletes no local or remote refs, changes no provider settings and does not start historical cleanup. Keep UAT deferred.
+
+## Local Git closeout evidence check (read-only)
+
+For each previously published value milestone with a local checkout, inspect the actual `PHDK_GIT_WORKSPACE_CLOSEOUT.md` LOCAL_MAIN and LOCAL_CLEANUP evidence, local-vs-fetched-origin/main SHA and any retained active worktrees/branches. Bare `PHDK check` is read-only: never delete branches, run remote/provider writes or trigger cleanup from a stored task. Auto/Force perform actual closeout at the post-merge boundary before the next local milestone, then Check audits its evidence. If only a GitHub connector exists, record NOT_APPLICABLE_REMOTE_ONLY, never infer that the owner's computer was synchronized. Railway branch/deploy evidence is separate.
 
 ## Acceptance scope during Check
 
@@ -16,7 +84,7 @@ For an authenticated application with explicitly authorized Prep evidence to aud
 
 ## Synthetic UAT authentication and JWT evidence review
 
-For each authenticated app, apply `JWT_STANDARD.md` to actual provider/session source and security configuration. Inspect role/tenant authorization, elevated admin versus multi-tenant super_admin, scoped Test as when a product requirement, expiry/revocation and cleanup controls. Review Company Co role coverage, `UAT_AUTH_PLAN.md`, `UAT_ACCESS_REPORT.md` and redacted runtime evidence only when available from an explicitly authorized acceptance run; never provision or issue sessions from Check. JWT-specific signature/issuer/audience/expiry/key checks apply only to apps using JWT; OAuth/cookie apps must not be forced to adopt JWT. Missing required product functionality or a source-backed security defect is GAP. UAT-only bootstrap and unexecuted acceptance remain `DEFERRED — OWNER OPT-IN` in Auto, with no behavioral PASS inferred from source. Bare Check stays read-only.
+For each authenticated app, apply `JWT_STANDARD.md` to actual provider/session source and security configuration. Inspect role/tenant authorization, elevated admin versus multi-tenant super_admin, scoped Test as when a product requirement, expiry/revocation and cleanup controls. Apply `UAT_SYNTHETIC_IDENTITY_STANDARD.md` to the tenant-by-role coverage, run-owned provider/app links, authorized actor-to-subject switch and separate direct-login cases. Review `UAT_AUTH_PLAN.md`, `UAT_ACCESS_REPORT.md` and redacted runtime evidence only when available from an explicitly authorized acceptance run; never provision or issue sessions from Check. JWT-specific signature/issuer/audience/expiry/key checks apply only to apps using JWT; OAuth/cookie apps must not be forced to adopt JWT. Missing required product functionality or a source-backed security defect is GAP. UAT-only bootstrap and unexecuted acceptance remain `DEFERRED — OWNER OPT-IN` in Auto, with no behavioral PASS inferred from source. Bare Check stays read-only.
 
 ## Mandatory automation and provider-cost hygiene gate
 
@@ -25,13 +93,15 @@ For **every** project, apply `PHDK_AUTOMATION_HYGIENE.md` before marking Check a
 
 ## Mandatory UX/UI audit checks
 
-For a UI-applicable project, apply `PHDK_UX_UI.md`: verify Plan design artifacts and historical snapshots, trace critical user journeys to requirements/tasks/UAT, inspect source fidelity and any current `UX_UI_AUDIT_REPORT.md`/`UX_UI_REMEDIATION_REPORT.md` evidence from explicitly authorized acceptance. Repair current in-scope source-backed P0/P1 defects under the active remediation authorization; missing or historical UAT evidence does not start acceptance or reopen completed development. In Auto, report runtime usability/fidelity as deferred. Do not assume an attractive screenshot proves usability. Audit phase remains read-only except permitted report artifact.
+For a UI-applicable project, apply `PHDK_UX_UI.md`, `PHDK_DESIGN.md` and the motion interaction contract in `PHDK_DESIGN_SYSTEM.md`: verify all coded choices and recommended/selected bundle, separately attributed visual/motion codes, truthful owner/Force provenance, integrated preview/storyboard evidence, selected shared transition tokens, and source-level focus/ARIA/reduced-motion handling. Inspect current Plan artifacts, critical journey links, source fidelity and any UAT reports only from explicitly authorized acceptance. For a current UAT report, verify its case verdicts against the [workflow acceptance decision](UAT_STANDARD.md#workflow-acceptance-decision) using the retained evidence. Repair current in-scope source-backed P0/P1 defects under the active remediation authorization; missing or historical UAT evidence does not start acceptance or reopen completed development. In Auto, report runtime usability/fidelity as deferred. Do not assume an attractive screenshot proves usability. Audit phase remains read-only except permitted report artifact.
 
 
 ## Mandatory three-theme governance audit
 For UI-applicable projects, inspect PHDK_THEME_STANDARD.md and run the vendored scripts/phdk_theme_audit.py from the audited project root when available. In PHDK_CHECK_REPORT.md record the actual CSS token file/import graph, light/dark/corporate token parity, duplicate palette sources, hardcoded component colors (with file:line), real platform-administrator Configuración → Edición de templates implementation (super_admin multi / admin single), editable/persisted values, corporate-theme show/hide flag and fallback, server-side authorization/validation, route coverage and executable test evidence. Missing phdk-theme.config.json, missing editor/flag, or hardcoded palette literals are GAP/PARTIAL, not COMPLIANT; a self-declared config or static scan pass is insufficient proof. For deferred Auto acceptance use `DEFERRED — OWNER OPT-IN` with `UAT NOT RUN`; for missing evidence inside an explicitly authorized acceptance audit use UNVERIFIED; distinguish API-only NOT APPLICABLE and projects without an authorized administrative surface (DECISION REQUIRED). Standalone bare Check stays read-only until remediation is authorized; explicit check --fix and in-scope Auto remediation continue under their existing authorization.
 
 ## Mandatory CRUD completeness audit
+
+For eligible tables apply the [tabular data exchange standard](TABULAR_DATA_EXCHANGE_STANDARD.md). Compare matrix entries against the actual download generators, parser, UI and server authorization, and review any retained UAT files and row-level proof. Mark a missing required template, populated export or supported importer individually. Bare Check uses existing evidence and does not initiate uploads or UAT.
 
 For applications with managed records, apply `CRUD_STANDARD.md`. Verify every listed administration record has an appropriate detail path; audit Create/Read-list/Read-detail/Update/Delete capabilities against the authorized per-role and public matrix, API enforcement, tenancy and UAT tests. Missing operations are GAP unless a documented legitimate exception applies. Missing development evidence is UNVERIFIED; acceptance not explicitly initiated remains deferred in Auto and is not a delivery blocker. Do not demand unsafe public mutations or deletion of immutable records.
 
@@ -43,7 +113,7 @@ For every applicable stateful/administered portal, apply `ADMIN_CONSOLE_STANDARD
 
 ## Command and purpose
 
-Before substantive execution, run the universal preflight in `PHDK_PREFLIGHT.md`. Inside a lifecycle run, verify the latest authorized Integration/SEO/AEO-GEO handoffs (or justified N/A records); inspect UAT/UAT Fix handoffs only when explicitly authorized and actually executed, otherwise record acceptance as deferred under `PHDK_LIFECYCLE.md`. Audit the exact current candidate rather than an older revision. Verify the active PHDK installation/version and inspect/use stage-relevant available skills from `SKILLS_REGISTRY.md`, unless the user explicitly disabled them.
+Before substantive execution, run the read-only Check profile of Preflight in `PHDK_PREFLIGHT.md`. Unlike mutating Preflight for an authorized development task, bare Check must not invoke `phdk_update.py` or adopt standards before diagnosing installed discrepancies. Inside a lifecycle run, verify the latest authorized Integration/SEO/AEO-GEO handoffs (or justified N/A records); inspect UAT/UAT Fix handoffs only when explicitly authorized and actually executed, otherwise record acceptance as deferred under `PHDK_LIFECYCLE.md`. Audit the exact current candidate rather than an older revision. Verify the active PHDK installation/version and inspect/use stage-relevant available skills from `SKILLS_REGISTRY.md`, unless the user explicitly disabled them.
 
 `PHDK check` audits the current repository against the active PHDK standards and produces a concrete remediation backlog. The bare command is intentionally two-phase (unless explicitly invoked as one-command `PHDK check --fix`):
 
@@ -65,7 +135,7 @@ Read the repository's active PHDK installation completely enough to evaluate com
 
 Do not treat `ORIGINALS/`, archived changelogs, completed-task archives, examples, or historical superseded instructions as current standards.
 
-If canonical upstream PHDK is reachable, compare the installed version/manifest to canonical `main`. Version drift is itself a gap. Do not silently upgrade during the audit. If remediation is later approved and the installed standards are stale, synchronize PHDK first, then rerun the audit before applying product changes because the compliance target may have changed.
+If canonical upstream PHDK is reachable, compare installed VERSION, managed-file provenance and all active supplemental vendor instruction copies to canonical `main`. Version drift is a gap; a matching VERSION does not make an obsolete unmanifested handoff safe. Classify a verifiable historical canonical remnant as LEGACY_VENDOR_COPY, an unproven edited copy as CUSTOMIZED_UNKNOWN and obsolete PMO-only delegation as a PHDK standards conflict. Current owner no-subagent restrictions remain valid. Bare Check is read-only and never silently upgrades; subsequent authorized `PHDK upgrade` preserves customizations, while `PHDK upgrade force` replaces only manifest-owned/proven PHDK content. Rerun Check after authorized sync before judging remaining product gaps.
 
 ## Applicability before compliance
 

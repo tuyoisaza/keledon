@@ -1,10 +1,14 @@
+## v3.4.0 — inspect and preserve legitimate hermetic unit-test gates
+
+`PHDK_TEST_AUTOMATION_STANDARD.md` adds one universal bounded local runner for existing code-native checks. Hermetic offline unit/contract/in-process tests are now permitted; only nonhermetic application/server/DB/network/browser/provider tests remain prohibited locally. Never strip owner-required tests because they run Jest/Vitest/pytest; inspect command graphs and preserve independent hooks.
+
 # ENFORCEMENT.md
 
 ## Purpose
 
 Every other PHDK file assumes the AI developer read it, remembers it, and keeps following it — for the whole session, across sessions, and across whichever of PHDK's 8 supported tools is in use. In practice, that assumption breaks: sessions get long, context gets summarized, a new session starts cold, or a different tool is used that never triggered the reading order at all. The result is a rule that was followed in slice 1 quietly stops being followed by slice 12 — not through a decision, just through drift.
 
-This file defines repository-local enforcement: git hooks, local code verification, and short persistent instruction files. `EXECUTION_SCOPE.md` takes precedence. Enforcement does not authorize repository administration, provider setup, browser testing, live-service probes, recurring automation, or new CI workflows. Existing local code-validation hooks remain in scope.
+This file defines repository-local enforcement: git hooks, local code verification, and short persistent instruction files. `EXECUTION_SCOPE.md` takes precedence. Enforcement does not independently authorize repository administration, provider setup, **product browser testing**, live-service probes, recurring automation or new CI workflows. The independent owner-scoped non-UAT external configuration exception is defined by `PHDK_BROWSER_CONFIGURATION_STANDARD.md` and `EXECUTION_SCOPE.md`. Existing local code-validation hooks remain in scope.
 
 ---
 
@@ -87,13 +91,13 @@ PHDK does not scaffold GitHub Actions or other CI workflows. A currently authori
 
 Existing GitHub-connected autodeploy is an allowed delivery path. PHDK's restrictions on unattended execution and Actions are not instructions to disable it or install dummy never-matching watch filters. Do not make those changes as enforcement, and do not treat a generic development request as authority to modify provider settings. If existing settings disable or skip deployment, report deployment blocked/skipped separately from the verified code and version on remote `main`.
 
-Before a branch is pushed for review, apply the local code checks required by `QA_CHECKLIST.md` and record their results. Existing hooks can run lint, typecheck, build, and format:check. A documentation-only change needs source/diff consistency review unless stricter applicable hooks/checks require more; do not change transport or skip a required application build to avoid that gate. Review risk-triggered test source without executing local unit/in-process suites, even with test doubles. Runtime verification requires the separate authorization and deployed target defined in `PHDK_PRODUCTION_VERIFICATION.md`; Auto does not initiate it. An actual incompatible gate must be reconciled through the hook decision procedure, not silently omitted. Do not open a browser, run browser test tools, take verification screenshots, or probe live endpoints/databases/APIs.
+Before a branch is pushed for review, apply the local code checks required by `QA_CHECKLIST.md` and record their results. Existing hooks can run lint, typecheck, build, and format:check. A documentation-only change needs source/diff consistency review unless stricter applicable hooks/checks require more; do not change transport or skip a required application build to avoid that gate. Review risk-triggered test source without executing local unit/in-process suites, even with test doubles. Runtime verification requires the separate authorization and deployed target defined in `PHDK_PRODUCTION_VERIFICATION.md`; Auto does not initiate it. An actual incompatible gate must be reconciled through the hook decision procedure, not silently omitted. Do not open a browser **to test the application**, run browser test tools, take product-verification screenshots, or probe arbitrary live endpoints/databases/APIs; authorized third-party provider-console configuration remains separate under `PHDK_BROWSER_CONFIGURATION_STANDARD.md`. The distinct, non-UAT `GET /health/version` exception in `PHDK_DEPLOYMENT_VERSION_STANDARD.md` applies after authorized deployment or explicit version check only.
 
 The same `pre-push` hook validates **every outgoing commit** in the branch range against `VERSIONING.md` Commit Message Format.
 
 An existing pipeline's GitHub status/logs may supply deployment evidence for an approved release. Do not treat that evidence as a browser or live application test, poll it in a loop, or use another tool or agent to perform excluded verification.
 
-A request such as "verifica Railway" authorizes [Bounded read-only provider diagnostics](EXECUTION_SCOPE.md#bounded-read-only-provider-diagnostics) independently of Developer Mode, unlock, or a release. Use existing authorized API/CLI/connector access for finite service/deployment status, source/branch and non-secret configuration/watch-pattern metadata, and needed existing logs. An earlier task exclusion does not cancel a newer scoped read. Redact sensitive content; no secret-value retrieval, browser tests, live application probes, streams/watchers, settings writes, or provider deployments. Provider evidence does not satisfy an unmet local check or bypass an existing control.
+A request such as "verifica Railway" authorizes [Bounded read-only provider diagnostics](EXECUTION_SCOPE.md#bounded-read-only-provider-diagnostics) independently of Developer Mode, unlock, or a release. Use existing authorized API/CLI/connector access for finite service/deployment status, source/branch and non-secret configuration/watch-pattern metadata, and needed existing logs. An earlier task exclusion does not cancel a newer scoped read. Redact sensitive content; no secret-value retrieval, browser tests, live application probes other than the separately scoped `/health/version` GET, streams/watchers, settings writes, or provider deployments. Provider evidence does not satisfy an unmet local check or bypass an existing control.
 
 ### Requested dependency updates
 
@@ -188,12 +192,12 @@ Being honest about the limits matters more here than anywhere else in PHDK, per 
 - [ ] `commit-msg` hook rejects a commit with no `vX.Y.Z` prefix
 - [ ] `pre-commit` hook rejects a staged file over 600 lines, runs `lint-staged`/Prettier against staged files, and runs a secrets scan
 - [ ] `pre-push` respects the authorized branch flow, validates outgoing commit messages, and runs applicable local code checks; documentation-only source/diff review does not override stricter existing hooks/checks
-- [ ] Changed hooks receive source/static validation within the permitted execution boundary, without executing local runtime tests or publishing a synthetic test branch
+- [ ] Changed hooks receive source/static validation within the permitted execution boundary, without executing nonhermetic local application tests or publishing a synthetic test branch
 - [ ] A failing local validation command blocks `pre-push`
 - [ ] Developer Mode has no persisted activation/authorization flag; legacy Finetuning flags are not used to permit direct delivery
 - [ ] An applicable check failure, rejected push, non-fast-forward update, or unmet control stopped the direct flow without automatic retries or bypasses
 - [ ] Auto completed the whole identified goal without stage approvals; required permitted static evidence and test-source review were collected at the final candidate, while actual mandatory controls kept their operation timing
-- [ ] Local verification stayed in source/diff review and applicable permitted static/build commands; no local runtime tests or live-service probes were used, and UAT remained separately authorized
+- [ ] Local verification stayed in source/diff review and applicable permitted static/build commands; no nonhermetic local application/runtime tests or live-service probes were used, and UAT remained separately authorized
 - [ ] Any dependency update was a scoped code task; no recurring dependency automation was added
 - [ ] The current tool's native always-loaded rule file contains the marked block from `PHDK_NATIVE_RULES.md`, including the `PHDK upgrade`, `PHDK unlock`, and `PHDK auto` commands, and the managed block matches the vendored copy
 - [ ] Requested documentary exception repairs cover existing active instruction copies without weakening hooks, checks, access rights, or server protections or storing an unlock flag

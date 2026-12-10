@@ -1,5 +1,10 @@
 # VERSIONING.md
 
+## Product document versions are independent (v2.73.0)
+
+Per [PHDK_DOCUMENTATION_STANDARD.md](PHDK_DOCUMENTATION_STANDARD.md), `docs/<category>/<topic>.vN.md` is a **document baseline revision**, not PHDK `VERSION`, product SemVer, Git SHA or a reason to publish every change as a separate milestone. `docs/INDEX.md` chooses the active baseline by metadata, not highest filename. Minor copy corrections stay in Git history; materially revised intent/plan/decision/visual baselines get a new document version. Actual product release and delivery decisions still follow this file's existing SemVer/milestone rules.
+
+
 ## Purpose and authority
 
 Keep authorized changes, commits, releases, and built artifacts traceable. `EXECUTION_SCOPE.md` governs all versioning and delivery: active conversation and current request, no unattended/background work, GitHub Actions, or external administration. Bounded in-session delegation is allowed in any mode under `PHDK_INTELLIGENT_EXECUTION.md`; PMO separately governs portfolio workstreams. `PHDK_AUTO.md` defines continuous development through one identified goal.
@@ -8,13 +13,13 @@ Versioning follows the current request's delivery scope. A request to implement,
 
 `PHDK_DEVELOPER_MODE.md` defines a separate, explicit conversational authorization for the version/check/commit/fast-forward-push steps of eligible small tasks requested while the mode is active. The versioning checklist does not activate that mode.
 
-With explicit `PHDK auto` or `PHDK auto force`, Plan divides the authorized goal into coherent value milestones under `PHDK_PROJECT_MANAGEMENT_STANDARD.md`. Complete and technically verify one milestone, then reconcile its version and deliver that milestone through the normal branch/PR/merge-to-`main` route before continuing from refreshed `main`. Do not bump, release, commit or push merely because a lifecycle stage, task, slice or worker ended; **a completed milestone is the publication boundary**. Avoid unnecessary checkpoint commits between milestones. Auto replaces Developer Mode only through the explicit command and grants no direct-push exception. In FORCE, `PHDK_AUTO_CONTINUITY.md` takes precedence over PHDK-only human-review wording: skip those gates without investigating them, perform technical diff review/checks and deliver. After a real rejection, report, diagnose, repair, revalidate and retry delivery while preserving the mandate.
+With explicit `PHDK auto` or `PHDK auto force`, Plan divides the authorized goal into coherent value milestones under `PHDK_PROJECT_MANAGEMENT_STANDARD.md`. Complete and technically verify the internal slices/workstreams that form one milestone, then reconcile its version and deliver that coherent milestone through the normal branch/PR/merge-to-`main` route before continuing from refreshed `main`. Do not bump, release, commit or push merely because a lifecycle stage, task, slice or worker ended; **a completed milestone is the publication boundary**. Do not postpone an already-authorized completed milestone until the whole product is finished. Record IMPLEMENTED, PUBLISHED, DEPLOYED and ACCEPTED independently. Avoid unnecessary checkpoint commits between milestones. Auto replaces Developer Mode only through the explicit command and grants no direct-push exception. In FORCE, `PHDK_AUTO_CONTINUITY.md` takes precedence over PHDK-only human-review wording: skip those gates without investigating them, perform technical diff review/checks and deliver. After a real rejection, report, diagnose, repair, revalidate and retry delivery while preserving the mandate.
 
 ## Version source and metadata
 
-Use the project's existing version source, normally root `package.json`; this standards repository uses `VERSION`. Keep the source version consistent across changelog/status, app shell, login/admin and health-response metadata. Commit SHA and build timestamp stay in diagnostic metadata and responses, never in the visible version/action widget. Exact widget sizing is defined in `DEBUG_DIAGNOSTICS_STANDARD.md`.
+Use the project's existing version source, normally root `package.json`; this standards repository uses `VERSION`. Keep the source version consistent across changelog/status, app shell, login/admin and health-response metadata. For deployed HTTP products implement `PHDK_DEPLOYMENT_VERSION_STANDARD.md`: the public `GET /health/version` returns the **application version**, vendored `phdkVersion`, full deployed `commitSha` and immutable `builtAt` (unknowns are `null`). Commit SHA and build timestamp stay in diagnostic metadata and responses, never in the visible version/action widget. Exact widget sizing is defined in `DEBUG_DIAGNOSTICS_STANDARD.md`.
 
-These are source-code requirements. Do not open a browser or invoke live endpoints to verify them.
+These are source-code requirements, with **one narrow post-release readback exception**: a bounded `GET /health/version` under `EXECUTION_SCOPE.md` and `PHDK_DEPLOYMENT_VERSION_STANDARD.md` may confirm the deployed revision. Do not open a browser or invoke other live endpoints for ordinary development verification.
 
 ```txt
 VISIBLE UI (all public/login/app/admin surfaces): `vMAJOR.MINOR.PATCH` ONLY
@@ -24,6 +29,14 @@ DIAGNOSTICS REPORT (copied text, not visible beside the version): version, short
 ```
 
 Increment guidance: patch for fixes/copy/internal changes, minor for new features, major for breaking changes. Follow explicit project release decisions. The current request can already approve a described breaking change; ask only about a new material breaking decision it does not cover, without blocking independent authorized work.
+
+## Post-merge local main and worktree reconciliation
+
+Every published milestone in Auto/Force uses [PHDK_GIT_WORKSPACE_CLOSEOUT.md](PHDK_GIT_WORKSPACE_CLOSEOUT.md) after verified remote PR/merge SHA and before starting another local milestone branch. Synchronize local main with origin/main by safe fast-forward and verify SHA equality; retire only the clean, independently proven integrated **local** branch/worktree. Never push main again after GitHub PR merge. Report local sync/cleanup, remote branch retention (`RETAINED_BY_POLICY` or `ALREADY_ABSENT`) and deployment independently. GitHub-only agents mark local cleanup NOT_APPLICABLE_REMOTE_ONLY.
+
+## One-time historical Git hygiene is not a source release
+
+On the first explicitly initiated local Auto/Force run after adoption, `PHDK_GIT_WORKSPACE_CLOSEOUT.md` authorizes a bounded evidence-backed inventory of old **local** branches and safe retirement of verified merged local worktrees/heads. Subsequent verified milestones retire their own clean local workspace. These operations create no source commits, SemVer bumps or tags. **No PHDK automatic mode deletes remote GitHub branches**; an explicit owner-named remote deletion is a separate authorized task. Keep source publication, local sync, remote retention and deployment independently verified. Bare PHDK upgrade is non-destructive.
 
 ## Branches and current authorization
 

@@ -1,12 +1,23 @@
 # PHDK UX/UI Product Design & Quality Standard
 
+## Rich tabular UX is opt-in (v3.1.0)
+
+`PHDK_FLEXIBLE_DATA_WORKSPACE_STANDARD.md` offers an owner-selected, per-resource profile for sortable headers, combinable typed filters, show/hide/reorder columns, saved views, inline editing and permitted custom-field management. These are not blanket mandates for all tables. Preserve the normal CRUD and exchange standards if declined; in an enabled resource, design role-aware accessibility, keyboard interaction, error/draft recovery and field/tenant permissions. Hidden columns are presentation preferences, not authorization.
+
+
 ## Applicability and authority
 Mandatory for projects with a user-facing interface, whether greenfield or brownfield. Does not invent new features, override user decisions, bypass security, expand browser permissions, or require external paid services. Public, anonymous, login, application and admin surfaces are included wherever present. API-only projects record an evidence-based NOT APPLICABLE. `PHDK_PRODUCTION_VERIFICATION.md` governs local/static and deployed runtime verification.
 
 Apply `UAT_STANDARD.md` for explicit-only acceptance. Auto/Force, Design, Designer, Integration and Check do not initiate UAT Prep/UAT/Fix or browser journeys. Runtime acceptance begins only after explicit `PHDK uat`, with Fix separately authorized under that contract. Auto/Force report development delivery independently from `UAT NOT RUN` / `DEFERRED — OWNER OPT-IN`; preserve real owner/host controls and current in-scope defects without treating missing optional acceptance as a delivery blocker.
 
 ## Pre-implementation Design stage
-Apply `PHDK_DESIGN.md` after technical/content Plan and before affected UI implementation. Stage `25-design` turns Plan's draft design-system constraints into visual alternatives, representative previews, a selected style guide and a durable implementation baseline. **Auto asks and waits for the owner's visual decisions, one question at a time; Auto Force selects, records AGENT_SELECTED_AUTO_FORCE and continues without a PHDK design-approval pause.** Preserve actual owner restrictions. Reuse valid owner-approved choices; do not repeat the interview or fabricate approval. Designer Mode remains the separate interface-improvement execution mode.
+Apply `PHDK_DESIGN.md` after technical/content Plan and before affected UI implementation. Stage `25-design` turns Plan's draft design-system constraints into visual alternatives, representative previews, a selected style guide and a durable implementation baseline. **Auto presents all coded visual/motion decisions together with recommended bundle and integrated preview for one approve-all/selected-override owner answer; Auto Force selects, records AGENT_SELECTED_AUTO_FORCE and continues without a PHDK design-approval pause.** Preserve actual owner restrictions. Reuse valid owner-approved choices; do not repeat the interview or fabricate approval. Designer Mode remains the separate interface-improvement execution mode.
+
+## ULEDS Continuous Improvement UX (v4.2.1)
+
+New interactive interfaces include the always-visible shared top-left `vX.Y.Z [clipboard] [trash] [🤖]` row, with the literal robot opening a usable, accessible support drawer and safe, cancellable contextual element picker under `PHDK_CONTINUOUS_IMPROVEMENT_STANDARD.md`. Route/component IDs and event provenance follow `PHDK_ULEDS_STANDARD.md`; persisted tickets, triage and role boundaries follow `PHDK_DEVELOPMENT_LEDGER_STANDARD.md`. Enforce anonymous-safe reports, keyboard support, no private DOM/input capture, tenant-scoped ticket views and truthful server-confirmed receipts. `PHDK_HEAL_STANDARD.md` is developer-only planning; user support cannot execute code.
+
+Mandatory Juleth **dictation** UX (v4.3.0): design the microphone inside the opened support composer with an editable recognized transcript, visible listening/stop/cancel states, keyboard/screen-reader labels, a verified user-gesture/permission flow and plain-text fallback when recognition is unavailable or prohibited. No auto-submit, background listening, raw audio retention or hidden provider processing; disclose that browser recognition may be remote. Do not add a fifth top-left control. Source quality and actual explicitly authorized UAT acceptance remain separate.
 
 ## Theme editing and governance
 UI design specifications must include the single-source light/dark/corporate semantic color contract, authorized platform administrator's template editor, toggle and documented propagation cases defined in PHDK_THEME_STANDARD.md. Source review covers all three themes where selectable. During explicitly initiated UAT, test corporate editability for the authorized administrator even when hidden from ordinary users, as well as fallback behavior. Report implementation and static review evidence separately from runtime persistence, access and contrast evidence; nominal palette names never establish functional acceptance.
@@ -29,8 +40,8 @@ During Plan, alongside UX_ARCHITECTURE.md:
 - UX_UI_DECISIONS.md — known owner choices, preserved behavior, open visual choices, prioritized incremental tasks and traceability to Capture requirements.
 
 During Design, refine those same files rather than duplicating them:
-- UI_DESIGN_SYSTEM.md — selected visual style guide: tokens, typography, color/contrast, spacing, breakpoints, layout, icons, component variants, focus/hover/disabled/errors, motion and responsive rules, mapped to the actual or explicitly planned shared component/token source.
-- UX_UI_DECISIONS.md — references/anti-references, alternatives, tradeoffs, actual owner approval or agent selection, baseline revision, existing preview asset paths and design-to-task mapping under PHDK_DESIGN.md.
+- UI_DESIGN_SYSTEM.md — selected visual style guide, tokens, typography, color/contrast, spacing, layout/icons, components/states, **motion transition-state contracts**, responsive rules and shared component/token mappings.
+- UX_UI_DECISIONS.md — consolidated coded choices/recommendations, separately recorded visual/motion selections, overrides, actual owner/Force provenance, alternatives/tradeoffs, composite preview/storyboard revision and design-to-task mapping under PHDK_DESIGN.md.
 - docs/design/ — retained permitted references, concepts, representative selected previews and editable sources when available. Disclose unavailable visual tooling; specification-only decisions never become visual verification.
 
 During explicitly initiated UAT only:
@@ -52,9 +63,23 @@ Assess the following 12 dimensions with finding IDs and evidence. During source/
 9. Forms and microcopy: understandable labels, defaults, concise errors and clear next step.
 10. Empty/error/loading/auth states: no dead ends or misleading promises.
 11. Trust and user control: transparent permissions, predictable behaviors, no dark patterns.
-12. Perceived craft: distinctive, cohesive, appropriately restrained aesthetic and useful microinteractions.
+12. Perceived craft: distinctive, cohesive, appropriately restrained aesthetic and useful microinteractions, including chosen menu/tab/view changes, expand/collapse and reduced-motion behavior.
 
 Severity: P0 = critical blocked primary workflow/security/access; P1 = major usability/accessibility failure; P2 = moderate friction/inconsistency; P3 = minor polish. P0/P1 verified failures block UX acceptance; P2/P3 become prioritized tracked debt unless explicit product acceptance requires them. No subjective numeric score is an automatic pass.
+
+### Rendered workflow walkthrough
+
+During explicit UAT, start each in-scope UI journey at the persona's normal entry point with a task, the information that person would realistically have, and an observable finish condition. Walk through to the saved result, confirmation or handoff. An evaluator acting as a persona records an expert observation. Attribute a finding to a real user only if that user actually participated.
+
+| When | What the reviewer must observe on the rendered candidate |
+|---|---|
+| Before acting | Identify the current task or step, the information needed now, and the visible cue that tells this role what to do next. Read the screen before using a scripted selector, direct URL or prior knowledge of the implementation. |
+| At a decision | Check reading order, grouping, labels and legibility at the relevant viewport. Name any secondary content or competing actions that obscure the primary action. For an ordered procedure, verify that prerequisites, step order, current position and next step are visible. Use numbered steps where the sequence matters. Independent actions need no invented sequence. |
+| After acting | Verify what changed, whether the user can tell it succeeded, how to correct or recover from applicable errors, and where to go next. For managed records, follow the role's permitted create, list/detail, edit and delete/archive paths from the project's `CRUD_MATRIX.md` under the [CRUD standard](CRUD_STANDARD.md). Reopen the synthetic record to check persisted changes or the appropriate removal state. |
+
+In `UAT_JOURNEY_MAP.md`, record one row per critical decision or materially different screen state. Include case/step, role and viewport, required information, the visible cue or its absence, observed action/result, and a redacted evidence reference. Inspect a screenshot or replayable rendered frame **before** the critical action and capture the resulting state when it establishes the outcome. Reuse frame references across the map and `UX_UI_AUDIT_REPORT.md`. A click log, DOM snapshot or API response alone cannot establish visual hierarchy. If the needed frame cannot be inspected or safely retained as evidence, record the gap under the [workflow acceptance decision](UAT_STANDARD.md#workflow-acceptance-decision).
+
+For each finding, state what the person sees, which decision or outcome it affects, severity, the smallest proposed correction and the exact retest. For example, if fourteen equally prominent cards precede a submission and the tester must first choose an account under Settings, capture the view and check for a visible cue to that prerequisite. If only the script reveals it, submission can succeed while the workflow UX result is FAIL. Propose showing the required account beside Submit, then retest from the normal entry point. A dense page with well-grouped information and a clear action can pass.
 
 ## Execution and boundaries
 - Preflight checks installed UX/frontend design, accessibility and UX review capabilities; source links alone are not installed tools. Use core rubric regardless of optional skill availability.

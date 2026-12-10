@@ -1,4 +1,17 @@
+## v3.4.0 verification budget before publication
+
+When material code risk exists, use `PHDK_TEST_AUTOMATION_STANDARD.md` to run a bounded hermetic local profile instead of repeated manual chat-driven test commands. Retain actual required hooks/security controls and record the single result; neither absent/failed test evidence nor a UAT gap can be misreported PASS. No extra milestone or deferred publication solely to accumulate more test cases; production UAT remains explicit-only.
+
 # Main Delivery Standard
+
+## Milestone delivery cadence (v3.3.0)
+
+`PHDK_DELIVERY_STOP_LOSS_STANDARD.md` requires safe PR/merge/target readback of each completed coherent value milestone before opening unrelated work. FOCUS_DELIVERY/RECOVER_DELIVERY freeze scope, not required security/hook checks. DELIVERY_STOP_LOSS ends speculative implementation: publish only an already-safe increment or hand off exact preserved branch, blocker and next recovery action. Never fake tiny milestones or count an open PR as remote integration.
+
+## Project-document delivery consistency (v2.73.0)
+
+Before declaring an authorized value milestone delivered, apply [PHDK_DOCUMENTATION_STANDARD.md](PHDK_DOCUMENTATION_STANDARD.md) to any newly created/materially revised project documents: stable category/name, honest front matter, current generated `docs/INDEX.md`, root `TASK.md` references and decision/plan/evidence links. Run permitted read-only `phdk-standards/scripts/phdk_docs_audit.py --root . --check` on the candidate when available; for changed documents pass the `--changed` paths and resolve material gaps within scope before commit/PR. Do not rewrite untouched brownfield documents, create a second task tracker, claim Check alone proves code/acceptance, or use a post-merge index-only commit. Existing main/PR/deploy evidence gates remain authoritative.
+
 
 ## Machine-verifiable completion proof
 
@@ -11,6 +24,10 @@ For implementation tasks targeting remote `main`, enforce `PHDK_COMPLETION_GATE.
 For a current scoped implementation authorization, the default is to complete branch → checks → assistant diff/security review → version-prefixed commit → pushed PR → permitted merge → independently verified remote target, without stopping to demand a routine human click, diff inspection, or repeated approval. Preserve PR traceability and actual repository-enforced formal/independent reviewers. Do not manufacture approval events or bypass a required control. Owner involvement is reserved for previously unapproved material high-risk decisions (for example destructive live data changes, new sensitive access, or new unapproved spending) and real external access/protection blockers. A clear current instruction already resolves the decisions it explicitly describes.
 
 Distinguish three independently verifiable outcomes: (1) merged source on remote main; (2) GitHub release/tag if explicitly requested or part of the project's established release contract, with actual release URL; and (3) deployed production application health. Normal development does not silently authorize creating release tags or changing provider settings. With an existing GitHub-connected autodeploy, verify observed deployment status through currently authorized read-only diagnostics; an actual live product/UAT verification needs separately applicable scoped permission. Never call code merge a live deployment or imply an unverified public release. When checks or publication fail, diagnose permitted in-scope blockers and report precise evidence and remaining action instead of claiming DONE.
+
+## Low-cost production revision confirmation
+
+For a product with an existing reachable HTTP production hostname, implement the public, no-store `GET /health/version` contract from `PHDK_DEPLOYMENT_VERSION_STANDARD.md` as part of applicable product development. After the authorized GitHub→hosting autodeploy, use the **single bounded curl GET** allowed by `EXECUTION_SCOPE.md` to compare live application version and full Git SHA with the exact expected service artifact. If matched, report `DEPLOYED_REVISION_CONFIRMED` separately from `PUBLISHED`, provider status, health and optional `ACCEPTED`. A stale response, null SHA, 404, wrong JSON or unavailable domain stays STALE/UNVERIFIED; do not claim Railway published the new artifact. Never turn this into UAT, browser navigation, routine polling or provider writes. A second probe requires independent completion evidence in the current foreground task; an unchanged version number alone cannot establish an exact deployment.
 
 ### AUTO FORCE delivery
 
@@ -107,6 +124,14 @@ For an explicitly active `PHDK auto` goal, use `PHDK_AUTO.md` for the full lifec
 9. Recheck the requested scope, target/head revisions and technical checks, then merge through the allowed method; outside FORCE, verify applicable required review evidence. FORCE does not perform a review/protection investigation before merging. Handle a new target change within this same bounded normal flow and revalidate the resulting change. An actual rejection enters the report/diagnose/repair/revalidate/retry cycle; do not stop automatically, blindly repeat a stale write, bypass a protection or pretend a rejected merge succeeded.
 10. Verify the resulting commit/content and version on the remote target. Accommodate the repository's merge or squash method rather than assuming a feature-branch SHA must appear unchanged in `main`. Report the PR, resulting remote SHA/version, actual checks, and delivery state; then stop at the requested outcome.
 
+## Required post-merge local workspace closeout
+
+Once the merged PR's result and remote target are verified, **perform [PHDK_GIT_WORKSPACE_CLOSEOUT.md](PHDK_GIT_WORKSPACE_CLOSEOUT.md)** before continuing with the next local milestone. Fetch the remote target, fast-forward the clean *local* main using the correct main worktree, and verify its SHA exactly matches freshly fetched origin/main (ahead/behind both zero). Then retire only the completed milestone's locally owned branch and worktree when integration, cleanliness and ownership are independently evidenced. A PR merge already published remote main: this is a local fast-forward and cleanup, never a redundant main-to-main push. Do not forcibly discard divergent commits, unknown ignored files, dirty or active worktrees. Use the vendored scripts/phdk_git_closeout.py for verifiable inspection/apply when local Git/Python are available, and record LOCAL_MAIN and LOCAL_CLEANUP separately in DELIVERY_REPORT.md and milestone handoffs. If this is a remote-only GitHub connector with no local checkout, record NOT_APPLICABLE_REMOTE_ONLY rather than claiming local sync. Failed local closeout does not undo a verified remote publication; resolve the local blocker before opening the next local worktree. Remote head branch cleanup and Railway deployment have separate evidence.
+
+## Historical and remote branch retirement without duplicate main push
+
+For an explicitly initiated local Auto/Force run after new PHDK adoption, follow the bounded historical **local-only** inventory and proof-guarded reconciliation in `PHDK_GIT_WORKSPACE_CLOSEOUT.md`. After each verified milestone merge, synchronize local main and safely retire only the owned, merged, clean **local** branch/worktree. Preserve **all** GitHub remote branches in automatic delivery, including unchanged merged heads; `REMOTE_BRANCH=RETAINED_BY_POLICY` is expected and no completion blocker. Deleting a named remote branch requires a separately explicit current owner request, never an inferred side effect of Auto/Force/Upgrade/PR merge. Do not modify GitHub/Railway settings or discard unknown local data.
+
 ## Version once for each required source change, not again for integration
 
 Use the repository's actual version source, including `VERSION` where applicable. Account for existing bump hooks so they do not produce a duplicate bump. Additional source-changing commits follow the repository standard; do not promise a single version increment for an arbitrarily long task.
@@ -122,6 +147,19 @@ For a request targeting `main`, local implementation, a versioned commit, a push
 When an operation remains blocked after permitted repairs and independent work, state the unfinished delivery step, exact observed check/conflict/rejection/access requirement or current owner restriction, what was actually committed or pushed, and the precise next action. Auto/Force must first apply `PHDK_AUTO_CONTINUITY.md`; FORCE does not investigate or block on PHDK-only reviews. Keep unfinished delivery in the same request; do not rewrite the user's permission as inactive or create a job to resume later.
 
 Keep task records and final reporting honest. A record written before publication is a dated checkpoint; compare it with live git/PR evidence before claiming an operation remains pending or repeating it. Do not create a second release solely to stamp a post-merge checklist. A requested application URL should be an observed appropriate URL with the known delivery state; a local source-file link is not evidence of a deployed change. Missing deployment evidence is reported as such, without browser tests or provider writes.
+
+## Delivery-state truth and milestone visibility
+
+For every milestone and terminal report, keep these states independent:
+
+- **IMPLEMENTED** — required source/integration for the declared capability exists and its permitted development evidence is satisfied.
+- **PUBLISHED** — the change is verified on the requested source target (normally remote `main`) with version/SHA evidence.
+- **DEPLOYED** — the published revision is observed on the intended runtime/deployment target through permitted evidence.
+- **ACCEPTED** — the relevant user/business acceptance was actually executed and passed under its authorization; deferred UAT is `UAT NOT RUN`, never ACCEPTED.
+
+Do not infer a later state from an earlier one. A mock, static design, fixture-only path, disabled control, screenshot, page shell or isolated backend primitive is not a functional user capability unless the milestone explicitly defines that enabling output and its evidence. Report simulated behavior and unexecuted checks explicitly.
+
+Under the milestone model, internal agile slices do not trigger publication. Conversely, once a coherent authorized milestone is implemented and verified, do not postpone its already-authorized publication merely because later product milestones remain.
 
 ## Developer Mode remains a separate direct-main flow
 
