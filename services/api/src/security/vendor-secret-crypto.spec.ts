@@ -1,5 +1,7 @@
 import { createCipheriv, randomBytes, scryptSync } from 'node:crypto';
 import {
+  decryptManagedInterfaceSecretAtRest,
+  encryptManagedInterfaceSecretAtRest,
   decryptVendorSecretAtRest,
   encryptVendorSecretAtRest,
   encryptVendorSecretForPairing,
@@ -67,6 +69,21 @@ describe('vendor secret encryption', () => {
     expect(decryptVendorSecretAtRest(fallbackLegacyValue)).toBe(
       'fallback-password',
     );
+  });
+
+  it.each([
+    [encryptVendorSecretAtRest, decryptVendorSecretAtRest],
+    [encryptManagedInterfaceSecretAtRest, decryptManagedInterfaceSecretAtRest],
+  ])('rejects shortened authentication tags without changing valid round trips', (encrypt, decrypt) => {
+    const encrypted = encrypt('synthetic-private-value');
+    expect(decrypt(encrypted)).toBe('synthetic-private-value');
+    const parts = encrypted.split(':');
+    const tag = Buffer.from(parts[5], 'base64url');
+    parts[5] = tag.subarray(0, 4).toString('base64url');
+    expect(() => decrypt(parts.join(':'))).toThrow();
+    const padded = encrypted.split(':');
+    padded[4] += '=';
+    expect(() => decrypt(padded.join(':'))).toThrow();
   });
 
   it('fails closed in production when the encryption key is missing', () => {

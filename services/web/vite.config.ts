@@ -6,17 +6,32 @@ import { execFileSync } from 'node:child_process'
 
 const pkg = JSON.parse(readFileSync('./package.json', 'utf-8'))
 const repositoryRoot = path.resolve(__dirname, '../..')
-let gitSha = 'unavailable'
+let gitSha = process.env.RAILWAY_GIT_COMMIT_SHA || 'unavailable'
 try {
-  gitSha = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repositoryRoot, encoding: 'utf8' }).trim()
+  if (gitSha === 'unavailable') gitSha = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repositoryRoot, encoding: 'utf8' }).trim()
 } catch { /* Source archives may not include Git metadata. */ }
 const buildTimestamp = new Date().toISOString()
+let phdkVersion: string | null = null
+try {
+  const candidate = readFileSync(path.resolve(__dirname, '.phdk-version'), 'utf8').trim()
+  if (/^\d+\.\d+\.\d+$/.test(candidate)) phdkVersion = candidate
+} catch { /* Archives without vendored evidence remain unverified. */ }
 
 // https://vitejs.dev/config/
 export default defineConfig(() => {
   
   return {
-    plugins: [react()],
+    plugins: [react(), {
+      name: 'keledon-build-version',
+      generateBundle() {
+        this.emitFile({ type: 'asset', fileName: 'health/version.json', source: JSON.stringify({
+          version: pkg.version,
+          phdkVersion,
+          commitSha: /^[a-f0-9]{40}$/i.test(gitSha) ? gitSha.toLowerCase() : null,
+          builtAt: buildTimestamp,
+        }) })
+      },
+    }],
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "./src"),

@@ -10,6 +10,20 @@ const STORAGE_PREFIX = 'keledon:vendor:storage:v1';
 const PAIRING_PREFIX = 'keledon:vendor:pairing:v2';
 const MANAGED_INTERFACE_PREFIX = 'keledon:managed-interface:storage:v1';
 
+// All current writers emit a 96-bit nonce and a full 128-bit GCM tag.
+// Reject truncated tags and noncanonical encodings before invoking decryption.
+function decodeEnvelopePart(value: string, expectedBytes?: number): Buffer {
+  if (!/^[A-Za-z0-9_-]+$/.test(value)) {
+    throw new Error('Invalid encrypted envelope encoding');
+  }
+  const decoded = Buffer.from(value, 'base64url');
+  if (decoded.toString('base64url') !== value ||
+      (expectedBytes !== undefined && decoded.length !== expectedBytes)) {
+    throw new Error('Invalid encrypted envelope length');
+  }
+  return decoded;
+}
+
 function encryptionSecret(): string {
   const configuredSecret = process.env.KELEDON_VENDOR_KEY?.trim();
   if (configuredSecret) return configuredSecret;
@@ -65,11 +79,11 @@ export function decryptManagedInterfaceSecretAtRest(value: string): string {
   const decipher = createDecipheriv(
     'aes-256-gcm',
     deriveManagedInterfaceKey(),
-    Buffer.from(ivValue, 'base64url'),
+    decodeEnvelopePart(ivValue, 12),
   );
-  decipher.setAuthTag(Buffer.from(tagValue, 'base64url'));
+  decipher.setAuthTag(decodeEnvelopePart(tagValue, 16));
   return Buffer.concat([
-    decipher.update(Buffer.from(ciphertextValue, 'base64url')),
+    decipher.update(decodeEnvelopePart(ciphertextValue)),
     decipher.final(),
   ]).toString('utf8');
 }
@@ -112,11 +126,11 @@ function decryptEnvelope(
   const decipher = createDecipheriv(
     'aes-256-gcm',
     deriveKey(purpose),
-    Buffer.from(ivValue, 'base64url'),
+    decodeEnvelopePart(ivValue, 12),
   );
-  decipher.setAuthTag(Buffer.from(tagValue, 'base64url'));
+  decipher.setAuthTag(decodeEnvelopePart(tagValue, 16));
   return Buffer.concat([
-    decipher.update(Buffer.from(ciphertextValue, 'base64url')),
+    decipher.update(decodeEnvelopePart(ciphertextValue)),
     decipher.final(),
   ]).toString('utf8');
 }

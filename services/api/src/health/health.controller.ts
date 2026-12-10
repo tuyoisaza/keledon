@@ -15,11 +15,19 @@ import { Public } from '../guards/public.decorator';
 import { ApiTags, ApiOperation } from '@nestjs/swagger';
 import { Roles, RolesGuard } from '../guards/roles.guard';
 import { DiagnosticEndpoint } from './endpoint-diagnostics.registry';
+import { buildVersion } from './build-version';
 
 @ApiTags('Health')
 @Controller()
 export class HealthController {
   constructor(private readonly healthService: HealthService) {}
+
+  @Public()
+  @Get('health/version')
+  getBuildVersion(@Res({ passthrough: true }) response: Response) {
+    response.setHeader('Cache-Control', 'no-store');
+    return buildVersion;
+  }
 
   @Public()
   @Get()

@@ -3,6 +3,20 @@ import { createDecipheriv, scryptSync } from "node:crypto";
 const LEGACY_DEVELOPMENT_KEY = "keledon-vendor-secret-key-32!";
 const PAIRING_PREFIX = "keledon:vendor:pairing:v2";
 
+// All current writers emit a 96-bit nonce and a full 128-bit GCM tag.
+// Reject truncated tags and noncanonical encodings before invoking decryption.
+function decodeEnvelopePart(value: string, expectedBytes?: number): Buffer {
+  if (!/^[A-Za-z0-9_-]+$/.test(value)) {
+    throw new Error('Invalid encrypted envelope encoding');
+  }
+  const decoded = Buffer.from(value, 'base64url');
+  if (decoded.toString('base64url') !== value ||
+      (expectedBytes !== undefined && decoded.length !== expectedBytes)) {
+    throw new Error('Invalid encrypted envelope length');
+  }
+  return decoded;
+}
+
 function encryptionSecret(): string {
   const configuredSecret = process.env.KELEDON_VENDOR_KEY?.trim();
   if (configuredSecret) return configuredSecret;
@@ -25,11 +39,11 @@ function decryptPairingEnvelope(value: string): string {
   const decipher = createDecipheriv(
     "aes-256-gcm",
     derivePairingKey(),
-    Buffer.from(ivValue, "base64url"),
+    decodeEnvelopePart(ivValue, 12),
   );
-  decipher.setAuthTag(Buffer.from(tagValue, "base64url"));
+  decipher.setAuthTag(decodeEnvelopePart(tagValue, 16));
   return Buffer.concat([
-    decipher.update(Buffer.from(ciphertextValue, "base64url")),
+    decipher.update(decodeEnvelopePart(ciphertextValue)),
     decipher.final(),
   ]).toString("utf8");
 }
