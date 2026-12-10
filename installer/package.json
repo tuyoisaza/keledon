@@ -1,6 +1,6 @@
 {
   "name": "@keledon/installer",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "KELEDON Installer - Build and packaging logic",
   "scripts": {
     "build": "tsc",
@@ -9,10 +9,27 @@
     "package:linux": "electron-builder --linux"
   },
   "dependencies": {
-    "electron-builder": "^24.9.1"
+    "electron-builder": "26.18.1"
   },
   "devDependencies": {
     "@types/node": "^20.11.0",
     "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=24.24.0 <25"
+  },
+  "overrides": {
+    "app-builder-lib": {
+      "tar": "8.1.7",
+      "@electron/asar": "4.3.4",
+      "@electron/universal": "3.0.6",
+      "minimatch": "11.0.12"
+    },
+    "@electron/rebuild": {
+      "node-gyp": "13.2.0"
+    },
+    "electron-winstaller": {
+      "@electron/asar": "4.3.4"
+    }
   }
 }

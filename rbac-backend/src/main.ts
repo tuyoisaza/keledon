@@ -1,10 +1,13 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
+import { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app/app.module';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
   
+  app.set('query parser', 'extended');
+
   // Enable CORS for development
   app.enableCors({
     origin: true,
@@ -35,11 +38,6 @@ async function bootstrap() {
   console.log(`   GET /api/rbac-analysis/gaps - Get identified gaps`);
   console.log(`   GET /api/rbac-analysis/implementation-plan - Get implementation plan`);
 }
-
-bootstrap().catch((error) => {
-  console.error('❌ Failed to start application:', error);
-  process.exit(1);
-});
 
 bootstrap().catch((error) => {
   console.error('❌ Failed to start application:', error);

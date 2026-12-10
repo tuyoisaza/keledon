@@ -1,3 +1,5 @@
+const { version } = require('./package.json');
+
 module.exports = {
   packagerConfig: {
     name: 'KELEDON Browser',
@@ -12,9 +14,9 @@ module.exports = {
       name: '@electron-forge/maker-squirrel',
       config: {
         name: 'keledon_browser',
-        setupExe: 'KELEDON.Browser-0.1.7-Setup.exe',
+        setupExe: `KELEDON.Browser-${version}-Setup.exe`,
         authors: 'Keledon Team',
-        description: 'Keledon Desktop Browser v0.1.7'
+        description: `Keledon Desktop Browser v${version}`
       }
     }
   ],

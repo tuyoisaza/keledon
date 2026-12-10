@@ -10,9 +10,6 @@ const fastify = Fastify({ logger: true });
 
 const executor = new AutoBrowseExecutor();
 
-await executor.launch({ headless: true });
-console.log('AutoBrowse service initialized');
-
 fastify.get('/health', async () => {
   return { 
     status: 'healthy', 
@@ -103,6 +100,8 @@ const start = async () => {
     const port = parseInt(process.env.PORT || '8765');
     const host = process.env.HOST || '0.0.0.0';
 
+    await executor.launch({ headless: true });
+    console.log('AutoBrowse service initialized');
     await fastify.listen({ port, host });
     console.log(`AutoBrowse service listening on ${host}:${port}`);
     console.log(`Mode: ${executor.getConnectionMode()}`);
