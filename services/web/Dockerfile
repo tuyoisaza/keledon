@@ -2,7 +2,7 @@
 # Railway must use the repository root as the build context because this app
 # consumes the canonical shared/theme-tokens.css from the monorepo root.
 
-FROM node:24.24.0-alpine AS builder
+FROM node:26.15.0-alpine AS builder
 WORKDIR /app
 COPY services/web/package*.json ./
 RUN npm ci

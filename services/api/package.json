@@ -1,6 +1,6 @@
 {
   "name": "cloud",
-  "version": "5.9.5",
+  "version": "5.10.0",
   "description": "KELEDON Backend",
   "private": true,
   "license": "UNLICENSED",
@@ -107,6 +107,6 @@
     "glob@^13.0.0": "13.0.7"
   },
   "engines": {
-    "node": ">=24.24.0 <25"
+    "node": ">=26.15.0 <27"
   }
 }

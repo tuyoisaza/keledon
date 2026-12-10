@@ -1,3 +1,10 @@
+# 5.10.0 - 2026-12-10
+- Apply owner-approved Node 26.15.0 host migration; retain Debian Bookworm and update App Engine source descriptors.
+- Enforce TLS 1.3 X25519MLKEM768 on Google text-generation calls in API/Cloud with native certificate validation and no classical fallback.
+- Bound Google responses/timeouts; preserve zero temperature and distinguish token-limit completion. No secrets/provider requests during development.
+- Correct API PHDK build metadata to 5.1.0. Restore cumulative security commitments and separate source implementation from deployed protection.
+- Static checks only; native/production interoperability UNVERIFIED, UAT NOT RUN. Other cryptographic boundaries remain independently assessed.
+
 # 5.9.3 - 2026-12-10
 - Patch Node24 to24.24.0 across declarations/builders and refresh compatible dependency locks without installation/scripts.
 - Raise vulnerable ws/cross-spawn and legacy-compatible dependency floors; preserve majors and owner controls.

@@ -6,5 +6,8 @@
   "scripts": {
     "start": "python server.py",
     "dev": "python server.py"
+  },
+  "engines": {
+    "node": ">=26.15.0 <27"
   }
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "KELEDON",
-  "repository_sha": "938ca41366e154d1b5b7af2cc4a52f9dde2e2b01",
+  "repository_sha": "f6d396fe057a6bf89926699a4ab6b1c92a683873",
   "reviewed_at": "2026-12-10",
   "boundaries": [
     {
@@ -226,25 +226,31 @@
     },
     {
       "id": "api-google-ai",
-      "scope": "API Google LLM peer",
+      "scope": "API/Cloud Google text generation to generativelanguage.googleapis.com",
       "purpose": "tls_key_establishment",
       "environment": "production target; source assessment only",
       "deployed_revision": null,
       "data_class": "tenant credentials, business data or software integrity",
       "confidentiality_years": null,
       "owner": "KELEDON owner; provider-controlled peer where identified",
-      "support": "UNKNOWN",
+      "support": "SUPPORTED",
       "support_evidence": [
-        "services/api/src/llm/llm.service.ts"
+        "services/api/src/llm/llm.service.ts",
+        "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap",
+        "docs/decisions/pqc-google-transport.v1.md",
+        "https://docs.openssl.org/3.5/man3/SSL_CTX_set1_curves/"
       ],
-      "current_algorithm": null,
+      "current_algorithm": "X25519MLKEM768",
       "target_algorithm": "X25519MLKEM768",
-      "status": "UNVERIFIED",
-      "implementation": null,
+      "status": "PQC_IMPLEMENTED",
+      "implementation": {
+        "source": "services/api/src/security/google-pqc-transport.ts; cloud/src/security/google-pqc-transport.ts; wired from both llm.service.ts",
+        "repository_sha": "f6d396fe057a6bf89926699a4ab6b1c92a683873"
+      },
       "verification": null,
       "exception": null,
       "not_applicable_reason": null,
-      "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change."
+      "next_action": "Obtain authorized deployed revision and negotiated-group evidence; no PQ certificate-signature claim. No live probe or provider write performed."
     },
     {
       "id": "api-ollama",

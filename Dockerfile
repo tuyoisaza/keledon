@@ -5,7 +5,7 @@
 #
 # Build: frontend only (Vite/React), serve via nginx.
 
-FROM node:24.24.0-alpine AS builder
+FROM node:26.15.0-alpine AS builder
 WORKDIR /app
 COPY services/web/package*.json ./
 RUN npm ci

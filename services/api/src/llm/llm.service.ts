@@ -1,3 +1,4 @@
+import { generateGoogleContent } from '../security/google-pqc-transport';
 import { AiAdminService } from '../ai-admin/ai-admin.service';
 import { runtimeAiBudget } from './runtime-ai-budget';
 import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
@@ -360,38 +361,15 @@ export class LLMService implements OnModuleInit {
     systemPrompt: string,
     apiKey?: string,
   ): Promise<LLMResponse> {
-    const { GoogleGenerativeAI } = await import('@google/generative-ai');
-    const genAI = new GoogleGenerativeAI(
+    const response = await generateGoogleContent(
       apiKey || process.env.GOOGLE_AI_API_KEY,
+      request.model || this.model,
+      systemPrompt,
+      request.prompt,
+      request.maxTokens || 500,
+      request.temperature ?? 0.7,
     );
-    const genModel = genAI.getGenerativeModel({
-      model: request.model || this.model,
-    });
-
-    const result = await genModel.generateContent(
-      {
-        systemInstruction: systemPrompt,
-        contents: [{ role: 'user', parts: [{ text: request.prompt }] }],
-        generationConfig: {
-          maxOutputTokens: request.maxTokens || 500,
-          temperature: request.temperature || 0.7,
-        },
-      },
-      { timeout: 30000 },
-    );
-
-    const resp = result.response;
-    return {
-      text: resp.text(),
-      provider: 'google',
-      requestedModel: request.model,
-      finishReason: 'stop',
-      usage: {
-        promptTokens: resp.usageMetadata?.promptTokenCount || 0,
-        completionTokens: resp.usageMetadata?.candidatesTokenCount || 0,
-        totalTokens: resp.usageMetadata?.totalTokenCount || 0,
-      },
-    };
+    return { ...response, provider: 'google', requestedModel: request.model };
   }
 
   private async generateWithOpenAI(

@@ -1,0 +1,7 @@
+{
+  "check": "Static JSON/engine metadata and TypeScript parsing only; no application execution/typecheck/build",
+  "locks": 12,
+  "manifests": 11,
+  "mismatches": [],
+  "parseDiagnostics": []
+}

@@ -1,6 +1,6 @@
 {
   "name": "keledon-desktop-agent",
-  "version": "5.9.5",
+  "version": "5.10.0",
   "description": "KELEDON Desktop Agent - Electron runtime with AutoBrowse",
   "author": "Keledon Team <team@keledon.com>",
   "main": "dist/main.js",
@@ -107,7 +107,7 @@
     ]
   },
   "engines": {
-    "node": ">=24.24.0 <25"
+    "node": ">=26.15.0 <27"
   },
   "overrides": {
     "undici@^6.0.0": "6.29.1",
