@@ -8,6 +8,7 @@ This is a locator, not owner approval, a task queue, acceptance proof, or deploy
 |---|---|---|---|---|
 | decisions | \`node26-assessment\` | [v1](decisions/node26-assessment.v1.md) | — | [v1](decisions/node26-assessment.v1.md) |
 | decisions | \`pqc-google-transport\` | [v1](decisions/pqc-google-transport.v1.md) | — | [v1](decisions/pqc-google-transport.v1.md) |
+| decisions | \`production-recovery\` | [v1](decisions/production-recovery.v1.md) | — | [v1](decisions/production-recovery.v1.md) |
 | plans | \`security-maintenance\` | [v3](plans/security-maintenance.v3.md) | — | [v1](plans/security-maintenance.v1.md), [v2](plans/security-maintenance.v2.md), [v3](plans/security-maintenance.v3.md) |
 
 Legacy root documents remain valid when unmodified; read the canonical PHDK documentation standard for migration rules.

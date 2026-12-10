@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "mode": "auto_force",
-  "status": "ACTIVE",
+  "status": "PARTIALLY_DELIVERED",
   "mandate": {
     "source": "Owner affirmative current conversation 2026-12-09",
     "quote": "Sí, ejecuta PHDK auto force en KELEDON",
@@ -32,17 +32,25 @@
     "closeout_minutes": 20
   },
   "delivery_watch": {
-    "active_minutes": 14,
-    "milestone": "MS-SEC-03",
-    "last_verified_main": "996b755b79de449103d38705adad88e18b7e6278"
+    "window_started_at": "2026-12-10T07:23:15.873655+00:00",
+    "active_minutes_before_session": 0,
+    "active_milestones": [
+      "MS-SEC-02"
+    ],
+    "product_files_pending": 0,
+    "standards_files_pending": 0,
+    "nonprogress_cycles": 0,
+    "last_verified_main": "37440eb75e18f136fbd3d3c4d69ca397f2a5bc08",
+    "last_merged_pr": "https://github.com/tuyoisaza/keledon/pull/308",
+    "allowance_source": "UNKNOWN: no host allowance telemetry"
   },
   "progress": {
     "preflight": "CURRENT 5.1.0",
     "capture": "REUSED bounded scope",
     "design": "NOT_APPLICABLE no visual change",
     "uat": "DEFERRED — OWNER OPT-IN",
-    "security": "12 fresh lock queries: no Critical/High candidates; five moderate candidates; whole-product coverage PARTIAL",
-    "delivery": "Three published source milestones; SEC-02 assessment/remediation unfinished. Earlier reduced-scope completion label corrected."
+    "security": "1 PQC_IMPLEMENTED;0 PQC_VERIFIED;22 UNVERIFIED;5 N/A. Five moderate advisory candidates and provenance gaps remain.",
+    "delivery": "PR308 merged:5.10.0 Node26 and Google hybrid TLS; SEC-02 still incomplete"
   },
   "milestones": [
     {
@@ -62,7 +70,8 @@
       "scope": "cryptographic boundaries, remaining security/standards gaps, integrated Check and delivery",
       "status": "ACTIVE",
       "evidence": [
-        "PR303 / ceb577338c5058c28d6ba7cfd54fce5f20880184"
+        "PR303 / ceb577338c5058c28d6ba7cfd54fce5f20880184",
+        "https://github.com/tuyoisaza/keledon/pull/308 / 37440eb75e18f136fbd3d3c4d69ca397f2a5bc08; Google hybrid TLS implemented; full security assessment remains unfinished"
       ],
       "commitment_ids": [
         "SEC-02"
@@ -88,16 +97,17 @@
         "SEC-04"
       ],
       "scope": "Approved Node 26.15.0 source migration",
-      "status": "PENDING",
-      "delivery_status": "PENDING",
+      "status": "COMPLETE",
+      "delivery_status": "PUBLISHED",
       "evidence": [
-        "current-conversation/request_user_input_async/call_cfad224a817745b584e713b420c17fa2/0"
+        "current-conversation/request_user_input_async/call_cfad224a817745b584e713b420c17fa2/0",
+        "https://github.com/tuyoisaza/keledon/pull/308 / 37440eb75e18f136fbd3d3c4d69ca397f2a5bc08"
       ]
     }
   ],
   "next_action": {
-    "kind": "WORK",
-    "action": "Complete Node owner-choice assessment and implement supported Google API hybrid TLS; preserve all unresolved boundaries."
+    "kind": "DECISION",
+    "action": "Owner Railway recovery choice pending; remaining source security assessments retained under SEC-02."
   },
   "sessions_history": [
     {
@@ -116,7 +126,7 @@
     }
   ],
   "whole_product_security_status": "INCOMPLETE_NOT_CERTIFIED",
-  "goal_status": "ACTIVE",
+  "goal_status": "PARTIALLY_DELIVERED",
   "run_id": "20261209-security-maintenance",
   "repository": "tuyoisaza/KELEDON",
   "target_branch": "main",
@@ -178,16 +188,16 @@
       ]
     },
     "SEC-04": {
-      "status": "PENDING",
+      "status": "DONE",
       "evidence": [
         "docs/decisions/node26-assessment.v1.md",
-        "current-conversation/request_user_input_async/call_cfad224a817745b584e713b420c17fa2/0"
+        "current-conversation/request_user_input_async/call_cfad224a817745b584e713b420c17fa2/0",
+        "https://github.com/tuyoisaza/keledon/pull/308 / 37440eb75e18f136fbd3d3c4d69ca397f2a5bc08"
       ]
     }
   },
   "unresolved_commitments": [
-    "SEC-02",
-    "SEC-04"
+    "SEC-02"
   ],
   "node_owner_choice": {
     "status": "APPROVED",
@@ -195,11 +205,24 @@
     "recommendation": "Migrate repository Node hosts to 26.15.0 preserving bookworm",
     "impact": "Native compatibility and deployed behavior unverified; no data migration",
     "rollback": "Revert isolated Node source commit through PR",
-    "next_action": "Implement approved Node declaration migration",
+    "next_action": "Published via PR308; native/deployed acceptance remains unverified",
     "assessment_evidence": [
       "docs/decisions/node26-assessment.v1.md"
     ],
     "owner_source_ref": "current-conversation/request_user_input_async/call_cfad224a817745b584e713b420c17fa2/0",
     "owner_quote": "Sí, migrar a Node 26.15.0 (recomendado)"
+  },
+  "provider_owner_choice": {
+    "status": "ASKED",
+    "standard": "AGENTS.md provider boundary / EXECUTION_SCOPE.md",
+    "recommendation": "Build current main on existing API/Web Railway services without new resources or scaling",
+    "impact": "Existing usage resumes; API existing migration/empty-DB seed startup runs; no UAT",
+    "rollback": "Only an available verified prior build; currently UNVERIFIED",
+    "next_action": "Await actual owner response; continue source/status evidence publication",
+    "assessment_evidence": [
+      "docs/decisions/production-recovery.v1.md"
+    ],
+    "question": "Authorize rebuild/deploy current main on existing Railway API/Web, preserving resources and no UAT?",
+    "question_ref": "current-conversation/2026-12-10/Railway-recovery-async-question"
   }
 }

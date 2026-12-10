@@ -1,6 +1,6 @@
 # Current task — cumulative security Auto Force, 2026-12-10
 
-[Plan v3](docs/plans/security-maintenance.v3.md). Owner resumed security goal and explicitly approved Node 26.15.0. SEC-01/03 source delivered; SEC-02 assessment/PQC remains active; SEC-04 Node migration pending. Prior reduced-scope completion is superseded, not owner scope removal. No local application tests/build/lint, UAT, provider/key/data writes or spending. Next: scoped source changes, static review, PR/main verification; unresolved external evidence remains open.
+[Plan v3](docs/plans/security-maintenance.v3.md). Owner resumed security goal and explicitly approved Node 26.15.0. SEC-01/03 source delivered; SEC-02 assessment/PQC remains active; SEC-04 Node migration delivered in PR308/main 37440eb75e18f136fbd3d3c4d69ca397f2a5bc08. Product5.10.0. Google TLS hybrid implemented in API/Cloud; production unverified (403 and no current deployment in bounded Railway listing). Prior reduced-scope completion is superseded, not owner scope removal. No local application tests/build/lint, UAT, provider/key/data writes or spending. Next: scoped source changes, static review, PR/main verification; unresolved external evidence remains open.
 
 ---
 
