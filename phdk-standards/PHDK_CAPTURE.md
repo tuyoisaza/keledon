@@ -1,4 +1,13 @@
+## v4.2.0 — ULEDS/feedback discovery for new interactive products
+
+Record the mandatory client, backend/build/deployment, support, and contextual selection channels under `PHDK_ULEDS_STANDARD.md` and `PHDK_CONTINUOUS_IMPROVEMENT_STANDARD.md`. Discover existing logging, privacy/consent, source/URL/component IDs, role/tenant policy, chat audiences, provider logging and hosting/retention constraints. `PHDK_DEVELOPMENT_LEDGER_STANDARD.md` governs long-lived issue/decision history; `PHDK_HEAL_STANDARD.md` governs owner-invoked planning only. Existing apps may lack capabilities: record explicit scoped adoption work rather than silently creating a platform or granting a user change authority.
+
 # PHDK Capture Standard
+
+## Canonical Capture artifact location (v2.73.0)
+
+Apply [PHDK_DOCUMENTATION_STANDARD.md](PHDK_DOCUMENTATION_STANDARD.md) before creating or materially revising requirements documents. In **new** projects, `PROJECT_INTENT.md`, `PROJECT_BRIEF.md`, `PRD.md`, `FEATURES.md` and `REQUIREMENTS_TRACEABILITY.md` below are logical artifact names; authoritative physical locations are `docs/intents/project-intent.vN.md`, `docs/briefs/project-brief.vN.md`, `docs/briefs/prd.vN.md`, `docs/briefs/features.vN.md` and `docs/plans/requirements-traceability.vN.md`. Start with `v0` and record provenance/status in front matter; update `docs/INDEX.md` in the same authorized change. Existing coherent root artifacts remain valid legacy inputs, not an instruction to make duplicate copies. Preserve their content and links until an in-scope migration reconciles consumers. Capture still does not authorize implementation or UAT.
+
 
 ## Consultative tenant-risk discovery
 

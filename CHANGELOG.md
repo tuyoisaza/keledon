@@ -1,3 +1,7 @@
+# PHDK 5.0.0 - 2026-12-09
+- Sync 158 canonical standards and managed instructions; preserve owner restrictions and unrelated work.
+- Record bounded stack review with findings and incomplete deployed/crypto coverage. Product remains 5.9.2.
+
 # 5.9.2 — 2026-10-26
 - Repair the actual Railway TypeScript build error from5.9.1: narrow the optional settings member across legacy/current voice configuration before using locale selection.
 - Preserve the locale fix; no cast or dependency/provider change. Production build is the permitted semantic verification. No local tests/build/lint/typecheck; UAT NOT RUN.

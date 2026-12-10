@@ -1,5 +1,8 @@
 # PHDK Intelligent Execution and Progressive Context Standard
 
+**Indexed documentation context (v2.73.0):** Read [PHDK_DOCUMENTATION_STANDARD.md](PHDK_DOCUMENTATION_STANDARD.md) and the project's generated `docs/INDEX.md` at the relevant lifecycle entry. Load only current task-related active intent/brief/ADR/plan versions plus necessary excerpts for the worker; read historical baselines when reconciling changes, not by default. The index never grants task authority and cannot replace Auto's full current-intent reconciliation.
+
+
 ## Purpose and authority
 
 This standard governs **how** an already-authorized PHDK task is executed, not **whether** new work is authorized. It applies to Capture, Plan, Auto/Auto Force, PMO, Designer, UAT, Check, and maintenance. The latest user instruction, `EXECUTION_SCOPE.md`, tool/runtime access limits, and real security controls remain authoritative. Reading this document never starts background activity or a new lifecycle.
@@ -15,6 +18,8 @@ For every substantive scoped task, choose the simplest effective strategy:
 
 The primary assistant makes the choice without requiring the owner to explicitly request subagents. Do not spawn workers merely because the capability exists. Do not claim a worker was used unless actually launched. If absent, proceed directly/sequentially without blocking.
 
+**An explicit current owner ban on subagents prevails in every PHDK mode, including PMO and Auto Force.** It is not a PHDK defect, and no alternate tool/skill/worker may bypass the ban. Continue directly or sequentially and report that no worker was launched.
+
 **Subagent delegation is a general in-session PHDK execution capability, not PMO-exclusive.** Delegation inherits the primary task's scope and prohibitions; it cannot expand authority. No recursive delegation, unattended or post-conversation agents, recurring queues, schedules, or external paid services without separate authorization. Do not use delegation to evade tool, browser/UAT-phase, GitHub, provider, security, or owner restrictions. A worker may not publish, merge, deploy, alter shared versions, or finalize integrated delivery unless the current user scope and primary integration contract specifically authorize that action; default all such actions to the primary agent.
 
 ## Worker contract and integration
@@ -26,6 +31,8 @@ Include the adopted PHDK version/ref and the relevant current [restriction recor
 The receiving executor must distinguish documented owner authorization from its actual host/tool permissions. A refreshed handoff is evidence, not a permission token: it cannot override a denial, grant new spending or initiate UAT. Report an unresolved executor denial accurately and continue independent permitted work; do not demand the same owner approval again or switch workers/tools to evade the control.
 
 ## Progressive context routing
+
+**Portfolio-first context discipline:** share verified capability contracts and relevant project decisions, not an entire cross-project codebase or catalog in each prompt. For a plausible shared feature, load only relevant `PHDK_REUSE_CATALOG_STANDARD.md` entries and task-specific sections of `TECHNICAL_STACK.md` in Plan; a worker gets only scoped requirements, interfaces, evidence and authorized access. No cross-project permission follows from shareability.
 
 **L0 — Kernel:** active user mandate, non-negotiable authorization/access/security boundaries, and current mode/next action. Use the smallest effective persistent instruction surface.
 
@@ -47,7 +54,7 @@ Record, where exposed by the runtime, the decision strategy, workers truly launc
 
 ## Mandatory decision tests
 
-- Non-PMO Auto, Plan, Check and UAT may use a bounded in-session worker if useful and host-supported, subject to mode-specific access restrictions.
+- Non-PMO Auto, Plan, Check and UAT may use a bounded in-session worker if useful and host-supported, subject to mode-specific access restrictions. During UAT, use [UAT_DEFECT_WORKFLOW.md](UAT_DEFECT_WORKFLOW.md) for the browser evaluator, optional triage or authorized repair worker, and coordinator-owned report and release. Keep one observed deployment per pass.
 - Small or tightly coupled tasks stay direct; dependencies or overlapping writes stay sequential.
 - PMO ownership, milestone delivery, UAT permissions, and security checks remain unchanged.
 - Unsupported workers fall back sequentially, never fabricated.

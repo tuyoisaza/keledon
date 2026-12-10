@@ -1,4 +1,44 @@
+## v4.2.0 — Plan the ULEDS/🤖 continuous improvement baseline
+
+For every new interactive product, include actual, tested application work to implement `PHDK_ULEDS_STANDARD.md` (four event channels and contract), `PHDK_CONTINUOUS_IMPROVEMENT_STANDARD.md` (shared `vX.Y.Z [clipboard] [trash] [🤖]` widget, support chat and contextual component selection) and `PHDK_DEVELOPMENT_LEDGER_STANDARD.md` (persisted incidents/requests/decisions). Use existing approved storage, minimize payloads/cost, design RBAC/tenant/sensitive-form exclusions and retention/erasure, stable component IDs, support fallback without paid LLM, schema migration strategy and hermetic tests. `PHDK_HEAL_STANDARD.md` is an owner-invoked analysis/plan only and not a reason to provision or execute code. For brownfield projects create an owner-authorized scoped milestone; no automatic downstream updates.
+
+## v4.1.0 — Plan data investigations without spawning test infrastructure
+
+For a task that actually requires persisted-state evidence to plan or repair a feature, consult [PHDK_DATABASE_ACCESS_STANDARD.md](PHDK_DATABASE_ACCESS_STANDARD.md). Prefer source/schema/migration evidence first, then only necessary, current owner-authorized and bounded read-only live database diagnostics with target, role, privacy and cleanup constraints. Do not routinely access production merely because a database exists; no scripts/new commands/new services, speculative sampling, writes or UAT from Plan.
+
+## Risk-based test recipe (v3.4.0)
+
+For current and future projects, use `PHDK_TEST_AUTOMATION_STANDARD.md` to select focused tests for material changed behavior. Reuse existing project-native commands via a minimal `tests/phdk-tests.json`, only when applicable. Separate short hermetic local unit/contract/in-process coverage from real API/browser/integration acceptance, which remains explicitly opt-in UAT. No universal framework requirement, route-combination explosion, new test infrastructure or per-milestone ceremony.
+
 # PHDK Plan Standard
+
+## Plan effective post-quantum protection (v4.4.0)
+
+Apply [PHDK_CRYPTOGRAPHY_STANDARD.md](PHDK_CRYPTOGRAPHY_STANDARD.md) within the existing architecture and milestone plan. Reuse one project-owned cryptographic inventory with the Stack Security Review; record purpose, data confidentiality lifetime, transport/at-rest/signature boundary, dependency/provider support and source versus deployed evidence. Prioritize long-lived confidential information exposed to capture now and decryption later.
+
+For each applicable boundary, plan actual supported PQC implementation, migration/rollback and focused verification. For TLS, identify both peers and every termination hop before selecting TLS 1.3 hybrid `X25519MLKEM768`. Distinguish post-quantum key establishment from authentication and signatures; a supported runtime alone is insufficient. A demonstrated compatibility constraint needs its scoped exception, responsible owner, review/expiry date and next action; unknown support needs investigation, not an invented exception or completed protection claim.
+
+New projects include compatible PQC work in their implementation scope. Existing projects distinguish authorized compatible source changes from material breaking migrations, provider/key operations or new spending that need their own scope. Reuse existing plans and evidence; do not create another command, stage or standing scan. Planning does not execute UAT or live TLS/database probes.
+
+## Deliverable-first milestones (v3.3.0)
+
+Apply `PHDK_DELIVERY_STOP_LOSS_STANDARD.md` in existing `MILESTONE_PLAN.md`: ID, concrete capability/enabling base, dependency order, included/excluded scope, critical controls, permitted technical evidence, source target, and actual PR/remote SHA closure criterion. WIP one. Avoid giant domain buckets and unsafe artificial splitting of auth/schema/migrations. The execution plan must produce incremental verifiable deliveries, not only workstream activity.
+
+## Optional tabular workspace proposal (v3.1.0)
+
+When actual user journeys warrant richer multi-record operations, consult `PHDK_FLEXIBLE_DATA_WORKSPACE_STANDARD.md`. Recommend the opt-in profile **per resource** in the existing consolidated setup decisions, specifying relevant capabilities, roles, cost, REUSE/ADAPT/BUILD and baseline CRUD alternative. Record the owner's accept/subset/decline choice and selected capabilities in existing UX/resource matrices. Public catalog `starter.flexible-data-workspace` is `SPECIFICATION_ONLY`, not code that can be downloaded. Without explicit owner opt-in (including Auto Force), do not add optional grid features; preserve baseline CRUD and mandatory data exchange.
+
+
+## Optional private modules library (v2.90.0)
+
+During reuse assessment, consult the sanitized public `PHDK_REUSE_CATALOG.json` as before. If a private module could fit and the current task has real scoped access, consult [PHDK_MODULE_LIBRARY_STANDARD.md](PHDK_MODULE_LIBRARY_STANDARD.md) and its private catalog as **separate** evidence. A private snapshot is not automatically accepted or installable; choose REUSE only for an accepted, compatible, actually accessible version. No private repo access, code copying, remote creation or project upgrade follows from Plan alone.
+
+
+
+## Canonical Plan artifact location (v2.73.0)
+
+Read [PHDK_DOCUMENTATION_STANDARD.md](PHDK_DOCUMENTATION_STANDARD.md) and `docs/INDEX.md` where present. The uppercase names under **Canonical Plan artifacts** are logical contracts, not a requirement to create root-level duplicates. New and materially revised Plan artifacts live under `docs/plans/<kebab-name>.vN.md` (solution/repository/UX architecture, requirements traceability, milestone and implementation plans); individual ADRs and the decision ledger live in `docs/decisions/` with stable IDs. Record draft versus active revisions and source/decision links, refresh `docs/INDEX.md`, and update root `TASK.md` for current execution. Reuse coherent legacy root paths until a safe, scoped migration; do not rewrite all plans merely to change filenames. Plan and Auto's intent-to-implementation reconciliation still use complete, current content.
+
 
 ## Current PHDK baseline and scope
 
@@ -8,8 +48,14 @@ Record the adopted PHDK version/ref, canonical version/ref actually verified, ch
 
 Derive briefs and tasks from that baseline and the actual current owner request. Use the [restriction record](TASK_TRACKING_STANDARD.md#restriction-record) for every operative delivery limit, including its provenance, phase scope and closure condition. A planning choice or worker-only draft-PR limit introduced by the assistant is not an owner prohibition on integrating the whole goal. Link restrictions by ID instead of copying unexplained bans into later phases. Before construction moves to publication, apply [phase-transition reconciliation](MAIN_DELIVERY_STANDARD.md#phase-transition-reconciliation); completing Plan or a milestone does not itself authorize an expanded scope, UAT or spending.
 
+## Risk-based critical-change contract (v2.78.0)
+
+Apply [PHDK_CRITICAL_CHANGE_STANDARD.md](PHDK_CRITICAL_CHANGE_STANDARD.md) when the authorized change materially affects integrity, value, permissions/tenant isolation, irreversible effects or operational continuity, regardless of greenfield/brownfield or business sector. Otherwise record a brief justified NOT_APPLICABLE. Keep the contract in the existing indexed plan: source/target baseline, characterization and domain invariants, decision authority/tolerances, permitted verification and evidence, and transition/recovery prerequisites where relevant. Map it to milestones and pass it to Integration/Check/delivery; do not create a parallel task or approval ledger.
+
+Distinguish TECHNICALLY_DELIVERED, ACCEPTED, CUTOVER_AUTHORIZED and CUTOVER_EXECUTED without changing existing machine-gate fields. Material business semantics are not routine Auto Force defaults. Preserve explicit owner exclusions and revalidate affected assumptions when standards/candidate inputs change; this is not version pinning or permission to skip security Preflight. Authoring synthetic characterization cases does not authorize executing local behavioral tests, provisioning an environment, initiating UAT or touching real data. Inspect autodeploy/startup migration effects so source delivery cannot silently trigger an unauthorized operational transition.
+
 ## Default Node.js runtime selection
-For Node.js stacks, follow the runtime selection profile and [Stack Security Review](PHDK_SECURE.md#stack-security-review). Prefer the newest compatible patched Active LTS for new projects, or supported Maintenance LTS when no Active LTS exists or is compatible; record the fallback and support deadline. For existing supported majors, recommend their security patches first; EOL or major migrations require compatibility work. Record declared, resolved, build and observed deployed versions separately. Review the complete actual stack at initial architecture selection and refresh affected evidence on material changes, including frameworks, native dependencies, images and data engines. Reuse current evidence instead of repeating a full audit at every stage; missing provider access or exact runtime evidence remains UNVERIFIED.
+For Node.js stacks, follow [technical_stack.md](technical_stack.md#official-nodejs-26-lts-selection-and-migration-policy-v320) and the [Stack Security Review](PHDK_SECURE.md#stack-security-review). **New projects MUST target patched Node.js 26.x Active LTS** by default, documenting any supported Node 24/22 Maintenance LTS fallback with reproducible incompatibility, ADR, EOL and Node 26 revisit date. For **existing projects**, recommend a Node 26 migration with dependency/native/host compatibility matrix, authorized scope, static evidence and rollback/deployment plan; do not silently execute a major upgrade in Plan, Auto or Force. Continue permitted same-major security patches on a supported runtime, flag Node 20/EOL for prioritized migration and preserve real owner/provider/security boundaries. Record declared, resolved, build and observed deployed major/patch versions separately; missing deployed evidence remains UNVERIFIED.
 
 
 ## Risk-proportionate tenant isolation and encryption
@@ -20,25 +66,42 @@ For multi-tenant plans, apply `PHDK_TENANT_RISK_STANDARD.md` and consume `TENANT
 
 Apply `PHDK_PROJECT_MANAGEMENT_STANDARD.md` during Plan. Classify the delivery approach as predictive, adaptive or hybrid from actual requirement stability/uncertainty, then create or refresh `MILESTONE_PLAN.md`.
 
-Milestones are value/acceptance boundaries, not PHDK lifecycle stages. Every in-scope commitment and implementation task/workstream must map to a milestone. Each milestone needs a stable `MS-###` ID, value outcome, linked requirements, included workstreams/tasks, dependencies, material risks/domain impacts, acceptance criteria/evidence, expected SemVer impact, and UAT user-goal intent. Prefer vertical, independently coherent increments; do not reserve an exact version number during planning because current `main` may advance before delivery.
+Milestones are value/acceptance boundaries, not PHDK lifecycle stages. Every in-scope commitment and implementation task/workstream must map to a milestone. Each milestone needs a stable `MS-###` ID; the concrete user capability gained and representative journey the user can complete; linked requirements; included scope/workstreams/tasks and explicit exclusions; dependencies; material risks/domain impacts; acceptance criteria and permitted evidence; an evidence summary distinguishing what is working, simulated/mocked and `NOT RUN`/`UNVERIFIED`; delivery target and applicable authorization reference; expected SemVer impact; UAT user-goal intent; and the next milestone or terminal goal. Prefer vertical, independently coherent increments; do not reserve an exact version number during planning because current `main` may advance before delivery. A screen, mock, scaffold or isolated infrastructure layer is not a complete user capability unless the milestone explicitly defines and verifies that enabling capability.
 
 Inside Auto/Auto Force, completing a milestone triggers the milestone publication gate: relevant verification → version reconciliation/bump → version-prefixed commit → scoped PR → merge to `main` → remote SHA/version readback → continue from refreshed `main`. Ending Capture, Plan, Design, PMO, UAT or another lifecycle stage by itself never triggers a version.
 
 When available, prefer the planning/task-breakdown and detailed implementation-plan capabilities registered in `SKILLS_REGISTRY.md`; PHDK's milestone, authorization and delivery rules override any external skill's checkpoint/commit/approval conventions.
 
+## Estimating human-equivalent effort (v2.75.0)
+
+Follow [PHDK_EFFORT_ESTIMATION_STANDARD.md](PHDK_EFFORT_ESTIMATION_STANDARD.md). Plan decomposes `MILESTONE_PLAN.md` sufficiently to estimate human-focused hours per value milestone with integration, security and technical delivery once, documenting assumptions/uncertainty. The initial figure is provisional until PMO finalizes workstreams or a single-workstream Auto confirms its scope. Show the baseline after that decomposition but **before** implementation begins; it does not request another approval, predict AI runtime or imply calendar dates.
+
+## Portfolio reuse and stack policy
+
+**Portfolio-first:** begin with `technical_stack.md` and the actual project's compatible architecture. The defined, evolvable default exists so knowledge, modules and operational practices transfer across related projects, not to impose unnecessary brownfield rewrites. Record material exceptions in architecture decisions; do not silently introduce new platforms or provider changes.
+
+**Reuse-first:** before implementing a common capability that plausibly repeats across projects, consult `PHDK_REUSE_CATALOG_STANDARD.md`, relevant already shared/installed modules and `PHDK_REUSE_CATALOG.json`. Compare **REUSE, ADAPT and BUILD** rather than assuming a catalog listing is an implemented or suitable package.
+
+When material, create/update `REUSE_ASSESSMENT.md` with fit, integration cost, maintenance burden, dependencies, compatibility, security, license and evidence, then map the decision to the affected milestone/tasks. Only `ACCEPTED_VERSIONED` entries may be selected as REUSE; candidate/reviewed implementations require current-project revalidation and may be considered for ADAPT, while `SPECIFICATION_ONLY` has no implementation. Identify promising donor modules without delaying the active project merely to generalize them; contribution/extraction can follow after the product capability works.
+
+A delivered capability can become a separately authorized **proposed** shared-package contribution, never an automatic cross-project edit. Preserve the existing GitHub-connected production route and the local-build/hosted-UAT boundary in `PHDK_PRODUCTION_VERIFICATION.md`.
+
+
 ## Mandatory product UX/UI planning and Design handoff
 
 For every user-facing interface, implement `PHDK_UX_UI.md` in greenfield or brownfield mode. Plan must produce `UX_RESEARCH_BASELINE.md`, `UX_JOURNEYS.md`, `UI_DESIGN_SYSTEM.md`, and `UX_UI_DECISIONS.md` alongside `UX_ARCHITECTURE.md`, link critical journeys to requirements and implementation tasks, and preserve valid existing workflows in redesigns. Do not declare Plan exit passed with these missing, unless the current scope has no applicable UI and has documented N/A.
 
-Plan fixes the technical stack, content/navigation architecture, existing brand constraints and draft design-system/component boundaries. **Final visual selection belongs to `PHDK design`, stage 25-design, after Plan and before affected UI implementation.** Mark pending aesthetic choices explicitly in the existing design artifacts; do not demand a finished approved style guide as a prerequisite to entering Design. Design refines the same files with references, alternatives, previews, final tokens/component mappings and decision provenance, then updates affected implementation/milestone tasks.
+Plan fixes the technical stack, content/navigation architecture, existing brand constraints and draft design-system/component boundaries. **Final visual selection belongs to `PHDK design`, stage 25-design, after Plan and before affected UI implementation.** Mark pending aesthetic choices explicitly in the existing design artifacts; do not demand a finished approved style guide as a prerequisite to entering Design. Design refines the same files with references, consolidated coded choices, separately attributed motion decisions, composite previews/state storyboards, tokens/component mappings and provenance, then updates affected implementation/milestone tasks.
 
-Normal Auto and standalone Design ask one unresolved visual question at a time and wait for the owner's selection/preview approval. Auto Force makes and records the choices as `AGENT_SELECTED_AUTO_FORCE` and continues without a PHDK visual-approval pause. Reuse valid owner decisions; preserve actual owner restrictions and the no-local-runtime/no-Docker/no-new-environment boundary in `PHDK_PRODUCTION_VERIFICATION.md`. A plan, generated mockup or source specification is not runtime verification.
+Normal Auto and standalone Design show one full coded visual/motion choice map, recommended bundle and integrated preview; the owner approves all or overrides selected codes, with final acceptance after material preview changes. Auto Force makes and records the choices as `AGENT_SELECTED_AUTO_FORCE` and continues without a PHDK visual-approval pause. Reuse valid owner decisions; preserve actual owner restrictions and the no-local-runtime/no-Docker/no-new-environment boundary in `PHDK_PRODUCTION_VERIFICATION.md`. A plan, generated mockup or source specification is not runtime verification.
 
 ## Mandatory administration architecture
 
 Apply `ADMIN_CONSOLE_STANDARD.md` to every applicable portal. Define `ADMIN_ARCHITECTURE.md`, `ADMIN_CAPABILITY_MATRIX.md`, `ADMIN_SETTINGS_REGISTRY.md`, and `AI_WORKFLOW_CATALOG.md` (only if AI applies) as required Plan/evolving implementation outputs. Fix the authorized tenancy decision, platform vs tenant admin ownership, server-side permissions, isolation boundaries, protected secret storage, UAT profile-switch mechanism, navigable Configuración tabs, localization/themes, backup and audit flow, integration/AI graph input/output contracts, migrations and rollback, and explicit source/API/test traceability. Break missing functions into actual UI+API+DB+test work, never just documentation scaffolding. Document unknown sensitive decisions rather than silently promoting single-tenant to multi-tenant.
 
 ## Mandatory resource CRUD architecture
+
+Include template download, populated native XLSX export and each applicable import format in the existing resource × role × surface matrix under the [tabular data exchange standard](TABULAR_DATA_EXCHANGE_STANDARD.md). Record authorized fields, import/approval permissions, tenant boundaries and justified exceptions.
 
 For applicable apps, apply `CRUD_STANDARD.md`: inventory managed entities, role and public exposure, document `CRUD_MATRIX.md` per resource × role × surface, resolve admin detail access and appropriate C/R/U/D policies with backend authorization, and plan exceptions and test coverage. Include the matrix in Plan handoffs. Do not assume all roles get full CRUD.
 
@@ -232,7 +295,7 @@ Do not invent branding or visual art direction unsupported by intent. Standalone
 
 ### 4. MILESTONE_PLAN.md
 
-Define the ordered value-delivery roadmap required by `PHDK_PROJECT_MANAGEMENT_STANDARD.md`. Map milestones to commitments, requirements, workstreams/tasks, dependencies, risks, acceptance evidence, expected SemVer impact and UAT user-goal intent. Record actual version/PR/main evidence only after execution. Include the selected Design baseline as a dependency for applicable UI work, not as a mandatory separate release milestone.
+Define the ordered value-delivery roadmap required by `PHDK_PROJECT_MANAGEMENT_STANDARD.md`. Map milestones to commitments, requirements, user capability/journey, included/excluded scope, workstreams/tasks, dependencies, risks, acceptance evidence, working/simulated/not-run evidence, delivery target/authorization, expected SemVer impact, UAT user-goal intent and next milestone. Record actual IMPLEMENTED/PUBLISHED/DEPLOYED/ACCEPTED state and version/PR/main evidence only after execution. Include the selected Design baseline as a dependency for applicable UI work, not as a mandatory separate release milestone.
 
 ### 5. IMPLEMENTATION_PLAN.md
 
@@ -329,6 +392,7 @@ Do not introduce infrastructure/services merely because they are common architec
 Before Plan is complete:
 
 - the adopted PHDK baseline and any upstream-verification limits are recorded;
+- critical-change applicability and the required risk contract or justified NOT_APPLICABLE are recorded under `PHDK_CRITICAL_CHANGE_STANDARD.md`;
 - operative restrictions have classified provenance, scope and, for phase limits, a closure condition in the linked task record;
 - every P0 requirement maps to a target architecture capability;
 - all major components have clear responsibilities;
@@ -372,6 +436,7 @@ When Plan completes or is reused inside a lifecycle run:
 - snapshot the material Plan outputs, including `SOLUTION_ARCHITECTURE.md`, `REPOSITORY_ARCHITECTURE.md`, `UX_ARCHITECTURE.md`, draft design artifacts, `MILESTONE_PLAN.md`, `IMPLEMENTATION_PLAN.md`, relevant architecture decisions, and TASK integration;
 - record the architecture quality/exit gate;
 - link the adopted PHDK baseline, current restriction IDs and any reconciled phase-transition record; preserve earlier snapshots as history;
+- link the applicable critical-change contract and its material unresolved decisions, verification permissions and recovery prerequisites;
 - declare what Design must verify before visual selection, or why Design is NOT APPLICABLE for this scope;
 - retain the architecture/dependency inputs that PMO will consume after the Design gate.
 

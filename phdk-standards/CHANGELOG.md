@@ -1,170 +1,290 @@
-## v2.68.0 — 2026-10-25
+## v5.0.0 — 2026-12-09
 
-### One-command forced upgrade and Auto Force
-- Redefine exact `PHDK upgrade force` as a composite foreground command: complete forced PHDK synchronization, Stack Security Review, eligible central-status publication and verification, then transition immediately into `PHDK auto force` without asking the owner for a second command.
-- Continue an already identified authorized development goal when present. When none exists, use a bounded repository-maintenance goal: reconcile current code/configuration with current PHDK and recorded product intent, remediate compatible in-repository security/standards gaps, complete applicable Check/remediation and normal delivery, and do not invent new product features.
-- Reuse the upgrade phase's fresh stack-review evidence as the Auto baseline when inputs and advisory freshness are unchanged. Do not duplicate the same review immediately.
-- Preserve Auto Force boundaries: no automatic UAT, no major/material migration decision, no provider/new-infrastructure write, spending, secret/account operation or bypass of actual controls.
+### MAJOR — Evidence-bounded security closure
 
-### Verification and adoption
-- Reconcile Upgrade, Auto, native managed rules, AGENTS, SKILL and README so the chained transition is visible from active entrypoints.
-- Bare `PHDK upgrade` remains sync/review-only. Publishing this release does not start Auto in dormant repositories; the composite behavior activates only when the owner explicitly invokes `PHDK upgrade force`.
+- Add six-category security coverage, explicit runtime-major assessment and cross-checks against the existing cryptographic inventory and commitment baseline.
+- Separate goal completion from partial delivery; reject omitted/incomplete evaluations, unresolved authorized work and unsupported negative conclusions. Retain bounded external uncertainty without requiring optional UAT.
+- Distribute the completion companion and reconcile Secure, Auto, Upgrade, Check, commitments, communication and native routing.
+- Evidence v2 is required for new goal claims; historical v1 remains usable with `--claim delivery`. No downstream migration, provider changes or security-certification claim.
 
-## v2.67.0 — 2026-10-25
+### Verification
 
-### Auto owns compatible stack security maintenance
-- Make every new `PHDK auto` and `PHDK auto force` run perform one fresh Stack Security Review during Preflight, even when canonical PHDK is already current. Reuse the resulting evidence at unchanged later stages instead of requiring a separate Upgrade command.
-- Treat compatible repository-owned security maintenance discovered by Auto as part of the existing development mandate: supported same-major runtime security patches such as Node.js patch releases, compatible dependency security fixes, and aligned repo-owned runtime/build declarations, lockfiles and pins.
-- Revalidate affected static/security evidence and continue normal Auto versioning and delivery without asking the owner for a second security-remediation command.
-- Preserve boundaries for major runtime migrations, material breaking dependency migrations, provider administration/new infrastructure, spending, secrets/account operations, UAT and explicit owner exclusions. Standalone Upgrade remains read-only with respect to product remediation unless separately authorized.
+- 59 focused offline regression checks passed; canonical and installed-layout coherence passed (158 manifest mappings).
+- Source/diff review and whitespace checks passed; no downstream application or UAT executed.
 
-### Verification and adoption
-- Reconcile Auto, Preflight, Secure, native managed rules, AGENTS, SKILL and README so the same behavior is visible from all active entrypoints.
-- Publishing this release does not retroactively execute Auto in dormant repositories. Downstream repositories adopt the behavior when they next synchronize PHDK or run a clean Preflight that adopts this version.
+## v4.4.1 — 2026-12-08
 
-## v2.66.0 — 2026-10-25
+### PATCH — Remove canonical whitespace findings
 
-### Central downstream repository status registry
-- Add `PHDK_REPOSITORY_STATUS.md` as a vendored contract for eligible PHDK repositories under `tuyoisaza/*`. During foreground PHDK work, repositories that already have canonical-PHDK write access publish or refresh `docs/repos/<repo>/status.md`.
-- Record installed versus canonical PHDK version, observed repository SHA, evidence-backed tech-stack versions and an independent Stack Security Review status so maintainers can identify both standards drift and security/version drift without conflating them.
-- Route Upgrade/Force, Preflight adoption and native managed instructions through the registry. Missing canonical write access is non-blocking and never triggers a credential request.
-- Keep the registry explicitly foreground-only: no telemetry, repository crawler, scheduler, GitHub Action, webhook, background retry or autonomous cross-repository maintenance is introduced.
+- Replace Markdown trailing-space hard breaks with explicit `<br>` elements while preserving the rendered line breaks.
+- Remove the extra blank line at EOF from `scripts/phdk_coherence_quality.py`.
 
-### Verification and adoption
-- Add the registry standard to the vendoring manifest and document the canonical `docs/repos/<repository-name>/status.md` location.
-- Publishing this PHDK release does not populate every downstream status record. Each eligible repository reports itself when a foreground PHDK session runs with sufficient evidence and existing access.
+### Verification
 
-## v2.65.3 — 2026-10-23
+- `git diff --check` — PASS.
+- `python scripts/phdk_coherence_check.py` — PASS; 157 manifest mappings, static only.
+- Behavioral test suites — NOT RUN under the active local verification restriction.
 
-### Publish the optional Company Co document importer corpus
-- Publish the existing fictional 2025 quality-management dossier as 35 logical documents covering 17 processes, with individual PDF and Word files, consolidated alternatives, completed records and blank forms.
-- Include an obsolete revision, an image-only PDF for OCR, ten documented extraction cases, machine-readable expectations and integrity metadata. Preserve the canonical Company Co people, departments and commercial baseline.
-- Add an English corpus index and discoverable links from README and the Company Co reference. Keep the business documents in Spanish and the optional corpus outside the standards vendoring manifest.
-- Treat the ISO 9001:2015 / Amendment 1:2024 reference as historical simulation, with no actual certification claim or new execution policy, command, provisioning or automatic UAT behavior.
+## v4.4.0 — 2026-12-05
 
-### Verification limits
-- Review the corpus inventory, document hashes, internal references, rendered pages and publication diff. Run the existing static PHDK coherence check and verify release metadata and remote publication separately.
-- The importer itself and runtime UAT were not executed. This documentation publication does not upgrade downstream projects or deploy an application.
+### MINOR — Post-Quantum by Default, Compatibility by Exception
 
-## v2.65.2 — 2026-10-23
+- Require actual standardized, maintained and interoperable PQC for applicable authorized implementations, with native TLS 1.3 / X25519MLKEM768 as the preferred transport profile. Distinguish key establishment, signatures and symmetric encryption; preserve protocol interoperability and authentication.
+- Add `PHDK_CRYPTOGRAPHY_STANDARD.md`, a project-owned per-boundary inventory contract/schema, synthetic example, read-only evidence-consistency validator and native Node/OpenSSL reference configurations. Evidence-backed exceptions have owners, review dates and remediation; configuration/support alone cannot earn PQC_VERIFIED.
+- Integrate existing Plan/Auto/Secure/Check/Upgrade/Preflight, stack, tenancy/database, tests/UAT, Help and managed agent/skill/native routing, with canonical/installed-layout guards and bounded hermetic regression tests.
+- Preserve current implementation authority, separate post-Upgrade Auto consent, explicit-only UAT, real security controls and provider/spending boundaries. No new command, stage, service, scanner, background job or automatic downstream rollout. Railway PQC remains unverified per hop; this standards release is not production protection evidence.
 
-### Resolve build and hook ambiguity before asking
-- Add an ordered decision procedure to the existing hook standard and route native managed instructions, agent/skill entrypoints, Auto, verification and delivery through it before execution, BLOCKED or a user question.
-- Distinguish permitted compiler/static tooling from import/require load checks of compiled application/API modules, including checks with networking/listeners disabled. Classify mixed command chains and provenance before choosing a correction.
-- Repair only authorized proven PHDK-managed local invocations, retain runtime source and disclose NOT RUN coverage. Preserve independent owner/external/unknown controls and their required ordering; prepare concrete unresolved decisions without local-runtime exception prompts or duplicate approvals.
-- Reconcile older local-suite instructions in enforcement and verification with production-first policy. No automatic UAT, new CI, provider change or infrastructure route is introduced.
-- Add bounded static guards for on-demand routing, the installed managed block, manifest dependencies and six decision scenarios. Keep VERSION, README and CHANGELOG synchronized. Integrate on v2.65.1 while preserving Stack Security Review and canonical/vendored static-check compatibility.
+## v4.3.0 — 2026-11-19
 
-### Verification limits
-- Static source checks and independent review are recorded in the release checkpoint. The scenarios document expected decisions; no local behavioral tests, downstream agent execution, UAT or project upgrade is claimed.
+### MINOR — Mandatory optional-to-user microphone dictation in Juleth
 
-## v2.65.1 — 2026-10-23
+- Require in-panel microphone speech-to-text beside editable typed input for new interactive Juleth implementations and separately owner-authorized brownfield adoption, while preserving the fixed top-left `vX.Y.Z [clipboard] [trash] [🤖]` row.
+- Define explicit user gesture/permissions, supported/unsupported browser detection, observable start/stop/cancel, editable transcript and manual submission, user-language considerations, timeout/teardown and full text fallback.
+- Protect privacy: no app-side raw audio storage/upload/logging or silent recording; disclose that browser recognition may involve a remote provider and disable voice if product policy forbids it. No new paid AI/STT provider, service, job, autonomous agent or provider configuration.
+- Reconcile Continuous Improvement, ULEDS, diagnostics, Design/UX, Check, explicit-only UAT, future starter catalog/profile, README/Evolution/release markers and offline source-policy tests. No downstream rollout or runtime acceptance implied; starter remains SPECIFICATION_ONLY.
 
-### Preserve downstream static-hook compatibility
-- Format the six manifest-owned Python helpers with Ruff 0.7.0 and split the updater's grouped import into identical-order individual imports. This is a mechanical source correction: command contracts, review obligations, permissions and runtime behavior are unchanged.
-- Preserve the README hard line break using Markdown backslash syntax, remove one redundant EOF newline from each of the design guide and the oldest changelog archive, and retain the historical text.
-- Keep the 78 source/destination manifest mappings and exact-copy distribution contract unchanged. Existing downstream Ruff and source-hygiene checks remain enabled; no hook, configuration or vendored exception is introduced.
+## v4.2.2 — 2026-11-19
 
-### Static verification and limits
-- Formatting preserves the exact AST for all six helpers. The subsequent updater import split is the only structural AST difference; import order and the rest of its AST are identical. Static compilation with normalized source positions produces equivalent code for all six helpers; no helper behavior or application tests are executed for this comparison.
-- Record pinned Ruff/source-hygiene, canonical and installed-layout coherence, manifest, version and outgoing-source checks in `PHDK_COHERENCE_REPORT.md`. Source publication and downstream adoption require separate verification.
+### PATCH — Restore native Stack Security Review routing
 
-## v2.65.0 — 2026-10-23
+- Restore the explicit Secure section link inside the managed native block without changing post-upgrade Auto consent or execution permissions.
+- Remove trailing whitespace from the ULEDS correlation contract.
+- Verify canonical and installed manifest layouts and retain a negative regression for missing native security routing; no downstream adoption or UAT is implied by this release.
 
-### Stack security review on upgrade
-- Require a bounded read-only Stack Security Review for every explicit Upgrade/Force, including no-op synchronization, and once when foreground Preflight actually adopts a new canonical version.
-- Reuse Secure as the canonical evidence contract for all workspace/service roles: distinguish declared, resolved, build and observed deployed versions; review current official advisories, support/EOL, dependency/native compatibility, images and data engines.
-- Report standards synchronization, review coverage and security findings independently. A successful vendor update cannot clear product vulnerabilities; findings do not prevent safer standards from being delivered.
-- Replace the stale Node 20 minimum with supported, security-patched LTS selection. Prefer compatible Active LTS for new projects, allow a documented supported Maintenance LTS fallback, and recommend patches within existing supported majors before migration.
-- Route Upgrade, Preflight, Plan, Check, execution/delivery and native agent entrypoints coherently. The foreground updater exposes pending review obligations without pretending to execute a security scan. Static coherence checks understand canonical and vendored manifest destinations.
-- Reconcile touched legacy local-test instructions with production-first verification. Preserve owner customizations, actual controls, explicit-only UAT and separately authorized remediation/delivery.
+## v4.2.1 — 2026-11-18
 
-### Verification and adoption
-- Source/diff, Python syntax, manifest/native-block and static coherence verification are required; no local behavioral tests, Docker, UAT, new scanners, hosted workflow dispatch or provider mutations are introduced.
-- This release does not claim every project is updated or its application dependencies patched. Downstream adoption and security evidence must be verified per repository.
-- v2.64.0 was already proposed by the independent encryption/KMS PR when this release was prepared; its unmerged changes are not included.
+### PATCH — Cross-lifecycle ULEDS coordination and validation hardening
 
-## v2.63.2 — 2026-10-23
+- Audit PHDK v4.2.0 source/manifest/commands and reconcile four-channel ULEDS, Development Ledger, the always-visible 🤖 support launcher and planning-only `PHDK heal` across onboarding/Help, UX/Design, stack, PMO/commitments, Auto, Secure/tenant, Check/verification, explicit-only UAT, documentation, retrospective and reusable starters.
+- Vendor `PHDK_OBSERVABILITY_ANALYTICS.md` once so installed projects can read its optional monitoring guidance; GA4, Clarity, OTLP/Grafana and paid AI remain separately approved. Add `starter.uleds-continuous-improvement` to the reusable catalog as `SPECIFICATION_ONLY`, with no claimed implementation, downloadability or tests.
+- Clarify new interactive vs API-only/static applicability, canonical server-stamped event provenance, copying bounded diagnostics without uploading customer content, clear-cache not deleting persisted records, source availability and the consent boundary between support feedback, Heal proposals and approved Auto work.
+- Harden the offline ULEDS validator against missing and unexpected fields, malformed/unhashable values, incorrect channel/type pairings, missing error payloads, invalid extensions and SemVer, and oversized events. Align JSON Schema conditions and UTC stamps.
+- Expand source-policy and negative regression tests, remove the hard-coded 4.2.0 test version, and add a release coherence audit. Preserve owner, tenant, existing hook and spending controls, WIP/stop-loss, explicit UAT, no background agents or provider settings writes. No downstream products were modified.
 
-### Reconcile phase limits with current owner authorization
-- Require Plan to load and record the verified applicable PHDK baseline before deriving briefs, plans and tasks; distinguish adopted and verified canonical versions.
-- Classify restrictions by lifetime and provenance in the existing task record. Retain source, known date, scope, closure condition and superseding instruction; never attribute assistant-created restrictions to the owner or treat phase completion as a permission grant.
-- Reconcile TASK, plan, STATUS, Auto mandate and affected worker context before construction-to-publication transitions. Keep owner authorization, technical permission, costs and explicit-only UAT separate; do not duplicate an approval already granted or claim that a document edit clears an executor denial.
-- Align delivery, execution, planning, delegation and agent entrypoints; add bounded static coherence guards without changing executor permissions or introducing a new runtime authority mechanism.
-- Preserve the concurrently published v2.63.1 manifest repair and release history. Normalize escaped newlines at the touched agent/native entrypoint boundaries without changing policy.
+## v4.2.0 — 2026-11-18
 
-### Verification limits
-- Static/source verification is recorded in the delivery checkpoint; no local behavioral tests, Docker, UAT, provider operations or downstream project changes are part of this correction. Publishing PHDK does not resolve DEBATE's executor permission or prove its deployment.
+### MINOR — ULEDS, Development Ledger, Continuous Improvement support and PHDK heal
 
-## v2.63.1 — 2026-10-23
+- Add mandatory minimal four-channel `PHDK_ULEDS_STANDARD.md` for new interactive applications: browser/client, backend/build/deployment, support chat, and contextual component feedback, with a CloudEvents-compatible v1 JSON Schema, four synthetic examples and offline validator. Use version, route, component, trace, role/tenant, provenance, severity, redaction, finite retention and ingestion/cost budgets.
+- Add `PHDK_DEVELOPMENT_LEDGER_STANDARD.md` for enduring sanitized incident, request, proposal, decision and delivery traceability; add `PHDK_CONTINUOUS_IMPROVEMENT_STANDARD.md` for support tickets, clarifications and contextual selection. Extend mandatory shared widget to **`vX.Y.Z [clipboard] [trash] [🤖]`** at top-left on public/login/app/admin, regardless of debug mode. The rightmost user-requested literal emoji opens the guarded Continuous Improvement support drawer.
+- Register conversational `PHDK heal` as **foreground read-only analysis + development-plan proposal**, with `--diagnose` report-only and separately requested `--plan` sanitized plan-document work. Never execute suggestions, code changes, UAT, provider/DB writes, role bypasses, background workers or automatic continuation from untrusted user support messages.
+- Reconcile README/Evolution/manifest/Help/catalog/agent/skill/native, Scope/Preflight, Capture/Plan/Auto/Check/UAT, observability, documentation, admin and diagnostics. Preserve provider/GA4/Clarity opt-in, tenant privacy, owner permission boundaries and honest SOURCE_UNAVAILABLE statuses. No consumers, live services or hosting configuration are changed by this standards release.
+- Add offline fixtures/contract tests and fix the previous version-specific DB policy test to recognize later valid releases.
 
-### Repair canonical manifest vendoring
-- Remove literal escaped newline delimiters from the PHDK_SECURE.md manifest mapping so all sources resolve inside the canonical repository and downstream upgrades can validate the distribution.
-- Normalize the escaped line breaks in the previous release note; align VERSION and the README release marker.
-- Static distribution repair only. No downstream product implementation, UAT, provider operations, or policy changes are authorized by this patch.
+## v4.1.0 — 2026-11-17
 
-## v2.63.0 — 2026-10-22
+### MINOR — Scoped read-only live database diagnostics (no new command)
 
-### Hybrid PHDK Secure
-- Add standalone `PHDK secure` and milestone security deltas plus consolidated pre-Check security gate in Auto/Force.
-- Add `PHDK_SECURE.md` to the vendoring manifest; align Plan, lifecycle, Check, native agent entrypoints and README. Require patched Active LTS Node.js compatibility and npm supply-chain checks for Node.js projects. Preserve explicit-only UAT and production-first static verification.
-- This standards release does not assert downstream adoption, runtime security validation or application deployment.
+- Add manifest-vendored `PHDK_DATABASE_ACCESS_STANDARD.md` for current owner-authorized development/investigation tasks genuinely needing deployed database state: discover safe target/privileges, prefer an existing private path or Railway ephemeral tunnel, apply read-only least privilege, bounded queries and verified cleanup.
+- Reconcile `EXECUTION_SCOPE.md`, PostgreSQL stack, production verification, hermetic test runner, Plan/Auto/Check/Preflight, and AGENTS/SKILL/native agent routing. Reads do **not** trigger UAT; database changes, seed/migrations, real functional tests and provider configuration still need their independent authorizations. A new TCP proxy/public exposure never follows from diagnostic consent.
+- No `PHDK db` or other command, script, new service, credentials, background work, hosted test, automatic project adoption or live connection. Include source-level regression checks and preserve unrelated owner/host controls.
 
-## v2.62.1 — 2026-10-22
+## v4.0.0 — 2026-11-16
 
-### Reconcile explicit-only UAT throughout active guidance
-- Replace obsolete automatic UAT transitions in acceptance, Auto/Force, lifecycle, PMO, milestone delivery, Check/remediation, SEO/AEO and completion guidance. Auto keeps stages 45/50/60 `DEFERRED — OWNER OPT-IN` and reports development/delivery separately from `UAT NOT RUN`; absent acceptance artifacts and historical UAT failures do not reopen completed development.
-- Preserve the existing command boundaries: fresh explicit `PHDK uat` includes necessary Prep; standalone `PHDK uat prep` prepares only; UAT Fix requires explicit invocation or repair authorization within an explicitly initiated UAT run. Designer and source remediation do not implicitly authorize acceptance.
-- Put the binding rule inside the distributed native `PHDK-MANAGED` block, restore SKILL YAML front matter to the start of the file, and align entrypoints, boards, examples, commitment criteria and optional acceptance evidence without weakening actual owner, host, security or required-check controls.
-- Align affected acceptance/security guidance with the existing production-only verification policy: legitimate application/provider sessions, uniquely run-owned synthetic records, server-side role/tenant enforcement, expiry/revocation and verified cleanup. No new test issuer, staging/database or authentication bypass is authorized.
-- Add bounded static coherence guards for deferred stages, explicit entrypoints, native managed rules, SKILL distribution/front matter and known obsolete affirmative transitions. Keep archived history outside the active-policy scan and reject unsafe scan paths. Update UAT Prep regression source to the current policy; behavioral tests and UAT were not run.
-- Record source/static verification and its limits in `PHDK_COHERENCE_REPORT.md` and the prepublication delivery checkpoint. Publishing canonical PHDK does not upgrade downstream projects or reload existing agent sessions.
+### MAJOR — Explicit owner consent before Auto Force after Upgrade Force
 
-## v2.62.0 — 2026-10-21
+- `PHDK upgrade force` still replaces/publishes only the PHDK-owned standards and performs its bounded stack review with independent remote-main verification. It no longer enters `PHDK auto force` automatically.
+- On verified completion, report the downstream repository, proposed current/bounded maintenance goal, version, stack-review result and publication evidence; ask `¿Quieres ejecutar PHDK auto force ahora? (Sí/No)`. Only a fresh affirmative answer in that conversation activates Auto Force. Decline, silence, ambiguity and an unverified/blocked upgrade never start product work, Auto state, local cleanup beyond upgrade closeout or deferred background execution.
+- Reconcile Upgrade/Auto/Continuity/Preflight/Communication, PHDK agent/skill/native instructions, Help command inventory, README, change-management and Evolution contract; include source-level regression guards. Standalone explicit Auto Force retains its existing behavior, and the FORCE rule waiving routine reviews cannot waive this owner command-entry gate.
+- No downstream project upgrade, UAT, provider change, GitHub Actions, new infrastructure or future task is launched by this PHDK standards release.
 
-### Explicit-only UAT authorization
-- Auto and Auto Force finish all development, milestone publication, non-UAT checks and deployment before offering optional acceptance.
-- UAT Prep, UAT and UAT Fix are never automatic Auto stages; only an explicit `PHDK uat` invocation authorizes acceptance and its required preparation.
-- Retain milestone acceptance stories without synthetic provisioning; report development completion separately from UAT NOT RUN.
-- Preserve standalone `PHDK uat prep` as a separate explicit command.
+## v3.4.0 — 2026-11-13
 
-## v2.61.0 — 2026-10-21
+### MINOR — Universal script-driven, bounded risk-based testing
 
-### Automatic PHDK-managed hook compatibility remediation
-- Add `PHDK_HOOK_COMPATIBILITY.md`: scan effective Git hooks and nested scripts against production-first verification before publication; identify provenance before editing.
-- Authorize Auto/Auto Force and Check Fix to repair only proven legacy/PHDK-owned runtime-test hook conflicts while preserving versioning, secret scans, security and independent checks.
-- Require bare Check to report findings and preserve owner/external/unknown hooks, never bypass or run prohibited local tests to make a push pass.
-- Update active execution, agent, testing and enforcement guidance and vendor the standard. Documentation-only checks; downstream adoption and runtime behavior unverified.
+- Add `PHDK_TEST_AUTOMATION_STANDARD.md`, standard-library Python `scripts/phdk_test_runner.py`, generic project recipe, offline synthetic runner tests and conversational `PHDK test` command. Each repository maps existing native checks to one manifest; the runner records bounded JSON/Markdown reports and redacted logs without consuming agent attention for every case.
+- Permit synchronous, short hermetic local unit/contract/in-process integration tests alongside existing static/build checks; retain bans on local application servers, databases, Docker, live API/browser/provider probes and unapproved infrastructure.
+- Keep UAT explicitly authorized with existing deployed production, synthetic-owned fixtures, legitimate sessions, cleanup and separate acceptance evidence. No automatic UAT or added lifecycle stage; do not test every conceivable route by default.
+- Reconcile scope, production verification, tests/hooks, Plan/Auto/Check, managed native/skill/agent instructions, manifest/help and release metadata. Preserve independent owner controls, security and stop-loss; no auto-upgrade of downstream repos.
 
-## v2.60.1 — 2026-10-21
+## v3.3.0 — 2026-11-12
 
-### Publish the historical intelligent-development architecture audit
-- Publish the previously delivered v2.56.0 read-only architecture audit as an optional repository report, including measured inventory, evidence references, context estimates, delegation analysis, target architecture, alternatives, migration and benchmark proposal.
-- Add publication provenance and an explicit addendum: general bounded delegation and progressive context guidance already shipped in v2.57.x; historical findings must not be treated as current rules.
-- Link the report from README without adding it to mandatory instructions or the vendoring manifest. No execution-policy change, runtime benchmark, downstream upgrade or deployment is performed.
+### MINOR — Delivery stop-loss and WIP-one milestone integration
 
-## v2.60.0 — 2026-10-21
+- New manifest-owned `PHDK_DELIVERY_STOP_LOSS_STANDARD.md`: prioritize one coherent dependency-ready value milestone with verified PR/merge/remote-main evidence before opening other fronts; reconcile contradictory whole-goal versus milestone integration instructions.
+- Add additive schema-v1 `AUTO_STATE.json.delivery_watch` and read-only Auto gate dispositions FOCUS_DELIVERY (45 active minutes), RECOVER_DELIVERY (75), DELIVERY_STOP_LOSS (120), plus large-diff, active-WIP, stalled-retry and observed-allowance triggers.
+- Carry foreground execution minutes across sessions; preserve stranded product code and exact blocker/recovery action rather than endlessly running reviews. Label unavailable allowance UNKNOWN; never count changed files, open PRs or documents as delivered.
+- Add synthetic regression cases and reconcile Plan/PMO/Auto/Continuity/Lifecycle/Check/Delivery/Communication/agent and skill rules/manifest/README. Preserve actual security, owner, hooks, spending/provider boundaries and explicit-only UAT. No background or automatic downstream update.
 
-### Pre-implementation visual Design
-- Add `PHDK_DESIGN.md`, the standalone `PHDK design` command and conditional lifecycle stage `25-design` after technical/content Plan and before dependent UI implementation.
-- Establish four guided decision groups: visual identity, composition, graphic system and experience in context. Recover references, show meaningful alternatives and representative previews, then retain the selected style guide and actual design assets in the repository.
-- Reuse `UI_DESIGN_SYSTEM.md`, `UX_UI_DECISIONS.md`, the single shared token/component source and `docs/design/`; preserve owner-approved brands, existing interfaces and immutable historical runs. Designer Mode remains separate implementation/redesign work.
+## v3.2.0 — 2026-11-10
 
-### Auto asks; Auto Force decides
-- Normal Auto and standalone Design ask one unresolved visual question at a time and wait for the owner's selection and selected-preview approval before dependent UI coding. Independent authorized work may continue.
-- Auto Force performs the same Design responsibilities, selects a direction, records `AGENT_SELECTED_AUTO_FORCE` with rationale and continues without a PHDK visual-approval wait. Actual owner restrictions, sensitive scope/security decisions and external spending/access controls remain binding; agent selection is never represented as owner approval.
-- Extend the continuity advisor with an additive `design_choice` blocker, `DESIGN_AWAITING_OWNER` reporting, explicit FORCE selection before dependent implementation, and rejection of completed steps retaining unresolved visual choices. Preserve actual owner stops and the existing advisory-only authority boundary.
+### MINOR — Node.js 26 LTS default and safe migration recommendations
 
-### Coherent lifecycle and verification
-- Reconcile Plan, UX/UI, lifecycle, Auto/continuity, native instructions, AGENTS, SKILL and README. Integration compares source to the selected baseline; UAT compares the permitted deployed interface; Check evaluates decision provenance, real retained artifacts, component/token usage and current evidence.
-- Extend the static coherence guard and add ten behavioral regression cases as source. AST syntax checks passed for the modified advisor, coherence checker and new test source. Behavioral tests were NOT RUN locally under the production-first policy; the complete repository coherence script was NOT RUN because a full local checkout was unavailable.
-- Preserve the concurrently published v2.59.0 tenant-risk standard and controls. Keep all previous changelog bytes in the linked `CHANGELOG-through-v2.59.0.md` archive, included in the manifest.
-- Design creates no local application server, Docker, staging/database, browser-test or paid-service exception. Static/generated concepts and specification-only choices are not runtime verification. Missing visual capability stays explicit; normal Auto needs an informed specification-only owner choice, while FORCE selects with visual evidence UNVERIFIED and continues permitted work.
-- This release changes standards and a local state advisor. It does not prove downstream adoption, actual visual-agent execution, runtime behavior, application deployment or acceptance.
+- Set **Node.js 26.x Active LTS (Lithium)** as the named default for new Node projects (entered LTS 2026-10-28; scheduled EOL 2029-04-30). Always select a currently security-patched 26.x release at implementation time.
+- Recommend and scope Node 26 migration for existing products without silently changing their major. Continue allowed same-major security patches; prioritize Node 20/EOL. Proven Node 26 incompatibility allows a documented supported Node 24/22 fallback with ADR, support date and revisit checkpoint.
+- Reconcile technical stack, Secure, Plan, Auto, Check, coherence, README and managed agent entrypoints; add source-only regression coverage. A PHDK standards release does not modify downstream projects, provider settings, UAT scope or background workflows.
 
-### Verification record
-See [docs/verification/v2.60.0-design.md](docs/verification/v2.60.0-design.md) for the source-review scope and execution limits. Publication evidence is established by the actual PR/merge and independent remote-main readback, not this release note.
+## v3.1.0 — 2026-11-09
 
-## Earlier release history
+### MINOR — Optional Flexible Data Workspace profile
 
-The complete previous changelog, unchanged through v2.59.0, is retained in [CHANGELOG-through-v2.59.0.md](CHANGELOG-through-v2.59.0.md), including its links to older archives.
+- Introduce vendored `PHDK_FLEXIBLE_DATA_WORKSPACE_STANDARD.md` for evidence-based, owner-chosen, per-resource advanced tabular UX (header sorting, filters, columns, views and opt-in extensions).
+- Separate privileged `fields.manage` custom field definitions from normal record editing, preserve server-side role/tenant/field enforcement and typed financial data.
+- Link Plan, Design, UX, CRUD, Check, agents and reuse guidance; keep mandatory CRUD and eligible data-exchange contracts independent.
+- Public catalog entry remains `SPECIFICATION_ONLY`; no module installation, InmotionTitan implementation, private receipt, UAT, infrastructure or downstream upgrade is implied.
+
+## v3.0.2 — 2026-11-07
+
+### PATCH — Provenance-aware Upgrade and authoritative vendor Force
+
+- Vendor the active project handoff and interview prompts through the official manifest so stale PMO-only text cannot survive a reported current PHDK installation.
+- Clarify that bounded subagents are not PMO-exclusive, but a current owner's prohibition always wins.
+- Preserve all customized copies during ordinary Upgrade, including committed edits; only published historical PHDK blobs are replaced. Force overwrites every current manifest-owned file and handles previously manifest-owned obsolete paths, preserving owner/project files and unknown extras.
+- Diagnose unmanaged active remnants in Preflight/Check and add regression coverage; no downstream projects, UAT, background agents, GitHub remote branches or provider settings are modified.
+
+## v3.0.1 — 2026-11-07
+
+### PATCH — Local-only Git hygiene, with permanent remote-branch retention
+
+- Remove automatic GitHub remote-branch deletion from historical and milestone cleanup in `scripts/phdk_git_history_cleanup.py`. Report read-only remote state as `RETAINED_BY_POLICY` / `ALREADY_ABSENT` and never count retained GitHub branches as incomplete local cleanup.
+- Preserve safe local main fast-forward and proven-merged local branch/worktree retirement, including when a remote feature branch advances after merge. A named owner instruction is necessary for any separate remote deletion operation.
+- Reconcile Git closeout, delivery, Auto/Force, PMO, Upgrade, Preflight, Check, lifecycle, versioning and agent/skill/native entrypoints; extend mock regression coverage for zero remote-push behavior.
+- No GitHub settings changes, automatic downstream upgrade, product UAT or actual local cleanup is implied by this release.
+
+## v3.0.0 — 2026-11-07
+
+### MAJOR — PHDK complies with its own coherence rules
+
+- Break the legacy 947-line monolithic Python coherence checker into a 209-line CLI entrypoint plus 342-line routing and 439-line quality helpers. Continue the same user-facing command with **all three files** vendored atomically.
+- Enforce 600 source lines for every manifest-vendored PHDK Python script and canonical PHDK Python test, including the checker itself, in canonical and installed layouts. Treat missing dependencies and oversize scripts as release defects rather than weakening downstream owner hooks.
+- Add source-only canonical/installed fixtures and a 601-line negative regression. Repair an obsolete test that pinned the current release to v2.90.0.
+- Correct the official Anthropic Security Guidance source and require review of selected skill provenance, host compatibility, permissions, hooks and cost before adoption rather than eagerly checking/installing every reference.
+- Verify the independent private PHDK-Modules architecture, scope and **empty** catalog; no real module, private source transfer, downstream adoption or observed time saving is implied.
+- Publish the [v3 audit](docs/audits/phdk-v3.0.0-coherence-2026-11-07.md). The audit distinguishes static source checks, GitHub metadata and unexecuted Python/runtime/UAT evidence.
+
+**Migration:** vendor `scripts/phdk_coherence_check.py`, `scripts/phdk_coherence_routing.py` and `scripts/phdk_coherence_quality.py` together. A single-file old checker is not a supported PHDK 3 installation. No new UAT, owner-scope override or product runtime authorization.
+
+## v2.92.1 — 2026-11-07
+
+### Upgrade Force reliability: Git objects, Windows closeout and continuity
+
+- Compare manifest content against published Git blobs using Git-clean semantics and verified attributes; report CRLF-only representation separately, reject actual drift, unsafe paths, altered manifests and custom filters not safe to evaluate. PR/native/product/deployment proofs stay independent.
+- Inspect ignored worktree data and Windows long-path risk before cleanup; recheck worktree registration, directory presence and branch SHA after every removal attempt, including failures, and report partial closeout without deleting leftovers.
+- Explicit force-only main synchronization preserves recoverable Git-private backups of managed tracked edits, refuses outside owner text, unknown files and divergent history.
+- Reject stale Auto COMPLETE with unfinished steps or commitments; the updater accepts --upstream-sha and fetches exactly the pinned snapshot when canonical main moves, reporting later upstream changes rather than creating an endless upgrade cycle.
+- Add non-executing discovery of user-installed Windows uv/audit tools and guidance for bounded lockfile/OSV advisory queries with honest runtime/production coverage limits.
+- Add synthetic regression test sources and reconcile Upgrade, Auto, Closeout, Secure, README, evolution, manifest, skill and native instructions. No downstream adoption, UAT, unexpected install or background task.
+
+## v2.92.0 — 2026-11-07
+
+### Read-only PHDK help and context-aware first-run onboarding
+
+- Add `PHDK help`, `PHDK help <command>` and `PHDK help --all` for conversational, non-mutating orientation using a complete 25-command canonical inventory and aliases.
+- Show installed version, PHDK's operating purpose, sourced project goal or explicit uncertainty, each command's function and one context-based suggested next step without executing it.
+- Add vendored `PHDK_HELP.md`, `PHDK_COMMANDS.json` and optional offline `scripts/phdk_help.py`; route through README, onboarding, agent/skill/native rules, a read-only Help Preflight profile and coherence checks.
+- Add synthetic catalog/CLI/no-write regression scenarios. No updater, Stack Security Review, product changes, UAT, provider actions, new permission, scheduler or automatic execution follows from Help.
+
+## v2.91.0 — 2026-11-07
+
+### Evidence-gated post-UAT Export Modules assessment
+
+- Auto/Force retains lightweight reuse signals in its existing retrospective, without scanning modules per milestone or initiating UAT. Upon later explicit owner-authorized UAT, one read-only post-acceptance inventory runs at stage 50 or verified stage 60 UAT Fix closeout for the exact accepted deployed revision.
+- Defer inventory for UAT NOT RUN, NOT ACCEPTED, ACCEPTANCE INCOMPLETE, unresolved required defects, incomplete fixes, missing or stale revision evidence. Present one deduplicated candidate batch at acceptance closeout without adding an approval gate to UAT.
+- Add vendored `PHDK_POST_UAT_EXPORT_STANDARD.md` and offline `scripts/phdk_post_uat_export.py`; 23 synthetic tests verify gating, evidence limits, read-only inventory and no publication. Preserve private-library ownership, named owner selection and catalog two-consumer acceptance gates.
+- Reconcile Auto, continuity, UAT/Fix, lifecycle, reuse/export, agent/skill/native instructions, manifest and release markers; no actual UAT, donor export, private repo write, consumer upgrade, scheduler or provider action is initiated.
+
+## v2.90.0 — 2026-11-07
+
+### PHDK Modules: private library architecture and incremental receiving contract
+
+- Define a private, separately governed implementation library, distinct from public PHDK methodology and the sanitized reuse catalog; modules have stable categorized identities, independently versioned immutable releases and digest-checked history.
+- Route owner-selected Export Modules candidates into an authorized private receiving workflow with provenance, rights, security, concurrency and compatibility gates. Public catalog promotion and downstream adoption remain distinct, explicitly approved activities.
+- Deliver a complete local private-library starter with offline propose/receive/verify/list CLI, schemas and 20 synthetic regression tests; the private GitHub repository itself remains NOT CREATED until a provider creation capability is available and its visibility is verified.
+- Reconcile export/reuse/plan, entrypoints, manifest, standards and static source tests without adding private donor code, GitHub Actions, cross-repository crawler, background execution or implicit upgrades.
+
+## v2.89.0 — 2026-11-07
+
+### PHDK Export Modules: scoped reverse reuse discovery and contribution
+
+- Add explicit `PHDK export modules` to inventory candidate modules in the current project, rank packaging/test-documentation signals, compare optional pinned local Git ancestry and show a bounded read-only Markdown/JSON report.
+- Connect qualified candidates to the existing reuse catalog, specifications and Auto retrospective; require named owner selection, rights/security review, evidence and a separate versioned implementation package before an authorized canonical PR. No automatic private-code publication or consumer upgrades.
+- Vendor the new policy and read-only Python helper; add 11 synthetic CLI/baseline/symlink/provenance tests and reconcile managed agent/skill/native rules and the manifest.
+
+## v2.88.0 — 2026-11-07
+
+### Bundled design selection and interaction motion — one evolution, two independent decisions
+
+- Replace the sequential one-question-per-visual-choice interview with a scope-derived coded decision board: all applicable options, recommendation per decision, one coherent default combination and combined preview. The owner accepts all or overrides selected codes; material changes refresh the preview for one final acceptance. Existing approved visual and motion choices remain independently traceable. Auto Force chooses and continues without a PHDK approval wait.
+- Extend the canonical `PHDK_DESIGN_SYSTEM.md` motion interaction contract with shared token timing/presets, CSS/Radix/Motion selection, optional native View Transitions and purposeful button, menu, tab, accordion, modal and route transitions. Specify trigger/state/order/reversibility, focus/ARIA, reduced-motion and fallback behavior.
+- Reconcile Plan, Design, Auto/continuity, lifecycle, UX/Designer, Check, explicit-only UAT, agent/skill/native instructions and static coherence guards. No additional animation package, background job, runtime test, new environment, automatic UAT, provider write or downstream project adoption is implied.
+
+## v2.87.0 — 2026-11-07
+
+### Tabular CRUD and self-supplied UAT import files
+
+- Require a useful empty import template, supported file imports and a populated XLSX export for eligible tabular CRUD resources. Declare permissions, per-format schemas, duplicate handling, batch approval, scoped exceptions and cleanup.
+- UAT downloads the template, fills a copy with synthetic records and creates independent invalid variants. When a template is missing, record its defect and exercise the importer separately using a known schema. Reopen the actual export and compare records and fields with persisted, authorized values.
+- Distribute a local fixture builder and a worked Company Co recipe. Generated inputs do not constitute product acceptance.
+
+## v2.86.0 — 2026-11-07
+
+### A live defect register and bounded UAT repair cycles
+
+- Record defects on discovery in the existing UAT report, preserve original evidence and continue independent cases on the pinned build. Report case coverage separately from actionable defect counts.
+- Support a bounded triage worker or an explicitly authorized source repair worker. Keep deployment and retest in a coordinated pass and invalidate in-flight observations if the target changes.
+- Add a read-only report checker and linked initial/retest examples. Verified closure requires executed evidence for the affected cases on the selected repaired build. Preserve unresolved issues across handoffs.
+
+## v2.85.0 — 2026-11-07
+
+### Real JWT verification on pre-live synthetic deployments
+
+- Classify the existing release candidate before a pre-live JWT campaign. Alert the operator with the actual target, method, scoped identities and expiry. Keep normal MFA on live, mixed and unknown targets.
+- Prefer a supported test factor. Permit an audited, temporary provider-supported MFA exception for exact synthetic accounts and the isolated client when the goal is token or business-flow acceptance. The offline decision helper evaluates supplied evidence and performs no provider writes.
+- Require a real provider-issued token, positive and negative verifier/authorization evidence, and separate reporting of JWT, MFA and business outcomes. Verify removal of the exception, restoration of the ordinary policy and invalidation of prior tokens before go-live.
+
+## v2.84.0 — 2026-11-07
+
+### Reproducible UAT identities and admin-led persona switching
+
+- Introduce a vendored synthetic identity standard, linked Company Co café and single-organization rosters, and an offline planner for stable per-run addresses, relationships and expected access decisions.
+- Require project-native idempotent provisioning, identity and membership readback, tenant-by-role coverage and verified cleanup. Use the product's audited Test as flow for business journeys after one legitimate elevated sign-in. Prove login-specific cases separately.
+- Preserve the explicit Prep/UAT boundary, existing provider controls and the workflow UX verdict. Credentials stay private and unique to each account.
+
+## v2.83.0 — 2026-11-06
+
+### Auto session handoff
+
+- Bound Auto and Auto Force work on a goal to foreground sessions of up to four hours, with earlier handoff when context is at risk or the next slice will not fit. The current session ends after checkpointing. The owner can open a fresh conversation with the supplied resume prompt.
+- At session close, present a standard 1920×1080 milestone board with current work, configuration, next steps and independent Git, deployment and acceptance evidence. Record the actual delivery point, including branch-only work and unverified deployment.
+- Route the existing Auto advisor and agent instructions through the same boundary. Continue the same goal and run after checking current repository evidence.
+
+## v2.82.0 — 2026-11-06
+
+### Workflow and visual acceptance in UAT
+- Explicit UAT follows the role from its normal entry point to a recognizable outcome. Reviewers inspect rendered frames before critical decisions for required information, reading order, competing controls and next-step cues. Ordered procedures and role-appropriate CRUD have concrete walkthrough criteria.
+- Each case records functional and workflow UX results with evidence. A required UX failure can reject a functionally successful journey. Missing required visual evidence leaves acceptance incomplete in the absence of a confirmed failure. The existing case catalog, journey map and UX audit carry the evidence through remediation and retest.
+
+## v2.81.0 — 2026-11-06
+
+### Company Co knowledge examples
+- Expand the fictional Company Co catalog to six knowledge documents, including detailed reception, after-sales and FAQ examples. Keep them as drafts for review; no provider calls or publication are implied.
+- Include the readable knowledge collection in the vendoring manifest and retain the structured catalog.
+
+## v2.80.0 — 2026-11-06
+
+### Company Co campaign examples
+- Expand the synthetic commercial catalog with three draft email campaigns, including message content and references to example conversations. Preserve the original campaign entry for compatibility. No sending or provider authorization is implied.
+
+## v2.79.0 — 2026-11-05
+
+### Company Co commercial scenarios
+- Add a fictional, structured commercial scenario with opportunities, draft campaigns, knowledge, agent configuration and example usage, linked to the existing Company Co service cases.
+- Include the readable and JSON catalogs in the manifest. No external dispatch, actual billing, production seed or UAT is implied.
+
+## v2.78.0 — 2026-11-05
+
+### Auto learning closeout and risk-based critical-change assurance
+- Add vendored `PHDK_RETROSPECTIVE_STANDARD.md`: every Auto/Force run prepares an evidence-based process review with the final authorized change and reports actual publication before learning/proposals. Distinguish canonical candidates, local-only actions, already-supported behavior, rejected proposals and missing evidence; zero findings and partial closeouts are valid. No new approval gate, automatic upstream issue/PR, cross-project write or report-only release loop.
+- Add vendored `PHDK_CRITICAL_CHANGE_STANDARD.md`: conditional invariants, characterization/equivalence planning, material-decision provenance, idempotent transitions, checkpoints, reconciliation and recovery including post-cutover writes. Apply by integrity/value/access/continuity risk, not only to legacy or financial systems. Reuse existing plans and continuity records.
+- Keep technical delivery, actual acceptance, cutover authorization and executed transition independently evidenced. Prevent a source merge/autodeploy from silently triggering an unauthorized critical operation. Preserve the existing machine-readable completion schema and source/requirement reconciliation.
+- Wire the contracts through Auto, Plan, completion reporting, README, coherence review and the vendoring manifest; add `scripts/phdk_learning_risk_check.py` and bounded source-review scenarios. Existing agent/skill/native routes still load Auto/Plan/completion; no command or persistent authority flag is added.
+- Preserve prior release history byte-for-byte in linked `CHANGELOG-through-v2.77.0.md`.
+
+### Verification and limitations
+- The two new policy texts passed the read-only contracts-only source check; three intentional document-marker omissions were correctly rejected. Python syntax compilation passed. These are static document checks, not application or agent-behavior tests.
+- Full canonical/vendored coherence execution and the networked completion-gate CLI were not run in this connector-only workspace; no runtime, UAT, sandbox, migration or downstream-adoption PASS is claimed. Remote PR/main evidence is verified and reported separately during publication.
+- The proposed local isolated-test exception is NOT activated. Local behavioral-test restrictions, explicit-only UAT, real controls, security Preflight, owner exclusions and spending boundaries remain unchanged. No downstream repository, infrastructure, model selection or background agent is changed by this release.
+
+## Earlier releases
+
+The complete preceding changelog is preserved in [CHANGELOG-through-v2.77.0.md](CHANGELOG-through-v2.77.0.md), including its links to older archives. Historical release notes are not current execution authority.

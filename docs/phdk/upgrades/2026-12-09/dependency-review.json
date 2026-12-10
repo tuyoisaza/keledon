@@ -1,0 +1,2990 @@
+[
+  {
+    "path": "agent/package-lock.json",
+    "sha256": "a4d2790a92adef40ade29181b9efedce305f36f033981f5b93520c64313a210d",
+    "lockfileVersion": 3,
+    "packages": 481,
+    "advisories": {
+      "cross-spawn": [
+        {
+          "id": 1250823,
+          "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+          "title": "cross-spawn: Command injection on Windows when spawning batch files",
+          "severity": "critical",
+          "vulnerable_versions": ">=7.0.0 <7.1.0",
+          "cwe": [
+            "CWE-78"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251546,
+          "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
+          "title": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+          "severity": "high",
+          "vulnerable_versions": ">=7.0.4 <7.1.0",
+          "cwe": [
+            "CWE-88"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251581,
+          "url": "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
+          "title": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+          "severity": "high",
+          "vulnerable_versions": ">=7.0.0 <7.1.1",
+          "cwe": [
+            "CWE-78"
+          ],
+          "cvss": {
+            "score": 8.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          }
+        }
+      ],
+      "glob": [
+        {
+          "id": 1250742,
+          "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+          "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+          "severity": "moderate",
+          "vulnerable_versions": ">=9.0.0 <13.0.7",
+          "cwe": [
+            "CWE-400"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251594,
+          "url": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
+          "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+          "severity": "moderate",
+          "vulnerable_versions": "<=14.0.5",
+          "cwe": [
+            "CWE-20",
+            "CWE-693"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        }
+      ],
+      "minimatch": [
+        {
+          "id": 1244623,
+          "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+          "title": "minimatch has potential denial of service via globparts amplification",
+          "severity": "moderate",
+          "vulnerable_versions": ">=7.0.0 <11.0.1",
+          "cwe": [
+            "CWE-405"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251034,
+          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+          "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+          "severity": "moderate",
+          "vulnerable_versions": ">=7.4.0 <=11.0.7",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+          }
+        }
+      ],
+      "ws": [
+        {
+          "id": 1251030,
+          "url": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+          "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+          "severity": "high",
+          "vulnerable_versions": ">=8.0.0 <8.23.0",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        }
+      ]
+    },
+    "resolved": {
+      "ws": [
+        "8.21.3"
+      ]
+    }
+  },
+  {
+    "path": "browser/package-lock.json",
+    "sha256": "9ea451a708302d35551738e0ea4d12f11c7d7ac2987b20d83331635dc0d95d94",
+    "lockfileVersion": 3,
+    "packages": 498,
+    "advisories": {
+      "glob": [
+        {
+          "id": 1250742,
+          "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+          "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+          "severity": "moderate",
+          "vulnerable_versions": ">=9.0.0 <13.0.7",
+          "cwe": [
+            "CWE-400"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1250818,
+          "url": "https://github.com/advisories/GHSA-qxr8-q827-836c",
+          "title": "Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern`",
+          "severity": "moderate",
+          "vulnerable_versions": ">=13.0.5 <=14.0.5",
+          "cwe": [
+            "CWE-400",
+            "CWE-405",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251594,
+          "url": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
+          "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+          "severity": "moderate",
+          "vulnerable_versions": "<=14.0.5",
+          "cwe": [
+            "CWE-20",
+            "CWE-693"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        }
+      ],
+      "minimatch": [
+        {
+          "id": 1244623,
+          "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+          "title": "minimatch has potential denial of service via globparts amplification",
+          "severity": "moderate",
+          "vulnerable_versions": ">=7.0.0 <11.0.1",
+          "cwe": [
+            "CWE-405"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251034,
+          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+          "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+          "severity": "moderate",
+          "vulnerable_versions": ">=7.4.0 <=11.0.7",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+          }
+        }
+      ],
+      "tar": [
+        {
+          "id": 1251052,
+          "url": "https://github.com/advisories/GHSA-25mm-r35j-6hgm",
+          "title": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance)",
+          "severity": "high",
+          "vulnerable_versions": ">=7.5.22 <8.0.0",
+          "cwe": [
+            "CWE-667",
+            "CWE-696",
+            "CWE-911"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251110,
+          "url": "https://github.com/advisories/GHSA-wpwg-r92p-fjjh",
+          "title": "node-tar: Incomplete NUL-byte truncation in ustar, GNU, and PAX names causes name differentials and async crashes",
+          "severity": "high",
+          "vulnerable_versions": "<8.0.0",
+          "cwe": [
+            "CWE-158"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251111,
+          "url": "https://github.com/advisories/GHSA-rgjp-p5j7-w36x",
+          "title": "node-tar parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection",
+          "severity": "high",
+          "vulnerable_versions": ">=7.5.0 <8.0.0",
+          "cwe": [
+            "CWE-20",
+            "CWE-436"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251112,
+          "url": "https://github.com/advisories/GHSA-qv2w-fc3h-pm27",
+          "title": "node-tar: Archive framing differential from PAX size still being applied to GNU/PAX meta entries via ReadEntry and related size/precedence inconsistencies",
+          "severity": "high",
+          "vulnerable_versions": "<8.0.0",
+          "cwe": [
+            "CWE-436"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251113,
+          "url": "https://github.com/advisories/GHSA-p96f-8xj2-g85p",
+          "title": "node-tar: ReadEntry pending PAX size reapplication permits metadata-body file smuggling ",
+          "severity": "moderate",
+          "vulnerable_versions": ">=7.0.0 <8.0.0",
+          "cwe": [
+            "CWE-436"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251114,
+          "url": "https://github.com/advisories/GHSA-mpg7-vg3p-wc3m",
+          "title": "node-tar: Newline injection in PAX extended-header records enables entry-attribute forgery (path overwrite \u2192 npm postinstall RCE on Windows)",
+          "severity": "high",
+          "vulnerable_versions": "<8.0.0",
+          "cwe": [
+            "CWE-22",
+            "CWE-93"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251100,
+          "url": "https://github.com/advisories/GHSA-mhqm-9wj8-w7r4",
+          "title": "node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check)",
+          "severity": "high",
+          "vulnerable_versions": "<8.0.0",
+          "cwe": [
+            "CWE-22",
+            "CWE-59"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251101,
+          "url": "https://github.com/advisories/GHSA-jmj2-9c5q-vw73",
+          "title": "node-tar: Symlink linkpath containment bypass via entry paths ending in '/.'",
+          "severity": "high",
+          "vulnerable_versions": ">=7.5.5 <8.0.0",
+          "cwe": [
+            "CWE-22"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251102,
+          "url": "https://github.com/advisories/GHSA-hqgx-p3r3-2cfg",
+          "title": "node-tar: SymbolicLink extraction escapes the extraction directory on non-Windows hosts via a backslash separator differential",
+          "severity": "high",
+          "vulnerable_versions": "<8.0.0",
+          "cwe": [
+            "CWE-22",
+            "CWE-59"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251103,
+          "url": "https://github.com/advisories/GHSA-gvrf-jx37-rjv5",
+          "title": "node-tar: Symlink linkpath escape check is lexical: '..' after an in-archive symlink creates symlinks outside the extraction directory",
+          "severity": "high",
+          "vulnerable_versions": "<8.0.0",
+          "cwe": [
+            "CWE-22",
+            "CWE-59"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251104,
+          "url": "https://github.com/advisories/GHSA-6wwr-g865-f46r",
+          "title": "node-tar: Nested symlink target can escape node-tar extraction root",
+          "severity": "high",
+          "vulnerable_versions": ">=7.5.22 <8.0.0",
+          "cwe": [
+            "CWE-59"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251105,
+          "url": "https://github.com/advisories/GHSA-4pf9-5fpx-xmr6",
+          "title": "node-tar: Symlink target escapes the extraction directory through an in-archive symlink chain",
+          "severity": "high",
+          "vulnerable_versions": ">=7.5.5 <8.0.0",
+          "cwe": [
+            "CWE-22",
+            "CWE-59"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251106,
+          "url": "https://github.com/advisories/GHSA-3wwj-8j6r-q339",
+          "title": "node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5)",
+          "severity": "high",
+          "vulnerable_versions": ">=7.5.5 <8.0.0",
+          "cwe": [
+            "CWE-22",
+            "CWE-59"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251107,
+          "url": "https://github.com/advisories/GHSA-98v3-7xjr-fg83",
+          "title": "node-tar async extraction deadlocks permanently when an entry's linkpath is a hierarchical relative of its own path",
+          "severity": "high",
+          "vulnerable_versions": ">=7.5.22 <8.0.0",
+          "cwe": [
+            "CWE-667",
+            "CWE-833"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251115,
+          "url": "https://github.com/advisories/GHSA-ffhw-4r4q-5cwv",
+          "title": "node-tar: Global PAX extended header injects attacker-controlled linkpath into tar.Parser entries, bypassing strict-mode validation",
+          "severity": "high",
+          "vulnerable_versions": "<8.0.0",
+          "cwe": [
+            "CWE-20",
+            "CWE-345"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251116,
+          "url": "https://github.com/advisories/GHSA-7c32-79xj-j3jp",
+          "title": "node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping",
+          "severity": "high",
+          "vulnerable_versions": "<8.0.2",
+          "cwe": [
+            "CWE-401",
+            "CWE-407",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251117,
+          "url": "https://github.com/advisories/GHSA-72fp-85cc-g945",
+          "title": "node-tar crashes the process with an uncaught exception on a 4-byte zstd magic header when the Node runtime lacks native zstd",
+          "severity": "high",
+          "vulnerable_versions": ">=7.5.22 <8.0.0",
+          "cwe": [
+            "CWE-248",
+            "CWE-755"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251118,
+          "url": "https://github.com/advisories/GHSA-ph3c-p786-j4rp",
+          "title": "node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction entry loss and an uncaught exception when re-packing",
+          "severity": "high",
+          "vulnerable_versions": ">=7.0.0 <7.5.24",
+          "cwe": [
+            "CWE-1284"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251319,
+          "url": "https://github.com/advisories/GHSA-xm6h-2993-3ch9",
+          "title": "node-tar PathReservations.getDirs() quadratic memory amplification via unbounded symlink linkpath depth \u2014 uncatchable OOM process kill",
+          "severity": "high",
+          "vulnerable_versions": "<8.0.0",
+          "cwe": [
+            "CWE-400"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251320,
+          "url": "https://github.com/advisories/GHSA-9hmx-4f52-v64x",
+          "title": "node-tar: Decompression within the ratio limit is buffered in memory without backpressure, and zero-size entries queue without bound",
+          "severity": "high",
+          "vulnerable_versions": "<8.0.0",
+          "cwe": [
+            "CWE-409",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251643,
+          "url": "https://github.com/advisories/GHSA-9239-v992-p74f",
+          "title": "node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio",
+          "severity": "high",
+          "vulnerable_versions": "<8.0.0",
+          "cwe": [
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251785,
+          "url": "https://github.com/advisories/GHSA-5qxq-cgm8-6j7r",
+          "title": "node-tar async extract: deep symlink linkpath reaches quadratic getDirs, causing uncatchable heap-exhaustion DoS",
+          "severity": "high",
+          "vulnerable_versions": "<8.0.0",
+          "cwe": [
+            "CWE-400",
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251786,
+          "url": "https://github.com/advisories/GHSA-343g-5v7x-x325",
+          "title": "node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS",
+          "severity": "high",
+          "vulnerable_versions": "<8.0.0",
+          "cwe": [
+            "CWE-400",
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        }
+      ],
+      "cross-spawn": [
+        {
+          "id": 1250823,
+          "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+          "title": "cross-spawn: Command injection on Windows when spawning batch files",
+          "severity": "critical",
+          "vulnerable_versions": ">=7.0.0 <7.1.0",
+          "cwe": [
+            "CWE-78"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251546,
+          "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
+          "title": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+          "severity": "high",
+          "vulnerable_versions": ">=7.0.4 <7.1.0",
+          "cwe": [
+            "CWE-88"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251581,
+          "url": "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
+          "title": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+          "severity": "high",
+          "vulnerable_versions": ">=7.0.0 <7.1.1",
+          "cwe": [
+            "CWE-78"
+          ],
+          "cvss": {
+            "score": 8.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          }
+        }
+      ],
+      "ws": [
+        {
+          "id": 1251030,
+          "url": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+          "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+          "severity": "high",
+          "vulnerable_versions": ">=8.0.0 <8.23.0",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        }
+      ]
+    },
+    "resolved": {
+      "electron": [
+        "44.9.3"
+      ],
+      "react": [
+        "19.3.0"
+      ],
+      "ws": [
+        "8.21.3"
+      ]
+    }
+  },
+  {
+    "path": "cloud/package-lock.json",
+    "sha256": "ad4f447a10f04dd1a2bf253a9b1ea95e412ec212fbacb7dc2746a28e0527da78",
+    "lockfileVersion": 3,
+    "packages": 928,
+    "advisories": {
+      "minimatch": [
+        {
+          "id": 1244623,
+          "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+          "title": "minimatch has potential denial of service via globparts amplification",
+          "severity": "moderate",
+          "vulnerable_versions": ">=7.0.0 <11.0.1",
+          "cwe": [
+            "CWE-405"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251034,
+          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+          "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+          "severity": "moderate",
+          "vulnerable_versions": ">=7.4.0 <=11.0.7",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+          }
+        }
+      ],
+      "@hono/node-server": [
+        {
+          "id": 1246358,
+          "url": "https://github.com/advisories/GHSA-jpvv-r467-5p4w",
+          "title": "@hono/node-server: Backslash in the request path is parsed as a path separator, bypassing path-based access control at a reverse proxy",
+          "severity": "moderate",
+          "vulnerable_versions": ">=2.0.0 <2.1.6",
+          "cwe": [
+            "CWE-436"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+          }
+        },
+        {
+          "id": 1250777,
+          "url": "https://github.com/advisories/GHSA-qv5m-9pm6-hqp3",
+          "title": "@hono/node-server: Unhandled `ECONNRESET` on the socket during an asynchronous WebSocket upgrade crashes the process",
+          "severity": "moderate",
+          "vulnerable_versions": ">=2.0.0 <2.1.6",
+          "cwe": [
+            "CWE-248"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          }
+        }
+      ],
+      "cross-spawn": [
+        {
+          "id": 1250823,
+          "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+          "title": "cross-spawn: Command injection on Windows when spawning batch files",
+          "severity": "critical",
+          "vulnerable_versions": ">=7.0.0 <7.1.0",
+          "cwe": [
+            "CWE-78"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251546,
+          "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
+          "title": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+          "severity": "high",
+          "vulnerable_versions": ">=7.0.4 <7.1.0",
+          "cwe": [
+            "CWE-88"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251581,
+          "url": "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
+          "title": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+          "severity": "high",
+          "vulnerable_versions": ">=7.0.0 <7.1.1",
+          "cwe": [
+            "CWE-78"
+          ],
+          "cvss": {
+            "score": 8.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          }
+        }
+      ],
+      "engine.io": [
+        {
+          "id": 1250824,
+          "url": "https://github.com/advisories/GHSA-v775-f652-7rv6",
+          "title": "Socket.IO: Engine.IO DoS via unhandled upgrade error",
+          "severity": "high",
+          "vulnerable_versions": "<6.6.12",
+          "cwe": [
+            "CWE-248"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1251592,
+          "url": "https://github.com/advisories/GHSA-c8pq-854x-25q2",
+          "title": "Socket.IO: Engine.IO DoS via memory exhaustion",
+          "severity": "high",
+          "vulnerable_versions": "<6.6.13",
+          "cwe": [
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        }
+      ],
+      "glob": [
+        {
+          "id": 1250742,
+          "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+          "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+          "severity": "moderate",
+          "vulnerable_versions": ">=9.0.0 <13.0.7",
+          "cwe": [
+            "CWE-400"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1250818,
+          "url": "https://github.com/advisories/GHSA-qxr8-q827-836c",
+          "title": "Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern`",
+          "severity": "moderate",
+          "vulnerable_versions": ">=13.0.5 <=14.0.5",
+          "cwe": [
+            "CWE-400",
+            "CWE-405",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251594,
+          "url": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
+          "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+          "severity": "moderate",
+          "vulnerable_versions": "<=14.0.5",
+          "cwe": [
+            "CWE-20",
+            "CWE-693"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        }
+      ],
+      "hono": [
+        {
+          "id": 1246368,
+          "url": "https://github.com/advisories/GHSA-4m76-xfj5-7975",
+          "title": "Hono: `mount()` and `app.mount()` can forward a path that bypasses middleware scoped inside the mount prefix",
+          "severity": "moderate",
+          "vulnerable_versions": "<4.13.16",
+          "cwe": [
+            "CWE-288"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+          }
+        },
+        {
+          "id": 1246369,
+          "url": "https://github.com/advisories/GHSA-h7mg-cq63-vhpq",
+          "title": "Hono: RegExpRouter skips wildcard middleware for some route sets and for paths with an encoded line terminator",
+          "severity": "moderate",
+          "vulnerable_versions": ">=4.1.4 <=4.13.15",
+          "cwe": [
+            "CWE-863"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+          }
+        },
+        {
+          "id": 1246373,
+          "url": "https://github.com/advisories/GHSA-46wx-v44x-9hh2",
+          "title": "Hono: `csrf()` does not check requests sent by hyperlink auditing (`text/ping`)",
+          "severity": "moderate",
+          "vulnerable_versions": "<4.13.16",
+          "cwe": [
+            "CWE-352"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:H/A:N"
+          }
+        },
+        {
+          "id": 1246374,
+          "url": "https://github.com/advisories/GHSA-4h7h-rv7c-7m2v",
+          "title": "Hono: `validator('form')` skips validation for `multipart/form-data` requests with extra parameters",
+          "severity": "moderate",
+          "vulnerable_versions": ">=4.5.1 <=4.13.15",
+          "cwe": [
+            "CWE-20",
+            "CWE-1471"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+          }
+        },
+        {
+          "id": 1250776,
+          "url": "https://github.com/advisories/GHSA-3gg2-335m-rxc6",
+          "title": "Hono: `css` helper does not escape a closing tag split between the template and an interpolated value, allowing HTML injection",
+          "severity": "low",
+          "vulnerable_versions": ">=3.12.0 <=4.13.15",
+          "cwe": [
+            "CWE-79"
+          ],
+          "cvss": {
+            "score": 3.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:N/A:N"
+          }
+        }
+      ],
+      "systeminformation": [
+        {
+          "id": 1243663,
+          "url": "https://github.com/advisories/GHSA-3f7j-7jwc-fxfj",
+          "title": "systeminformation vulnerable to Windows command injection in services() through Unicode quotation marks",
+          "severity": "high",
+          "vulnerable_versions": "<5.33.16",
+          "cwe": [
+            "CWE-78"
+          ],
+          "cvss": {
+            "score": 7.8,
+            "vectorString": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+          }
+        }
+      ],
+      "terser": [
+        {
+          "id": 1251040,
+          "url": "https://github.com/advisories/GHSA-6jpm-p5cq-9q44",
+          "title": "Terser: Input sourcemap sourcesContent leaks, revealing input source code",
+          "severity": "moderate",
+          "vulnerable_versions": ">=5.0.0 <5.51.3",
+          "cwe": [
+            "CWE-540"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+          }
+        }
+      ],
+      "ws": [
+        {
+          "id": 1251030,
+          "url": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+          "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+          "severity": "high",
+          "vulnerable_versions": ">=8.0.0 <8.23.0",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        }
+      ]
+    },
+    "resolved": {
+      "@nestjs/core": [
+        "11.1.24"
+      ],
+      "@prisma/client": [
+        "5.22.0"
+      ],
+      "pg": [
+        "8.21.0"
+      ],
+      "bcrypt": [
+        "6.0.0"
+      ],
+      "ws": [
+        "8.21.0"
+      ]
+    }
+  },
+  {
+    "path": "landing/package-lock.json",
+    "sha256": "0536d82881e0cbbe883ffc1a2e23243b06ad980b2b6cc031797b8552a7e79778",
+    "lockfileVersion": 3,
+    "packages": 323,
+    "advisories": {
+      "minimatch": [
+        {
+          "id": 1244623,
+          "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+          "title": "minimatch has potential denial of service via globparts amplification",
+          "severity": "moderate",
+          "vulnerable_versions": ">=7.0.0 <11.0.1",
+          "cwe": [
+            "CWE-405"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251034,
+          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+          "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+          "severity": "moderate",
+          "vulnerable_versions": ">=7.4.0 <=11.0.7",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+          }
+        }
+      ],
+      "cross-spawn": [
+        {
+          "id": 1250823,
+          "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+          "title": "cross-spawn: Command injection on Windows when spawning batch files",
+          "severity": "critical",
+          "vulnerable_versions": ">=7.0.0 <7.1.0",
+          "cwe": [
+            "CWE-78"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251546,
+          "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
+          "title": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+          "severity": "high",
+          "vulnerable_versions": ">=7.0.4 <7.1.0",
+          "cwe": [
+            "CWE-88"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251581,
+          "url": "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
+          "title": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+          "severity": "high",
+          "vulnerable_versions": ">=7.0.0 <7.1.1",
+          "cwe": [
+            "CWE-78"
+          ],
+          "cvss": {
+            "score": 8.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          }
+        }
+      ],
+      "react-router": [
+        {
+          "id": 1250826,
+          "url": "https://github.com/advisories/GHSA-2rq8-3rm6-2w8f",
+          "title": "React Router: Unauthenticated denial of service via unbounded route-manifest path expansion during SSR document rendering",
+          "severity": "high",
+          "vulnerable_versions": ">=7.0.0 <7.18.5",
+          "cwe": [
+            "CWE-400",
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1250828,
+          "url": "https://github.com/advisories/GHSA-qhgm-jj2j-75wj",
+          "title": "React Router: Prototype Pollution via Vendored turbo-stream Deserializer",
+          "severity": "high",
+          "vulnerable_versions": ">=7.0.0 <7.18.5",
+          "cwe": [
+            "CWE-1321"
+          ],
+          "cvss": {
+            "score": 7.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+          }
+        }
+      ],
+      "ws": [
+        {
+          "id": 1251030,
+          "url": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+          "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+          "severity": "high",
+          "vulnerable_versions": ">=8.0.0 <8.23.0",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        }
+      ]
+    },
+    "resolved": {
+      "react": [
+        "19.2.3"
+      ],
+      "vite": [
+        "7.3.7"
+      ],
+      "ws": [
+        "8.21.3"
+      ]
+    }
+  },
+  {
+    "path": "package-lock.json",
+    "sha256": "d4a56b7763e60c8f1c627d2d5dc4d39a93cfc5d5a8f60b94bfab731aa7294ca9",
+    "lockfileVersion": 3,
+    "packages": 0,
+    "advisories": {},
+    "resolved": {}
+  },
+  {
+    "path": "rbac-backend/package-lock.json",
+    "sha256": "6e03aea16b186d86b062f438524f45ec30235e9369ec10808c5ae8ab0c1acaed",
+    "lockfileVersion": 3,
+    "packages": 636,
+    "advisories": {
+      "@babel/core": [
+        {
+          "id": 1123528,
+          "url": "https://github.com/advisories/GHSA-4x5r-pxfx-6jf8",
+          "title": "@babel/core: Arbitrary File Read via sourceMappingURL Comment",
+          "severity": "low",
+          "vulnerable_versions": "<=7.29.0",
+          "cwe": [
+            "CWE-22",
+            "CWE-200"
+          ],
+          "cvss": {
+            "score": 3.2,
+            "vectorString": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:C/C:L/I:N/A:N"
+          }
+        }
+      ],
+      "js-yaml": [
+        {
+          "id": 1112715,
+          "url": "https://github.com/advisories/GHSA-mh29-5h37-fv8m",
+          "title": "js-yaml has prototype pollution in merge (<<)",
+          "severity": "moderate",
+          "vulnerable_versions": ">=4.0.0 <4.1.1",
+          "cwe": [
+            "CWE-1321"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+          }
+        },
+        {
+          "id": 1121859,
+          "url": "https://github.com/advisories/GHSA-h67p-54hq-rp68",
+          "title": "JS-YAML: Quadratic-complexity DoS in merge key handling via repeated aliases",
+          "severity": "moderate",
+          "vulnerable_versions": "<3.15.0",
+          "cwe": [
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          }
+        },
+        {
+          "id": 1121860,
+          "url": "https://github.com/advisories/GHSA-h67p-54hq-rp68",
+          "title": "JS-YAML: Quadratic-complexity DoS in merge key handling via repeated aliases",
+          "severity": "moderate",
+          "vulnerable_versions": ">=4.0.0 <=4.1.1",
+          "cwe": [
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          }
+        },
+        {
+          "id": 1123911,
+          "url": "https://github.com/advisories/GHSA-52cp-r559-cp3m",
+          "title": "js-yaml: YAML merge-key chains can force quadratic CPU consumption",
+          "severity": "high",
+          "vulnerable_versions": ">=4.0.0 <4.3.0",
+          "cwe": [
+            "CWE-400",
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1123912,
+          "url": "https://github.com/advisories/GHSA-52cp-r559-cp3m",
+          "title": "js-yaml: YAML merge-key chains can force quadratic CPU consumption",
+          "severity": "high",
+          "vulnerable_versions": ">=3.0.0 <3.15.0",
+          "cwe": [
+            "CWE-400",
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1138114,
+          "url": "https://github.com/advisories/GHSA-5p4m-2wfm-xmqj",
+          "title": "JS-YAML: Quadratic CPU consumption in !!omap resolution (3.x and 4.x) \u2014 CVE-2026-59870 fix not backported",
+          "severity": "high",
+          "vulnerable_versions": ">=3.0.0 <3.15.1",
+          "cwe": [
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1138115,
+          "url": "https://github.com/advisories/GHSA-5p4m-2wfm-xmqj",
+          "title": "JS-YAML: Quadratic CPU consumption in !!omap resolution (3.x and 4.x) \u2014 CVE-2026-59870 fix not backported",
+          "severity": "high",
+          "vulnerable_versions": ">=4.0.0 <4.3.1",
+          "cwe": [
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1193726,
+          "url": "https://github.com/advisories/GHSA-2883-xcg3-v3hh",
+          "title": "js-yaml: maxTotalMergeKeys does not limit CPU use for empty merge sources",
+          "severity": "high",
+          "vulnerable_versions": ">=3.0.0 <3.15.2",
+          "cwe": [
+            "CWE-400",
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1193727,
+          "url": "https://github.com/advisories/GHSA-2883-xcg3-v3hh",
+          "title": "js-yaml: maxTotalMergeKeys does not limit CPU use for empty merge sources",
+          "severity": "high",
+          "vulnerable_versions": ">=4.0.0 <4.3.2",
+          "cwe": [
+            "CWE-400",
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        }
+      ],
+      "glob": [
+        {
+          "id": 1109842,
+          "url": "https://github.com/advisories/GHSA-5j98-mcp5-4vw2",
+          "title": "glob CLI: Command injection via -c/--cmd executes matches with shell:true",
+          "severity": "high",
+          "vulnerable_versions": ">=10.2.0 <10.5.0",
+          "cwe": [
+            "CWE-78"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+          }
+        },
+        {
+          "id": 1250742,
+          "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+          "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+          "severity": "moderate",
+          "vulnerable_versions": ">=9.0.0 <13.0.7",
+          "cwe": [
+            "CWE-400"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251594,
+          "url": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
+          "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+          "severity": "moderate",
+          "vulnerable_versions": "<=14.0.5",
+          "cwe": [
+            "CWE-20",
+            "CWE-693"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        }
+      ],
+      "webpack": [
+        {
+          "id": 1113041,
+          "url": "https://github.com/advisories/GHSA-8fgc-7cc6-rx7x",
+          "title": "webpack buildHttp: allowedUris allow-list bypass via URL userinfo (@) leading to build-time SSRF behavior",
+          "severity": "low",
+          "vulnerable_versions": ">=5.49.0 <=5.104.0",
+          "cwe": [
+            "CWE-918"
+          ],
+          "cvss": {
+            "score": 3.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:L/I:L/A:N"
+          }
+        },
+        {
+          "id": 1113042,
+          "url": "https://github.com/advisories/GHSA-38r7-794h-5758",
+          "title": "webpack buildHttp HttpUriPlugin allowedUris bypass via HTTP redirects \u2192 SSRF + cache persistence",
+          "severity": "low",
+          "vulnerable_versions": ">=5.49.0 <5.104.0",
+          "cwe": [
+            "CWE-918"
+          ],
+          "cvss": {
+            "score": 3.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:L/I:L/A:N"
+          }
+        }
+      ],
+      "@nestjs/core": [
+        {
+          "id": 1117063,
+          "url": "https://github.com/advisories/GHSA-36xv-jgw5-4q75",
+          "title": "@nestjs/core Improperly Neutralizes Special Elements in Output Used by a Downstream Component ('Injection')",
+          "severity": "moderate",
+          "vulnerable_versions": "<=11.1.17",
+          "cwe": [
+            "CWE-74"
+          ],
+          "cvss": {
+            "score": 6.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:N/A:L"
+          }
+        }
+      ],
+      "ajv": [
+        {
+          "id": 1113714,
+          "url": "https://github.com/advisories/GHSA-2g4f-4pwh-qvx6",
+          "title": "ajv has ReDoS when using `$data` option",
+          "severity": "moderate",
+          "vulnerable_versions": "<6.14.0",
+          "cwe": [
+            "CWE-400",
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1113715,
+          "url": "https://github.com/advisories/GHSA-2g4f-4pwh-qvx6",
+          "title": "ajv has ReDoS when using `$data` option",
+          "severity": "moderate",
+          "vulnerable_versions": ">=7.0.0-alpha.0 <8.18.0",
+          "cwe": [
+            "CWE-400",
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        }
+      ],
+      "picomatch": [
+        {
+          "id": 1115549,
+          "url": "https://github.com/advisories/GHSA-3v7f-55p6-f55p",
+          "title": "Picomatch: Method Injection in POSIX Character Classes causes incorrect Glob Matching",
+          "severity": "moderate",
+          "vulnerable_versions": "<2.3.2",
+          "cwe": [
+            "CWE-1321"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+          }
+        },
+        {
+          "id": 1115551,
+          "url": "https://github.com/advisories/GHSA-3v7f-55p6-f55p",
+          "title": "Picomatch: Method Injection in POSIX Character Classes causes incorrect Glob Matching",
+          "severity": "moderate",
+          "vulnerable_versions": ">=4.0.0 <4.0.4",
+          "cwe": [
+            "CWE-1321"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+          }
+        },
+        {
+          "id": 1115552,
+          "url": "https://github.com/advisories/GHSA-c2c7-rcm5-vvqj",
+          "title": "Picomatch has a ReDoS vulnerability via extglob quantifiers",
+          "severity": "high",
+          "vulnerable_versions": "<2.3.2",
+          "cwe": [
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1115554,
+          "url": "https://github.com/advisories/GHSA-c2c7-rcm5-vvqj",
+          "title": "Picomatch has a ReDoS vulnerability via extglob quantifiers",
+          "severity": "high",
+          "vulnerable_versions": ">=4.0.0 <4.0.4",
+          "cwe": [
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        }
+      ],
+      "baseline-browser-mapping": [
+        {
+          "id": 1193686,
+          "url": "https://github.com/advisories/GHSA-w5vr-8v7q-w6rv",
+          "title": "baseline-browser-mapping process termination on invalid input causes denial of service",
+          "severity": "moderate",
+          "vulnerable_versions": ">=2.0.0 <2.11.0",
+          "cwe": [
+            "CWE-705"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        }
+      ],
+      "body-parser": [
+        {
+          "id": 1123977,
+          "url": "https://github.com/advisories/GHSA-v422-hmwv-36x6",
+          "title": "body-parser vulnerable to denial of service when invalid limit value silently disables size enforcement",
+          "severity": "low",
+          "vulnerable_versions": "<1.20.6",
+          "cwe": [
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 3.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          }
+        },
+        {
+          "id": 1243073,
+          "url": "https://github.com/advisories/GHSA-27r3-jxmh-p828",
+          "title": "body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body",
+          "severity": "high",
+          "vulnerable_versions": "<1.20.9",
+          "cwe": [
+            "CWE-248"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        }
+      ],
+      "brace-expansion": [
+        {
+          "id": 1130588,
+          "url": "https://github.com/advisories/GHSA-mh99-v99m-4gvg",
+          "title": "brace-expansion: DoS via unbounded expansion length causing an out-of-memory process crash",
+          "severity": "high",
+          "vulnerable_versions": "<1.1.17",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1130589,
+          "url": "https://github.com/advisories/GHSA-mh99-v99m-4gvg",
+          "title": "brace-expansion: DoS via unbounded expansion length causing an out-of-memory process crash",
+          "severity": "high",
+          "vulnerable_versions": ">=2.0.0 <2.1.3",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1130736,
+          "url": "https://github.com/advisories/GHSA-rgw5-rvv9-x895",
+          "title": "brace-expansion: DoS via unbounded intermediate arrays, bypassing the CVE-2026-14257 mitigation",
+          "severity": "high",
+          "vulnerable_versions": ">=2.0.0 <2.1.4",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1130737,
+          "url": "https://github.com/advisories/GHSA-rgw5-rvv9-x895",
+          "title": "brace-expansion: DoS via unbounded intermediate arrays, bypassing the CVE-2026-14257 mitigation",
+          "severity": "high",
+          "vulnerable_versions": "<1.1.18",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1115540,
+          "url": "https://github.com/advisories/GHSA-f886-m6hf-6m8v",
+          "title": "brace-expansion: Zero-step sequence causes process hang and memory exhaustion",
+          "severity": "moderate",
+          "vulnerable_versions": "<1.1.13",
+          "cwe": [
+            "CWE-400"
+          ],
+          "cvss": {
+            "score": 6.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1115541,
+          "url": "https://github.com/advisories/GHSA-f886-m6hf-6m8v",
+          "title": "brace-expansion: Zero-step sequence causes process hang and memory exhaustion",
+          "severity": "moderate",
+          "vulnerable_versions": ">=2.0.0 <2.0.3",
+          "cwe": [
+            "CWE-400"
+          ],
+          "cvss": {
+            "score": 6.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1123896,
+          "url": "https://github.com/advisories/GHSA-3jxr-9vmj-r5cp",
+          "title": "brace-expansion: DoS via exponential-time expansion of consecutive non-expanding {} groups",
+          "severity": "high",
+          "vulnerable_versions": ">=2.0.0 <2.1.2",
+          "cwe": [
+            "CWE-400",
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          }
+        },
+        {
+          "id": 1123897,
+          "url": "https://github.com/advisories/GHSA-3jxr-9vmj-r5cp",
+          "title": "brace-expansion: DoS via exponential-time expansion of consecutive non-expanding {} groups",
+          "severity": "high",
+          "vulnerable_versions": "<1.1.16",
+          "cwe": [
+            "CWE-400",
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          }
+        },
+        {
+          "id": 1240108,
+          "url": "https://github.com/advisories/GHSA-6j4f-fj2g-mc7p",
+          "title": "brace-expansion: DoS via uncontrolled recursion in parseCommaParts causing stack exhaustion",
+          "severity": "high",
+          "vulnerable_versions": "<1.1.19",
+          "cwe": [
+            "CWE-400",
+            "CWE-674"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1240109,
+          "url": "https://github.com/advisories/GHSA-6j4f-fj2g-mc7p",
+          "title": "brace-expansion: DoS via uncontrolled recursion in parseCommaParts causing stack exhaustion",
+          "severity": "high",
+          "vulnerable_versions": ">=2.0.0 <2.1.5",
+          "cwe": [
+            "CWE-400",
+            "CWE-674"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1240100,
+          "url": "https://github.com/advisories/GHSA-q2hr-2g5m-vwhr",
+          "title": "brace-expansion: Quadratic-time expansion of the `{a},b}` rewrite causes CPU denial of service",
+          "severity": "moderate",
+          "vulnerable_versions": "<1.1.21",
+          "cwe": [
+            "CWE-400",
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          }
+        },
+        {
+          "id": 1240101,
+          "url": "https://github.com/advisories/GHSA-q2hr-2g5m-vwhr",
+          "title": "brace-expansion: Quadratic-time expansion of the `{a},b}` rewrite causes CPU denial of service",
+          "severity": "moderate",
+          "vulnerable_versions": ">=2.0.0 <2.1.7",
+          "cwe": [
+            "CWE-400",
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          }
+        },
+        {
+          "id": 1240104,
+          "url": "https://github.com/advisories/GHSA-qhr7-859c-m2p7",
+          "title": "brace-expansion: DoS via uncontrolled recursion on nested brace groups causing stack exhaustion",
+          "severity": "high",
+          "vulnerable_versions": "<1.1.20",
+          "cwe": [
+            "CWE-400",
+            "CWE-674"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1240105,
+          "url": "https://github.com/advisories/GHSA-qhr7-859c-m2p7",
+          "title": "brace-expansion: DoS via uncontrolled recursion on nested brace groups causing stack exhaustion",
+          "severity": "high",
+          "vulnerable_versions": ">=2.0.0 <2.1.6",
+          "cwe": [
+            "CWE-400",
+            "CWE-674"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        }
+      ],
+      "browserslist": [
+        {
+          "id": 1153171,
+          "url": "https://github.com/advisories/GHSA-c83g-rgw3-j3cx",
+          "title": "Browserslist: Unbounded memory growth (no cache eviction) via distinct query results, leading to eventual OOM",
+          "severity": "high",
+          "vulnerable_versions": "<=4.28.6",
+          "cwe": [
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1153172,
+          "url": "https://github.com/advisories/GHSA-73wf-gq98-2v4g",
+          "title": "Browserslist: Uncaught crash / prototype write via untrusted browserslist-stats.json custom stats (normalizeStats)",
+          "severity": "high",
+          "vulnerable_versions": "<=4.28.6",
+          "cwe": [
+            "CWE-248",
+            "CWE-1321"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        }
+      ],
+      "cross-spawn": [
+        {
+          "id": 1250823,
+          "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+          "title": "cross-spawn: Command injection on Windows when spawning batch files",
+          "severity": "critical",
+          "vulnerable_versions": ">=7.0.0 <7.1.0",
+          "cwe": [
+            "CWE-78"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251546,
+          "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
+          "title": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+          "severity": "high",
+          "vulnerable_versions": ">=7.0.4 <7.1.0",
+          "cwe": [
+            "CWE-88"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251581,
+          "url": "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
+          "title": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+          "severity": "high",
+          "vulnerable_versions": ">=7.0.0 <7.1.1",
+          "cwe": [
+            "CWE-78"
+          ],
+          "cvss": {
+            "score": 8.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          }
+        }
+      ],
+      "path-to-regexp": [
+        {
+          "id": 1115527,
+          "url": "https://github.com/advisories/GHSA-37ch-88jc-xwx2",
+          "title": "path-to-regexp vulnerable to Regular Expression Denial of Service via multiple route parameters",
+          "severity": "high",
+          "vulnerable_versions": "<0.1.13",
+          "cwe": [
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        }
+      ],
+      "fflate": [
+        {
+          "id": 1164782,
+          "url": "https://github.com/advisories/GHSA-px8p-9vwx-vf98",
+          "title": "fflate unzipSync can enter an infinite loop when parsing malformed ZIP64 archives",
+          "severity": "moderate",
+          "vulnerable_versions": ">=0.8.0 <0.8.3",
+          "cwe": [
+            "CWE-400"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        }
+      ],
+      "file-type": [
+        {
+          "id": 1114301,
+          "url": "https://github.com/advisories/GHSA-5v7r-6r5c-r473",
+          "title": "file-type affected by infinite loop in ASF parser on malformed input with zero-size sub-header",
+          "severity": "moderate",
+          "vulnerable_versions": ">=13.0.0 <21.3.1",
+          "cwe": [
+            "CWE-835"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          }
+        },
+        {
+          "id": 1114726,
+          "url": "https://github.com/advisories/GHSA-j47w-4g3g-c36v",
+          "title": "file-type: ZIP Decompression Bomb DoS via [Content_Types].xml entry",
+          "severity": "moderate",
+          "vulnerable_versions": ">=20.0.0 <=21.3.1",
+          "cwe": [
+            "CWE-400",
+            "CWE-409"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          }
+        }
+      ],
+      "form-data": [
+        {
+          "id": 1120743,
+          "url": "https://github.com/advisories/GHSA-hmw2-7cc7-3qxx",
+          "title": "form-data: CRLF injection in form-data via unescaped multipart field names and filenames",
+          "severity": "high",
+          "vulnerable_versions": ">=4.0.0 <4.0.6",
+          "cwe": [
+            "CWE-93"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+          }
+        }
+      ],
+      "minimatch": [
+        {
+          "id": 1113459,
+          "url": "https://github.com/advisories/GHSA-3ppc-4f35-3m26",
+          "title": "minimatch has a ReDoS via repeated wildcards with non-matching literal in pattern",
+          "severity": "high",
+          "vulnerable_versions": "<3.1.3",
+          "cwe": [
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1113465,
+          "url": "https://github.com/advisories/GHSA-3ppc-4f35-3m26",
+          "title": "minimatch has a ReDoS via repeated wildcards with non-matching literal in pattern",
+          "severity": "high",
+          "vulnerable_versions": ">=9.0.0 <9.0.6",
+          "cwe": [
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1113538,
+          "url": "https://github.com/advisories/GHSA-7r86-cg39-jmmj",
+          "title": "minimatch has ReDoS: matchOne() combinatorial backtracking via multiple non-adjacent GLOBSTAR segments",
+          "severity": "high",
+          "vulnerable_versions": "<3.1.3",
+          "cwe": [
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1113544,
+          "url": "https://github.com/advisories/GHSA-7r86-cg39-jmmj",
+          "title": "minimatch has ReDoS: matchOne() combinatorial backtracking via multiple non-adjacent GLOBSTAR segments",
+          "severity": "high",
+          "vulnerable_versions": ">=9.0.0 <9.0.7",
+          "cwe": [
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1113546,
+          "url": "https://github.com/advisories/GHSA-23c5-xmqv-rm74",
+          "title": "minimatch ReDoS: nested *() extglobs generate catastrophically backtracking regular expressions",
+          "severity": "high",
+          "vulnerable_versions": "<3.1.4",
+          "cwe": [
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1113552,
+          "url": "https://github.com/advisories/GHSA-23c5-xmqv-rm74",
+          "title": "minimatch ReDoS: nested *() extglobs generate catastrophically backtracking regular expressions",
+          "severity": "high",
+          "vulnerable_versions": ">=9.0.0 <9.0.7",
+          "cwe": [
+            "CWE-1333"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1244623,
+          "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+          "title": "minimatch has potential denial of service via globparts amplification",
+          "severity": "moderate",
+          "vulnerable_versions": ">=7.0.0 <11.0.1",
+          "cwe": [
+            "CWE-405"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251034,
+          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+          "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+          "severity": "moderate",
+          "vulnerable_versions": ">=7.4.0 <=11.0.7",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+          }
+        }
+      ],
+      "handlebars": [
+        {
+          "id": 1115538,
+          "url": "https://github.com/advisories/GHSA-3mfm-83xf-c92r",
+          "title": "Handlebars.js has JavaScript Injection via AST Type Confusion by tampering @partial-block",
+          "severity": "high",
+          "vulnerable_versions": ">=4.0.0 <=4.7.8",
+          "cwe": [
+            "CWE-94",
+            "CWE-843"
+          ],
+          "cvss": {
+            "score": 8.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          }
+        },
+        {
+          "id": 1115539,
+          "url": "https://github.com/advisories/GHSA-2w6w-674q-4c4q",
+          "title": "Handlebars.js has JavaScript Injection via AST Type Confusion",
+          "severity": "critical",
+          "vulnerable_versions": ">=4.0.0 <=4.7.8",
+          "cwe": [
+            "CWE-94",
+            "CWE-843"
+          ],
+          "cvss": {
+            "score": 9.8,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          }
+        },
+        {
+          "id": 1115544,
+          "url": "https://github.com/advisories/GHSA-2qvq-rjwj-gvw9",
+          "title": "Handlebars.js has Prototype Pollution Leading to XSS through Partial Template Injection",
+          "severity": "moderate",
+          "vulnerable_versions": ">=4.0.0 <4.7.9",
+          "cwe": [
+            "CWE-79",
+            "CWE-1321"
+          ],
+          "cvss": {
+            "score": 4.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N"
+          }
+        },
+        {
+          "id": 1115588,
+          "url": "https://github.com/advisories/GHSA-7rx3-28cr-v5wh",
+          "title": "Handlebars.js has a Prototype Method Access Control Gap via Missing __lookupSetter__ Blocklist Entry",
+          "severity": "moderate",
+          "vulnerable_versions": ">=4.6.0 <=4.7.8",
+          "cwe": [
+            "CWE-1321"
+          ],
+          "cvss": {
+            "score": 4.8,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+          }
+        },
+        {
+          "id": 1115589,
+          "url": "https://github.com/advisories/GHSA-442j-39wm-28r2",
+          "title": "Handlebars.js has a Property Access Validation Bypass in container.lookup",
+          "severity": "low",
+          "vulnerable_versions": ">=4.0.0 <=4.7.8",
+          "cwe": [
+            "CWE-367"
+          ],
+          "cvss": {
+            "score": 3.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+          }
+        },
+        {
+          "id": 1115693,
+          "url": "https://github.com/advisories/GHSA-xhpv-hc6g-r9c6",
+          "title": "Handlebars.js has JavaScript Injection via AST Type Confusion when passing an object as dynamic partial",
+          "severity": "high",
+          "vulnerable_versions": ">=4.0.0 <=4.7.8",
+          "cwe": [
+            "CWE-94",
+            "CWE-843"
+          ],
+          "cvss": {
+            "score": 8.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          }
+        },
+        {
+          "id": 1115694,
+          "url": "https://github.com/advisories/GHSA-9cx6-37pm-9jff",
+          "title": "Handlebars.js has Denial of Service via Malformed Decorator Syntax in Template Compilation",
+          "severity": "high",
+          "vulnerable_versions": ">=4.0.0 <=4.7.8",
+          "cwe": [
+            "CWE-754"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1117465,
+          "url": "https://github.com/advisories/GHSA-xjpj-3mr7-gcpf",
+          "title": "Handlebars.js has JavaScript Injection in CLI Precompiler via Unescaped Names and Options",
+          "severity": "high",
+          "vulnerable_versions": ">=4.0.0 <=4.7.8",
+          "cwe": [
+            "CWE-79",
+            "CWE-94",
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 8.2,
+            "vectorString": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:H"
+          }
+        },
+        {
+          "id": 1242173,
+          "url": "https://github.com/advisories/GHSA-p8wg-vrv2-v86f",
+          "title": "Handlebars: JavaScript Injection via Own Property Check Bypass",
+          "severity": "critical",
+          "vulnerable_versions": ">=3.0.0 <=4.7.9",
+          "cwe": [
+            "CWE-184",
+            "CWE-1289"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1241676,
+          "url": "https://github.com/advisories/GHSA-xw65-4hp5-5hc7",
+          "title": "Handlebars: JavaScript Injection via Unsafe Inline Embedding of Precompiled Templates",
+          "severity": "moderate",
+          "vulnerable_versions": ">=4.0.0 <=4.7.9",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 4.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N"
+          }
+        },
+        {
+          "id": 1241677,
+          "url": "https://github.com/advisories/GHSA-8r5x-fm3f-whwj",
+          "title": "Handlebars: JavaScript Injection via AST Type Confusion in compile (bypass of CVE-2026-33937)",
+          "severity": "critical",
+          "vulnerable_versions": ">=4.0.0 <=4.7.9",
+          "cwe": [
+            "CWE-94",
+            "CWE-843"
+          ],
+          "cvss": {
+            "score": 9.8,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          }
+        }
+      ],
+      "lodash": [
+        {
+          "id": 1115806,
+          "url": "https://github.com/advisories/GHSA-r5fr-rjxr-66jc",
+          "title": "lodash vulnerable to Code Injection via `_.template` imports key names",
+          "severity": "high",
+          "vulnerable_versions": ">=4.0.0 <=4.17.23",
+          "cwe": [
+            "CWE-94"
+          ],
+          "cvss": {
+            "score": 8.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          }
+        },
+        {
+          "id": 1244531,
+          "url": "https://github.com/advisories/GHSA-xxjr-mmjv-4gpg",
+          "title": "Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions",
+          "severity": "moderate",
+          "vulnerable_versions": ">=4.0.0 <=4.17.22",
+          "cwe": [
+            "CWE-1321"
+          ],
+          "cvss": {
+            "score": 6.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L"
+          }
+        }
+      ],
+      "multer": [
+        {
+          "id": 1113635,
+          "url": "https://github.com/advisories/GHSA-xf7r-hgr6-v32p",
+          "title": "Multer vulnerable to Denial of Service via incomplete cleanup",
+          "severity": "high",
+          "vulnerable_versions": "<2.1.0",
+          "cwe": [
+            "CWE-459"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1113636,
+          "url": "https://github.com/advisories/GHSA-v52c-386h-88mc",
+          "title": "Multer vulnerable to Denial of Service via resource exhaustion",
+          "severity": "high",
+          "vulnerable_versions": "<2.1.0",
+          "cwe": [
+            "CWE-772"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1113996,
+          "url": "https://github.com/advisories/GHSA-5528-5vmv-3xc2",
+          "title": "Multer Vulnerable to Denial of Service via Uncontrolled Recursion",
+          "severity": "high",
+          "vulnerable_versions": "<2.1.1",
+          "cwe": [
+            "CWE-674"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1121089,
+          "url": "https://github.com/advisories/GHSA-72gw-mp4g-v24j",
+          "title": "Multer vulnerable to Denial of Service via deeply nested field names",
+          "severity": "high",
+          "vulnerable_versions": ">=1.0.0 <2.2.0",
+          "cwe": [
+            "CWE-400"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1121091,
+          "url": "https://github.com/advisories/GHSA-3p4h-7m6x-2hcm",
+          "title": "Multer vulnerable to Denial of Service via incomplete cleanup of aborted uploads",
+          "severity": "moderate",
+          "vulnerable_versions": ">=2.0.0-alpha.1 <2.2.0",
+          "cwe": [
+            "CWE-459"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          }
+        },
+        {
+          "id": 1193790,
+          "url": "https://github.com/advisories/GHSA-wc9g-mqfw-jrwm",
+          "title": "multer vulnerable to Denial of Service via crafted multipart field names",
+          "severity": "high",
+          "vulnerable_versions": "<2.3.0",
+          "cwe": [
+            "CWE-248"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1193792,
+          "url": "https://github.com/advisories/GHSA-qvfw-j98x-7q72",
+          "title": "multer vulnerable to file size limit bypass via async fileFilter race condition",
+          "severity": "low",
+          "vulnerable_versions": "<2.3.0",
+          "cwe": [
+            "CWE-362"
+          ],
+          "cvss": {
+            "score": 3.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+          }
+        },
+        {
+          "id": 1193793,
+          "url": "https://github.com/advisories/GHSA-535w-7cp7-47q4",
+          "title": "multer vulnerable to Denial of Service via oversized array index in field names",
+          "severity": "high",
+          "vulnerable_versions": "<2.3.0",
+          "cwe": [
+            "CWE-400"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1243083,
+          "url": "https://github.com/advisories/GHSA-q7qp-rjg7-q26m",
+          "title": "multer vulnerable to Denial of Service via a pending asynchronous fileFilter after request teardown",
+          "severity": "high",
+          "vulnerable_versions": ">=2.0.0 <2.5.0",
+          "cwe": [
+            "CWE-248",
+            "CWE-404"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        }
+      ],
+      "proxy-addr": [
+        {
+          "id": 1241210,
+          "url": "https://github.com/advisories/GHSA-jqcg-44mw-7w3h",
+          "title": "proxy-addr vulnerable to IP spoofing via IPv4-mapped IPv6 trust subnet",
+          "severity": "critical",
+          "vulnerable_versions": ">=1.1.0 <2.0.8",
+          "cwe": [
+            "CWE-290",
+            "CWE-348",
+            "CWE-697"
+          ],
+          "cvss": {
+            "score": 9.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+          }
+        }
+      ],
+      "qs": [
+        {
+          "id": 1158507,
+          "url": "https://github.com/advisories/GHSA-4mjr-xmp4-gh2g",
+          "title": "qs: Denial of Service via Attacker Controlled isBuffer",
+          "severity": "moderate",
+          "vulnerable_versions": ">=2.2.5 <6.16.0",
+          "cwe": [
+            "CWE-248",
+            "CWE-703"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          }
+        },
+        {
+          "id": 1119502,
+          "url": "https://github.com/advisories/GHSA-q8mj-m7cp-5q26",
+          "title": "qs has a remotely triggerable DoS: qs.stringify crashes with TypeError on null/undefined entries in comma-format arrays when encodeValuesOnly is set",
+          "severity": "moderate",
+          "vulnerable_versions": ">=6.11.1 <=6.15.1",
+          "cwe": [
+            "CWE-476"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          }
+        },
+        {
+          "id": 1113161,
+          "url": "https://github.com/advisories/GHSA-w7fw-mjwx-w883",
+          "title": "qs's arrayLimit bypass in comma parsing allows denial of service",
+          "severity": "low",
+          "vulnerable_versions": ">=6.7.0 <=6.14.1",
+          "cwe": [
+            "CWE-20"
+          ],
+          "cvss": {
+            "score": 3.7,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          }
+        },
+        {
+          "id": 1243687,
+          "url": "https://github.com/advisories/GHSA-6pq8-jhm2-2vcw",
+          "title": "qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)",
+          "severity": "moderate",
+          "vulnerable_versions": ">=6.7.0 <=6.16.0",
+          "cwe": [
+            "CWE-248",
+            "CWE-704"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          }
+        }
+      ],
+      "serialize-javascript": [
+        {
+          "id": 1119440,
+          "url": "https://github.com/advisories/GHSA-qj8w-gfj5-8c6v",
+          "title": "Serialize JavaScript has CPU Exhaustion Denial of Service via crafted array-like objects",
+          "severity": "moderate",
+          "vulnerable_versions": ">=5.0.0 <7.0.5",
+          "cwe": [
+            "CWE-400",
+            "CWE-834"
+          ],
+          "cvss": {
+            "score": 5.9,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1113686,
+          "url": "https://github.com/advisories/GHSA-5c6j-r48x-rmvq",
+          "title": "Serialize JavaScript is Vulnerable to RCE via RegExp.flags and Date.prototype.toISOString()",
+          "severity": "high",
+          "vulnerable_versions": "<=7.0.2",
+          "cwe": [
+            "CWE-96"
+          ],
+          "cvss": {
+            "score": 8.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          }
+        },
+        {
+          "id": 1243082,
+          "url": "https://github.com/advisories/GHSA-m5mm-p8h7-m29v",
+          "title": "Serialize JavaScript: Cross-site scripting (XSS) via unescaped </script at the end of a serialized function body",
+          "severity": "low",
+          "vulnerable_versions": "<7.1.3",
+          "cwe": [
+            "CWE-79"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        }
+      ],
+      "terser": [
+        {
+          "id": 1251040,
+          "url": "https://github.com/advisories/GHSA-6jpm-p5cq-9q44",
+          "title": "Terser: Input sourcemap sourcesContent leaks, revealing input source code",
+          "severity": "moderate",
+          "vulnerable_versions": ">=5.0.0 <5.51.3",
+          "cwe": [
+            "CWE-540"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+          }
+        }
+      ],
+      "tmp": [
+        {
+          "id": 1109537,
+          "url": "https://github.com/advisories/GHSA-52f5-9888-hmc6",
+          "title": "tmp allows arbitrary temporary file / directory write via symbolic link `dir` parameter",
+          "severity": "low",
+          "vulnerable_versions": "<=0.2.3",
+          "cwe": [
+            "CWE-59"
+          ],
+          "cvss": {
+            "score": 2.5,
+            "vectorString": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:N"
+          }
+        },
+        {
+          "id": 1120654,
+          "url": "https://github.com/advisories/GHSA-ph9p-34f9-6g65",
+          "title": "tmp has Path Traversal via unsanitized prefix/postfix that enables directory escape",
+          "severity": "high",
+          "vulnerable_versions": "<0.2.6",
+          "cwe": [
+            "CWE-22"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        }
+      ],
+      "uuid": [
+        {
+          "id": 1119441,
+          "url": "https://github.com/advisories/GHSA-w5hq-g745-h8pq",
+          "title": "uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided",
+          "severity": "moderate",
+          "vulnerable_versions": "<11.1.1",
+          "cwe": [
+            "CWE-787",
+            "CWE-1285"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+          }
+        }
+      ]
+    },
+    "resolved": {
+      "@nestjs/core": [
+        "10.4.22"
+      ]
+    }
+  },
+  {
+    "path": "runtime/package-lock.json",
+    "sha256": "1705661369338d7c5b941256fd4b88261b46d12d1076ed32c6ff983be07ab380",
+    "lockfileVersion": 3,
+    "packages": 7,
+    "advisories": {
+      "ws": [
+        {
+          "id": 1251030,
+          "url": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+          "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+          "severity": "high",
+          "vulnerable_versions": ">=8.0.0 <8.23.0",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        }
+      ]
+    },
+    "resolved": {
+      "ws": [
+        "8.22.0"
+      ]
+    }
+  },
+  {
+    "path": "services/api/package-lock.json",
+    "sha256": "becfb003c776b11b144769660a336b8f7c929b971c58c78442a8a22323e27882",
+    "lockfileVersion": 3,
+    "packages": 936,
+    "advisories": {
+      "minimatch": [
+        {
+          "id": 1244623,
+          "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+          "title": "minimatch has potential denial of service via globparts amplification",
+          "severity": "moderate",
+          "vulnerable_versions": ">=7.0.0 <11.0.1",
+          "cwe": [
+            "CWE-405"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251034,
+          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+          "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+          "severity": "moderate",
+          "vulnerable_versions": ">=7.4.0 <=11.0.7",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+          }
+        }
+      ],
+      "@hono/node-server": [
+        {
+          "id": 1246358,
+          "url": "https://github.com/advisories/GHSA-jpvv-r467-5p4w",
+          "title": "@hono/node-server: Backslash in the request path is parsed as a path separator, bypassing path-based access control at a reverse proxy",
+          "severity": "moderate",
+          "vulnerable_versions": ">=2.0.0 <2.1.6",
+          "cwe": [
+            "CWE-436"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+          }
+        },
+        {
+          "id": 1250777,
+          "url": "https://github.com/advisories/GHSA-qv5m-9pm6-hqp3",
+          "title": "@hono/node-server: Unhandled `ECONNRESET` on the socket during an asynchronous WebSocket upgrade crashes the process",
+          "severity": "moderate",
+          "vulnerable_versions": ">=2.0.0 <2.1.6",
+          "cwe": [
+            "CWE-248"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          }
+        }
+      ],
+      "cross-spawn": [
+        {
+          "id": 1250823,
+          "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+          "title": "cross-spawn: Command injection on Windows when spawning batch files",
+          "severity": "critical",
+          "vulnerable_versions": ">=7.0.0 <7.1.0",
+          "cwe": [
+            "CWE-78"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251546,
+          "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
+          "title": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+          "severity": "high",
+          "vulnerable_versions": ">=7.0.4 <7.1.0",
+          "cwe": [
+            "CWE-88"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251581,
+          "url": "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
+          "title": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+          "severity": "high",
+          "vulnerable_versions": ">=7.0.0 <7.1.1",
+          "cwe": [
+            "CWE-78"
+          ],
+          "cvss": {
+            "score": 8.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          }
+        }
+      ],
+      "engine.io": [
+        {
+          "id": 1250824,
+          "url": "https://github.com/advisories/GHSA-v775-f652-7rv6",
+          "title": "Socket.IO: Engine.IO DoS via unhandled upgrade error",
+          "severity": "high",
+          "vulnerable_versions": "<6.6.12",
+          "cwe": [
+            "CWE-248"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1251592,
+          "url": "https://github.com/advisories/GHSA-c8pq-854x-25q2",
+          "title": "Socket.IO: Engine.IO DoS via memory exhaustion",
+          "severity": "high",
+          "vulnerable_versions": "<6.6.13",
+          "cwe": [
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        }
+      ],
+      "glob": [
+        {
+          "id": 1250742,
+          "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+          "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+          "severity": "moderate",
+          "vulnerable_versions": ">=9.0.0 <13.0.7",
+          "cwe": [
+            "CWE-400"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1250818,
+          "url": "https://github.com/advisories/GHSA-qxr8-q827-836c",
+          "title": "Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern`",
+          "severity": "moderate",
+          "vulnerable_versions": ">=13.0.5 <=14.0.5",
+          "cwe": [
+            "CWE-400",
+            "CWE-405",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251594,
+          "url": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
+          "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+          "severity": "moderate",
+          "vulnerable_versions": "<=14.0.5",
+          "cwe": [
+            "CWE-20",
+            "CWE-693"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        }
+      ],
+      "hono": [
+        {
+          "id": 1246368,
+          "url": "https://github.com/advisories/GHSA-4m76-xfj5-7975",
+          "title": "Hono: `mount()` and `app.mount()` can forward a path that bypasses middleware scoped inside the mount prefix",
+          "severity": "moderate",
+          "vulnerable_versions": "<4.13.16",
+          "cwe": [
+            "CWE-288"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+          }
+        },
+        {
+          "id": 1246369,
+          "url": "https://github.com/advisories/GHSA-h7mg-cq63-vhpq",
+          "title": "Hono: RegExpRouter skips wildcard middleware for some route sets and for paths with an encoded line terminator",
+          "severity": "moderate",
+          "vulnerable_versions": ">=4.1.4 <=4.13.15",
+          "cwe": [
+            "CWE-863"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+          }
+        },
+        {
+          "id": 1246373,
+          "url": "https://github.com/advisories/GHSA-46wx-v44x-9hh2",
+          "title": "Hono: `csrf()` does not check requests sent by hyperlink auditing (`text/ping`)",
+          "severity": "moderate",
+          "vulnerable_versions": "<4.13.16",
+          "cwe": [
+            "CWE-352"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:H/A:N"
+          }
+        },
+        {
+          "id": 1246374,
+          "url": "https://github.com/advisories/GHSA-4h7h-rv7c-7m2v",
+          "title": "Hono: `validator('form')` skips validation for `multipart/form-data` requests with extra parameters",
+          "severity": "moderate",
+          "vulnerable_versions": ">=4.5.1 <=4.13.15",
+          "cwe": [
+            "CWE-20",
+            "CWE-1471"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+          }
+        },
+        {
+          "id": 1250776,
+          "url": "https://github.com/advisories/GHSA-3gg2-335m-rxc6",
+          "title": "Hono: `css` helper does not escape a closing tag split between the template and an interpolated value, allowing HTML injection",
+          "severity": "low",
+          "vulnerable_versions": ">=3.12.0 <=4.13.15",
+          "cwe": [
+            "CWE-79"
+          ],
+          "cvss": {
+            "score": 3.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:N/A:N"
+          }
+        }
+      ],
+      "systeminformation": [
+        {
+          "id": 1243663,
+          "url": "https://github.com/advisories/GHSA-3f7j-7jwc-fxfj",
+          "title": "systeminformation vulnerable to Windows command injection in services() through Unicode quotation marks",
+          "severity": "high",
+          "vulnerable_versions": "<5.33.16",
+          "cwe": [
+            "CWE-78"
+          ],
+          "cvss": {
+            "score": 7.8,
+            "vectorString": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+          }
+        }
+      ],
+      "terser": [
+        {
+          "id": 1251040,
+          "url": "https://github.com/advisories/GHSA-6jpm-p5cq-9q44",
+          "title": "Terser: Input sourcemap sourcesContent leaks, revealing input source code",
+          "severity": "moderate",
+          "vulnerable_versions": ">=5.0.0 <5.51.3",
+          "cwe": [
+            "CWE-540"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+          }
+        }
+      ],
+      "ws": [
+        {
+          "id": 1251030,
+          "url": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+          "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+          "severity": "high",
+          "vulnerable_versions": ">=8.0.0 <8.23.0",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        }
+      ]
+    },
+    "resolved": {
+      "@nestjs/core": [
+        "11.1.24"
+      ],
+      "@prisma/client": [
+        "5.22.0"
+      ],
+      "pg": [
+        "8.21.0"
+      ],
+      "bcrypt": [
+        "6.0.0"
+      ],
+      "@roamhq/wrtc": [
+        "0.10.0"
+      ],
+      "ws": [
+        "8.21.0"
+      ]
+    }
+  },
+  {
+    "path": "services/web/package-lock.json",
+    "sha256": "cd28b0e569460cd12b43215f443cce7148fce9d1213a19503342def058696568",
+    "lockfileVersion": 3,
+    "packages": 359,
+    "advisories": {
+      "minimatch": [
+        {
+          "id": 1244623,
+          "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+          "title": "minimatch has potential denial of service via globparts amplification",
+          "severity": "moderate",
+          "vulnerable_versions": ">=7.0.0 <11.0.1",
+          "cwe": [
+            "CWE-405"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251034,
+          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+          "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+          "severity": "moderate",
+          "vulnerable_versions": ">=7.4.0 <=11.0.7",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+          }
+        }
+      ],
+      "cross-spawn": [
+        {
+          "id": 1250823,
+          "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+          "title": "cross-spawn: Command injection on Windows when spawning batch files",
+          "severity": "critical",
+          "vulnerable_versions": ">=7.0.0 <7.1.0",
+          "cwe": [
+            "CWE-78"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251546,
+          "url": "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
+          "title": "cross-spawn: Argument injection on Windows via backslashes before a double quote",
+          "severity": "high",
+          "vulnerable_versions": ">=7.0.4 <7.1.0",
+          "cwe": [
+            "CWE-88"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251581,
+          "url": "https://github.com/advisories/GHSA-w3gc-668g-rf8f",
+          "title": "cross-spawn: Command injection on Windows when the command is not a plain program name or path",
+          "severity": "high",
+          "vulnerable_versions": ">=7.0.0 <7.1.1",
+          "cwe": [
+            "CWE-78"
+          ],
+          "cvss": {
+            "score": 8.1,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          }
+        }
+      ],
+      "react-router": [
+        {
+          "id": 1250826,
+          "url": "https://github.com/advisories/GHSA-2rq8-3rm6-2w8f",
+          "title": "React Router: Unauthenticated denial of service via unbounded route-manifest path expansion during SSR document rendering",
+          "severity": "high",
+          "vulnerable_versions": ">=7.0.0 <7.18.5",
+          "cwe": [
+            "CWE-400",
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        {
+          "id": 1250828,
+          "url": "https://github.com/advisories/GHSA-qhgm-jj2j-75wj",
+          "title": "React Router: Prototype Pollution via Vendored turbo-stream Deserializer",
+          "severity": "high",
+          "vulnerable_versions": ">=7.0.0 <7.18.5",
+          "cwe": [
+            "CWE-1321"
+          ],
+          "cvss": {
+            "score": 7.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+          }
+        }
+      ],
+      "ws": [
+        {
+          "id": 1251030,
+          "url": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+          "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+          "severity": "high",
+          "vulnerable_versions": ">=8.0.0 <8.23.0",
+          "cwe": [
+            "CWE-400",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        }
+      ]
+    },
+    "resolved": {
+      "react": [
+        "19.2.3"
+      ],
+      "vite": [
+        "7.3.7"
+      ],
+      "ws": [
+        "8.21.3"
+      ]
+    }
+  }
+]

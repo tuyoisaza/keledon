@@ -1,3 +1,19 @@
+## v4.2.0 — Continuous Improvement is an implemented product feature, not a hidden stage
+
+`PHDK_ULEDS_STANDARD.md` defines required new interactive-product input channels; `PHDK_CONTINUOUS_IMPROVEMENT_STANDARD.md` defines the mandatory 🤖 support/selection UI; `PHDK_DEVELOPMENT_LEDGER_STANDARD.md` retains sanitized incident-to-delivery history; `PHDK_HEAL_STANDARD.md` adds explicit foreground planning-only analysis. None introduces unattended monitoring agents, automatic change approval, a new mandatory provider, implicit UAT, cross-repository writes or automatic Auto resumption.
+
+## Test automation checkpoint, no additional lifecycle stage (v3.4.0)
+
+`PHDK_TEST_AUTOMATION_STANDARD.md` is an execution mechanism within existing milestone implementation/40 Integration and final Check, **not** a new bureaucratic stage. A generic vendored Python runner reads the project-owned manifest, executes bounded offline hermetic code checks and saves a single concise report. Store the exact report/revision reference in the existing handoff. Actual deployed API/browser/functional acceptance remains optional, separately explicit `PHDK uat`/UAT Fix; never infer acceptance from code tests or authorize local databases/network.
+
+## Value milestone delivery watchdog (v3.3.0)
+
+Auto/Force/PMO use `PHDK_DELIVERY_STOP_LOSS_STANDARD.md` before each new work slice. A safely completed milestone gets its own verified remote PR/merge before unrelated development; final portfolio Integration Review/Check and optional UAT do not postpone eligible prior milestone publication. Carried delivery_watch emits FOCUS_DELIVERY, RECOVER_DELIVERY or DELIVERY_STOP_LOSS without relaxing real security, owner, hook or UAT limits.
+
+## PHDK help is orientation, not a lifecycle stage (v2.92.0)
+
+`PHDK help` and `PHDK help <command>` only describe local installation, command catalog, documented product goal and suggested next invocation under `PHDK_HELP.md`. Help's read-only Preflight subset never creates a lifecycle run/handoff, auto-syncs, triggers UAT, implements features or changes stage. Suggestions need a separate explicit execution command.
+
 **Hybrid Secure (v2.63.0):** During Auto/Force, perform milestone security deltas and a consolidated `PHDK secure` gate after integration and before final Check/delivery, following [PHDK_SECURE.md](PHDK_SECURE.md). Secure is development validation only: it never initiates UAT Prep/UAT/Fix, forbidden local runtime tests, Docker, new infrastructure or paid scans. Remediate authorized vulnerabilities, preserve real security gates, record evidence and residual risk; Critical/High confirmed issues block clearance absent an explicit permitted owner risk decision.\n\n## v2.62.0 — Explicit-only UAT authorization (overrides legacy automatic-stage wording)
 
 **Binding rule:** `PHDK auto` and `PHDK auto force` MUST NOT invoke, enter, provision, seed, or run UAT Prep (45), UAT (50), or UAT Fix (60), even after milestones, deployment, Check, or a failed prior UAT. Neither FORCE nor a generic full-lifecycle instruction grants UAT authorization. These stages are **DEFERRED — OWNER OPT-IN**, not BLOCKED, FAILED, or a completion prerequisite. This rule takes precedence over any older automatic UAT transitions in this file.
@@ -12,13 +28,22 @@ For an explicitly initiated UAT run, `UAT_JOURNEY_STANDARD.md` is mandatory. Sta
 
 # PHDK Lifecycle Handoff Standard
 
+## Post-UAT Export Modules assessment (v2.91.0)
+
+UAT Prep/UAT/UAT Fix remain opt-in outside Auto. When a separate explicit UAT achieves actual `ACCEPTED` on the final deployed tested SHA, run one read-only local assessment under `PHDK_POST_UAT_EXPORT_STANDARD.md` at stage 50 closeout when Fix is not applicable, or at stage 60 closeout after separately authorized repair and deployed retest. Record the result and review key in the existing UAT report and stage handoff. A failed/incomplete/stale/not-run UAT never triggers inventory. This is not a new lifecycle stage, product-delivery blocker, UAT authorization, or cross-repo publication.
+
+
 ## Design before UI implementation
 
-For applicable UI scope, `PHDK_DESIGN.md` adds **25-design** after technical/content Plan and before dependent UI implementation. The Auto sequence is Capture → Plan → Design → PMO/implementation → Integration → applicable SEO/AEO → Check → Delivery. UAT Prep → UAT/Fix is a separate, explicitly invoked acceptance sequence. **Auto asks one unresolved visual question at a time and waits for the owner; Auto Force selects, records AGENT_SELECTED_AUTO_FORCE and continues without a PHDK visual-approval pause.** Actual owner restrictions remain binding. Reuse current owner-approved baselines; no forced redesign for non-visual changes or immutable historical runs.
+For applicable UI scope, `PHDK_DESIGN.md` adds **25-design** after technical/content Plan and before dependent UI implementation. The Auto sequence is Capture → Plan → Design → PMO/implementation → Integration → applicable SEO/AEO → Check → Delivery. UAT Prep → UAT/Fix is a separate, explicitly invoked acceptance sequence. **Auto presents one consolidated coded visual/motion choice map, recommended combination and integrated preview for an owner approve-all/selective-override answer; Auto Force selects, records AGENT_SELECTED_AUTO_FORCE and continues without a PHDK visual-approval pause.** Actual owner restrictions remain binding. Reuse current owner-approved baselines; no forced redesign for non-visual changes or immutable historical runs.
 
 ## Tenant-risk handoff
 
 For multi-tenant scope, apply `PHDK_TENANT_RISK_STANDARD.md` from Capture to Check. Capture creates a provisional `TENANT_RISK_ASSESSMENT.md`; Plan confirms or escalates the owner decision; Integration records implemented controls; separately authorized UAT Prep/UAT use safe synthetic tenant identities and Check records evidence, gaps and residual risk without initiating acceptance. Auto records deferred runtime evidence separately from its non-UAT checks. Reference or snapshot the sanitized assessment in relevant HANDOFF records; reopen on changed exposure, sensitive data, contract, incident or blast radius. No new tenant-risk stage or approval ceremony is implied. `PHDK_PRODUCTION_VERIFICATION.md` remains authoritative for where and how behavioral verification may occur throughout this lifecycle: local static checks only, no local runtime tests/Docker/new staging, and bounded production UAT with safe synthetic ownership and cleanup.
+
+## Post-PMO human-effort visibility
+
+After confirmed PMO milestone/workstream planning (or one-workstream equivalent), apply [PHDK_EFFORT_ESTIMATION_STANDARD.md](PHDK_EFFORT_ESTIMATION_STANDARD.md) and show a visible **nonblocking** human-equivalent effort baseline before first implementation milestone. Include the current estimate/projection link in the existing PMO handoff when applicable; revise only with meaningful verified work or planning change. This is not an extra lifecycle stage or approval handoff; UAT remains explicit-only.
 
 ## Milestone roadmap and acceptance traceability
 
@@ -51,7 +76,7 @@ A later authorized stage may reuse prior work only after verifying its required 
 
 ## Auto continuity and human-gate policy
 
-Both `PHDK auto` and `PHDK auto force` use `PHDK_AUTO_CONTINUITY.md`. Transitions among their authorized development stages are execution handoffs inside the same goal; they do not activate optional acceptance. Reload the user mandate and next executable action after context compaction and before a terminal response; missing/malformed state is reconstructed internally, never a new approval gate.
+Both `PHDK auto` and `PHDK auto force` use `PHDK_AUTO_CONTINUITY.md`. At the session boundary, close the foreground conversation with the linked handoff, status image and next-session prompt. Keep the same run ID and continue from verified evidence after the owner invokes Auto in a fresh conversation. Transitions among their authorized development stages are execution handoffs inside the same goal; they do not activate optional acceptance. Reload the user mandate and next executable action after context compaction and before a terminal response; missing/malformed state is reconstructed internally, never a new approval gate.
 
 Normal Auto's Design selection/preview approval is the specific product-input exception in `PHDK_DESIGN.md`, not a ceremonial delivery review. While waiting, record stage 25 as BLOCKED with reason `DESIGN_AWAITING_OWNER`, retain the exact unanswered question and existing mandate, and continue genuinely independent authorized work. Resume from the answer without repeating already resolved choices or asking for another development command.
 
@@ -239,7 +264,11 @@ Design verifies the technical/content baseline and prepares the selected visual 
 Auto asks for the unresolved visual choice; Auto Force selects and continues.
 ```
 
-The transition declaration itself is informational, not an approval gate. The actual ordinary Auto Design choice is governed separately by `PHDK_DESIGN.md`. During Auto/AUTO FORCE, append the truthful active-mandate/next-action capsule from `PHDK_COMMUNICATION_STANDARD.md` and execute the next eligible action in the same turn. Do not issue a terminal response merely because a stage/handoff completed; when a genuine ordinary Auto design answer is needed and independent work is exhausted, ask that one question and preserve the mandate.
+The transition declaration itself is informational, not an approval gate. The actual ordinary Auto Design choice is governed separately by `PHDK_DESIGN.md`. During Auto/AUTO FORCE, append the truthful active-mandate/next-action capsule from `PHDK_COMMUNICATION_STANDARD.md` and execute the next eligible action in the same turn while the session remains open. Do not issue a terminal response merely because a stage/handoff completed; when a genuine ordinary Auto design answer is needed and independent work is exhausted, ask that one question and preserve the mandate.
+
+## Versioned-document handoff resolution (v2.73.0)
+
+All lifecycle stage contracts below use logical artifact names such as `PROJECT_INTENT.md`, `IMPLEMENTATION_PLAN.md` and `UI_DESIGN_SYSTEM.md`. Resolve each from `docs/INDEX.md` and [PHDK_DOCUMENTATION_STANDARD.md](PHDK_DOCUMENTATION_STANDARD.md) in new/updated projects; accept verified legacy root paths in brownfield projects. Record the **actual** path, document ID/version/status and candidate Git revision in each stage `HANDOFF.md` rather than reporting only the logical name. Snapshot the precise stage baseline in existing `docs/phdk/lifecycle/<run-id>/<stage>/`; no new stage, approval gate, redundant archive, or automatic UAT is created. An outdated index or divergent root/versioned copies is a coherence gap, not evidence of implementation.
 
 # Stage contracts
 
@@ -411,7 +440,7 @@ Establish a visible, durable visual style guide and selected interface baseline 
 
 - refined `UI_DESIGN_SYSTEM.md` and `UX_UI_DECISIONS.md`, not duplicate design truth documents;
 - actual permitted references, concepts and representative previews/editable sources under `docs/design/`;
-- mode-correct design gate record with baseline/revision, alternatives, chosen direction, decision provenance, asset paths and visual limitations;
+- mode-correct design gate record with baseline/revision, **complete coded decision map**, recommended/selected bundle, separately attributable motion choices, owner overrides, real decision provenance, assets and visual limitations;
 - affected `IMPLEMENTATION_PLAN.md` / `MILESTONE_PLAN.md` and traceability updates.
 
 ### Historical outputs
@@ -420,8 +449,8 @@ Establish a visible, durable visual style guide and selected interface baseline 
 
 ### Exit gate
 
-- identity, composition, graphic system and in-context experience have relevant recorded decisions;
-- representative screens/critical flow, responsive composition and key states are covered proportionately;
+- identity, composition, graphic system, in-context experience **and independently applicable motion choices** have relevant recorded decisions;
+- representative screens/critical flow, responsive composition, key states **and relevant transition storyboard** are covered proportionately;
 - Auto/standalone Design has actual owner approval or a disclosed owner-accepted specification-only decision;
 - Auto Force has `AGENT_SELECTED_AUTO_FORCE` and rationale, with no PHDK owner-approval wait;
 - reused authority and exact baseline are current and traceable;
@@ -431,7 +460,7 @@ Establish a visible, durable visual style guide and selected interface baseline 
 
 ### Next stage must verify
 
-PMO/implementation checks the selected baseline, mode-correct decision, applicable assets/components/tokens and linked tasks before affected UI coding. In normal Auto, `DESIGN_AWAITING_OWNER` holds only dependent work; FORCE resolves that PHDK-only wait by choosing and recording. Backend/non-visual work may continue only when genuinely independent and already authorized. Missing visual tooling follows PHDK_DESIGN.md's disclosed specification-only policy, never a fabricated screenshot or approval.
+PMO/implementation checks the selected combined visual/motion baseline, mode-correct one-board owner decision, transition-state specification, assets/components/tokens and linked tasks before affected UI coding. In normal Auto, `DESIGN_AWAITING_OWNER` holds only dependent work; FORCE resolves that PHDK-only wait by choosing and recording. Backend/non-visual work may continue only when genuinely independent and already authorized. Missing visual tooling follows PHDK_DESIGN.md's disclosed specification-only policy, never a fabricated screenshot or approval.
 
 ---
 
@@ -550,7 +579,7 @@ In Auto/Auto Force, the next applicable SEO/AEO/Check stage verifies `INTEGRATIO
 
 ### Purpose
 
-Build and verify synthetic test identities, secure role sessions and fixture readiness **before** browser UAT. Follow `PHDK_UAT_PREP.md` and the governing `PHDK_PRODUCTION_VERIFICATION.md`.
+Build and verify each required tenant-by-role subject, its grants and the supported elevated bootstrap **before** browser UAT. Record browser-only sign-in evidence as pending until stage 50. Follow `PHDK_UAT_PREP.md`, the [synthetic identity standard](UAT_SYNTHETIC_IDENTITY_STANDARD.md) and the governing `PHDK_PRODUCTION_VERIFICATION.md`.
 
 ### Inputs
 
@@ -591,7 +620,8 @@ Validate intent-aligned user acceptance and applicable selected-design fidelity 
 
 ```text
 UAT_CASES.md
-UAT_REPORT.md
+UAT_REPORT.md         # live defect register updated on discovery
+UAT_JOURNEY_MAP.md
 UX_UI_AUDIT_REPORT.md  # when UI applies
 ```
 
@@ -603,11 +633,11 @@ Snapshot all applicable outputs plus `HANDOFF.md`.
 
 One of:
 
-- ACCEPTED;
+- ACCEPTED with passing evidence for each applicable functional and workflow UX result under the [workflow acceptance decision](UAT_STANDARD.md#workflow-acceptance-decision);
 - NOT ACCEPTED with actionable FAILs;
 - ACCEPTANCE INCOMPLETE with actionable BLOCKED/MANUAL plan.
 
-No unresolved NOT RUN final cases. A generated concept, owner design approval or agent selection is not evidence of actual rendered behavior, accessibility or successful production cleanup.
+Reconcile case results against the register under the [UAT defect workflow](UAT_DEFECT_WORKFLOW.md) and snapshot the original observations. No unresolved NOT RUN final cases. A generated concept, owner design approval or agent selection is not evidence of actual rendered behavior, accessibility or successful production cleanup.
 
 ### Next stage must verify
 
@@ -636,19 +666,21 @@ Create/update:
 
 ```text
 UAT_REMEDIATION.md
+UAT_RETEST_REPORT.md
 UX_UI_REMEDIATION_REPORT.md  # when UX/UI defects exist
 UAT_REPORT.md
 UAT_CASES.md
+UAT_JOURNEY_MAP.md
 ```
 
 `UAT_REMEDIATION.md` records:
 
-- defect/blocker IDs;
-- root cause;
+- existing defect IDs and linked blocked cases;
+- evidence-backed root cause, or UNKNOWN pending diagnosis;
 - repair/action;
 - changed components;
 - retest;
-- RESOLVED / STILL FAILING / BLOCKED / MANUAL;
+- current disposition linked to the live register and the corresponding retest evidence;
 - remaining owner/external actions.
 
 ### Historical outputs
@@ -657,9 +689,9 @@ Snapshot all remediation outputs plus `HANDOFF.md`.
 
 ### Exit gate
 
-- every fixable in-scope FAIL/removable blocker was attempted;
-- permitted deployed retests executed;
-- remaining blockers/manual actions are explicit;
+- each repairable in-scope defect or blocker is resolved by a permitted deployed retest, or remains explicitly open with the actual reason further authorized work cannot proceed;
+- retest evidence identifies the verified deployed revision, original cases and affected regressions;
+- each remaining blocker/manual action has an owner, next step and closure evidence required;
 - current UAT conclusion is known.
 
 ### Next stage must verify
@@ -802,6 +834,10 @@ Delivery verifies the latest Check/remediation result and identifies any accepte
 
 ## 90 — Delivery
 
+Delivery handoffs record any one-time **local** historical inventory after Auto/Force adoption and continued local workspace closeout after each published milestone, independently from source publication. Report GitHub branch state as `RETAINED_BY_POLICY` (or `ALREADY_ABSENT`), **never delete remote branches in automatic cleanup**, and never count their retention as a delivery blocker. Retain merged PR/head/merge SHA evidence and reasons for retained local work; bare Upgrade/Check do not run historical cleanup, and remote-only agents cannot claim local disk reclamation.
+
+After verifying remote main, close the local milestone workspace under `PHDK_GIT_WORKSPACE_CLOSEOUT.md`: safe main fast-forward, SHA equality and scoped clean worktree/branch retirement, or explicit BLOCKED / NOT_APPLICABLE_REMOTE_ONLY evidence. Record LOCAL_MAIN/LOCAL_CLEANUP independently of PUBLISHED/DEPLOYED/ACCEPTED; no redundant push to main or deletion of unrelated work.
+
 ### Purpose
 
 Complete versioned integration to the requested target and record exactly what shipped.
@@ -854,7 +890,7 @@ The run-level `LIFECYCLE.md` must then be finalized.
 - resulting version/revision verified;
 - lifecycle artifact index complete;
 - no stage falsely marked completed;
-- for Auto/AUTO FORCE, no remaining executable in-scope action is hidden behind a terminal response; finalize actual completed/stopped/blocked state in `AUTO_STATE.json` under the continuity contract.
+- for Auto/AUTO FORCE, no remaining executable in-scope action is hidden behind a terminal response; record the actual session handoff or completed/stopped/blocked state in `AUTO_STATE.json` under the continuity contract.
 
 # Reuse of existing stage artifacts
 

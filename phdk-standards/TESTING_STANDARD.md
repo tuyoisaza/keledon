@@ -1,3 +1,7 @@
+## v3.4.0 — Risk-first consolidated code verification
+
+Use `PHDK_TEST_AUTOMATION_STANDARD.md` and the vendored `phdk_test_runner.py`: one inspected project-owned manifest dispatches native static/build plus bounded, offline **hermetic unit/contract/in-process tests**. This supersedes old all-local-unit bans in this document, not local server/DB/network/browser/provider restrictions. Real API/browser acceptance still needs explicit `PHDK uat`; one run gives a concise summary and failure logs, not a 585-combination test mandate.
+
 # TESTING_STANDARD.md
 
 ## Purpose
@@ -6,7 +10,7 @@ PHDK uses automated tests to control concrete regression risks. Tests are not a 
 
 Creating test sources and executing a suite are separate decisions. Existing repository or hook requirements still apply when no new-test risk trigger exists, including for documentation changes, but they never authorize a prohibited operation. Auto and FORCE authorize required permitted synchronous static checks within the current goal; see `PHDK_AUTO_CONTINUITY.md` and apply the [hook decision procedure](PHDK_HOOK_COMPATIBILITY.md#decision-procedure) before executing an ambiguous build/packaging/hook command, declaring BLOCKED or asking the owner.
 
-`EXECUTION_SCOPE.md` and `PHDK_PRODUCTION_VERIFICATION.md` govern verification. Permitted local work consists of source/diff review, formatting, lint, static typechecking, safe builds and static security analysis. Do not run local unit, integration, in-process, browser or API tests, even with mocks; do not start servers, Docker or test databases. Runtime acceptance is confined to an explicitly authorized UAT run against the existing deployed production candidate. See `VERIFICATION_LOOP.md` for evidence and reporting requirements and `MAIN_DELIVERY_STANDARD.md` for delivery completion.
+`EXECUTION_SCOPE.md` and `PHDK_PRODUCTION_VERIFICATION.md` govern verification. Permitted local work consists of source/diff review, formatting, lint, static typechecking, safe builds and static security analysis. Locally permit only inspected hermetic unit/contract/in-process code tests with doubles, plus static/build checks; do not launch servers, Docker, databases, browsers, networked API or external integration tests. Runtime acceptance is confined to an explicitly authorized UAT run against the existing deployed production candidate. See `VERIFICATION_LOOP.md` for evidence and reporting requirements and `MAIN_DELIVERY_STANDARD.md` for delivery completion.
 
 The separate permission in `EXECUTION_SCOPE.md` — **Bounded read-only provider diagnostics** — allows requested finite reads of service/deployment status, non-secret source/branch/configuration/watch metadata, and existing logs independently of Developer Mode or unlock. Those observations are diagnostic evidence, not an executed product test.
 
@@ -14,7 +18,7 @@ The separate permission in `EXECUTION_SCOPE.md` — **Bounded read-only provider
 
 ## Authenticated role journeys
 
-In explicitly authorized UAT/UAT Fix, use `JWT_STANDARD.md` to obtain legitimate application/provider sessions for uniquely run-owned synthetic identities; do not introduce a staging-only adapter into production, request people's passwords or paste bearer tokens. For browser cases, isolate a separate secure temporary authenticated browser state per role/tenant and clean it up; source-only fixtures cannot prove login or permissions. JWT-specific negative verification is required only when the application uses JWT. `UAT_STANDARD.md` governs authorization, browser access, safety and evidence.
+In explicitly authorized UAT/UAT Fix, use `JWT_STANDARD.md` to obtain legitimate application/provider sessions for uniquely run-owned synthetic identities; do not introduce a staging-only adapter into production, request people's passwords or paste bearer tokens. Use `UAT_SYNTHETIC_IDENTITY_STANDARD.md` to start from the authenticated elevated actor and isolate the effective role/tenant during each switched journey. Clean up any separate temporary browser state used for concurrent actors or independent sign-in cases; source-only fixtures cannot prove login or permissions. For a product using JWT, obtain a legitimate test session from its existing issuer and exercise positive and negative cases against the deployed verifier during authorized UAT. Record the separately evidenced JWT and MFA outcomes under [pre-live synthetic MFA and JWT testing](JWT_STANDARD.md#pre-live-synthetic-mfa-and-jwt-testing). A skipped second factor cannot establish MFA coverage. `UAT_STANDARD.md` governs authorization, browser access, safety and evidence.
 
 ## UAT Prep — implementation-only verification
 
@@ -96,7 +100,7 @@ Test doubles must never become a silent production fallback for a missing databa
 
 Outside the scoped UAT/UAT Fix exception, do not create or run browser-based E2E, headed/headless browser tests, visual snapshots, screenshot comparisons, or browser-mode test runners. This includes Playwright, Puppeteer, Cypress, Selenium, chrome-devtools, browser MCP, UI interaction through another skill, and delegation to another agent. Renaming a browser check as a smoke test, accessibility scan, preview, or manual confirmation does not make it permitted.
 
-Do not call an application health/probe endpoint, start a preview server, connect to local or cloud databases, use customer accounts, complete OAuth sign-in, call paid providers, or provision services to make tests pass. Existing test scripts must be inspected for these behaviors before execution. An existing browser suite may remain in a repository, but the PHDK agent must neither run nor expand it outside authorized UAT/UAT Fix.
+Do not call arbitrary application health/probe endpoints, start a preview server, connect to local or cloud databases, use customer accounts, complete OAuth sign-in, call paid providers, or provision services to make tests pass. The only normal non-UAT endpoint exception is a bounded read-only `GET /health/version` after authorized production delivery or a current version-check request under `PHDK_DEPLOYMENT_VERSION_STANDARD.md` and `EXECUTION_SCOPE.md`; that is revision evidence, not a behavioral test. Existing test scripts must be inspected for these behaviors before execution. An existing browser suite may remain in a repository, but the PHDK agent must neither run nor expand it outside authorized UAT/UAT Fix.
 
 A human may independently test the product. That is not a mandatory PHDK completion gate and must not be reported as an agent-performed check or assigned to the human merely to close a checklist.
 
@@ -104,7 +108,7 @@ A human may independently test the product. That is not a mandatory PHDK complet
 
 ## Product Diagnostics Are Implementation Requirements
 
-Health endpoints, protected probes, debug panels, redaction, correlation IDs, and copyable reports remain product features where specified by `VERIFICATION_LOOP.md` and `DEBUG_DIAGNOSTICS_STANDARD.md`.
+Health endpoints, the lightweight deployed-version endpoint, protected probes, debug panels, redaction, correlation IDs, and copyable reports remain product features where specified by `VERIFICATION_LOOP.md`, `PHDK_DEPLOYMENT_VERSION_STANDARD.md` and `DEBUG_DIAGNOSTICS_STANDARD.md`.
 
 Review their implementation and author focused coverage for risky logic such as authorization, probe-mode enforcement, redaction, timeouts, quotas and retry bounds. Perform only permitted static checks during development; do not execute a real probe, local runtime harness or provider request as a substitute for separately authorized acceptance.
 
@@ -114,7 +118,7 @@ Human-supplied redacted diagnostics and observations retrieved under **Bounded r
 
 ## No Speculative Test Harnesses
 
-Do not create ad hoc Python, Node, shell or other scripts just to make a checklist green. Prefer existing permitted static commands.
+Do not create ad hoc Python, Node, shell or other scripts just to make a checklist green. Use the official bounded PHDK runner for existing project-native checks; no speculative test harness is implied. Prefer existing permitted static commands.
 
 A temporary local diagnostic script is permitted only when:
 
@@ -141,7 +145,7 @@ or:
 
 ```txt
 Automated test source: required — <risk trigger and authored/existing coverage>
-Local runtime tests: NOT RUN — prohibited by production-first policy
+Hermetic local code tests: <executed profile result, or NOT_RUN/NOT_APPLICABLE>
 UAT: NOT RUN — DEFERRED — OWNER OPT-IN (unless separately explicitly invoked)
 Coverage limit: <behavior not exercised or authorized deployed evidence reference>
 ```
@@ -198,7 +202,7 @@ Only a fresh explicit `PHDK uat` invocation begins acceptance and necessary Prep
 
 ## Production-first verification override (v2.58.0)
 
-**Mandatory:** Apply [PHDK_PRODUCTION_VERIFICATION.md](PHDK_PRODUCTION_VERIFICATION.md). Owner-authorized production-only UAT supersedes earlier local unit/in-process/runtime testing, staging-only identity, and blanket production-test prohibitions. Local operations are limited to static analysis, lint, typecheck and safe builds; Docker, local runtime tests and separate staging/databases are prohibited. UAT must use existing versioned production deployment and existing database, strictly scoped run-owned synthetic identities/records, audit, automated cleanup and verified revocation on success, failure and interruption. Never touch real data or bypass existing security hooks; apply the [hook decision procedure](PHDK_HOOK_COMPATIBILITY.md#decision-procedure) before reporting an unresolved verification gate BLOCKED.
+**Mandatory:** Apply [PHDK_PRODUCTION_VERIFICATION.md](PHDK_PRODUCTION_VERIFICATION.md). Owner-authorized production-only UAT remains the live acceptance boundary; v3.4.0 separately permits bounded offline hermetic local unit/contract/in-process code tests with inspected commands. Local servers, actual databases, Docker, network/provider/browser/API probes and separate staging are still prohibited. UAT must use existing versioned production deployment and existing database, strictly scoped run-owned synthetic identities/records, audit, automated cleanup and verified revocation on success, failure and interruption. Never touch real data or bypass existing security hooks; apply the [hook decision procedure](PHDK_HOOK_COMPATIBILITY.md#decision-procedure) before reporting an unresolved verification gate BLOCKED.
 
 
 ## Hook compatibility (v2.61.0)

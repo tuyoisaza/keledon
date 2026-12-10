@@ -1,31 +1,59 @@
+## v4.3.0 — Explicit Juleth microphone dictation acceptance
+
+Only within a fresh owner-initiated `PHDK uat` or authorized UAT Fix, verify the Juleth **microphone dictation** path on the actual deployed candidate using the permitted test browser/device: first-click microphone permission and privacy disclosure, accessible labels and live listening state, start/stop/cancel, language where supported, recognized **editable transcript**, correction and **manual send**, stored ticket receipt, proper role/tenant and contextual anchoring, and teardown on closing/navigating. Verify no automatic submit or app-side raw audio retention, and that unsupported browsers, permission-denied, offline and sensitive-route restrictions preserve the typed-text workflow. Mark hardware/browser-dependent behavior BLOCKED/MANUAL/NOT APPLICABLE with reasons instead of a fabricated PASS; PHDK Auto/Check never runs this acceptance implicitly.
+
+## v4.2.0 — Explicit acceptance of ULEDS and support robot
+
+Only after owner-initiated `PHDK uat`, test `PHDK_ULEDS_STANDARD.md` event schema, capture/correlation/dedup, retention and role/tenant security; `PHDK_CONTINUOUS_IMPROVEMENT_STANDARD.md` always-visible robot 🤖 after clipboard/trash on public/login/app/admin (even debug OFF), accessible first-party support intake, guided clarification, safe contextual element picker, truthful persisted receipt and anonymous abuse controls; and `PHDK_DEVELOPMENT_LEDGER_STANDARD.md` lifecycle/decision isolation. `PHDK_HEAL_STANDARD.md` cannot authorize runtime probes/UAT itself. Retain synthetic identities, production verification limits, private data redaction, cleanup and UAT NOT RUN for untested cases.
+
+## v3.4.0 — automated UAT remains explicitly owner-authorized
+
+A project may reuse the `PHDK_TEST_AUTOMATION_STANDARD.md` Python runner's `uat` profile *only after* fresh explicit `PHDK uat` or authorized UAT Fix, under existing production-candidate, synthetic-owned fixtures, legitimate authentication, data boundary and cleanup rules. The runner's `--uat-authorized` flag does not prove authority or provision accounts; local hermetic unit tests under the separate `local` profile are code checks, not acceptance.
+
 ## Risk-based tenant isolation acceptance
 
 For multi-tenant UAT, use `TENANT_RISK_ASSESSMENT.md` and `PHDK_TENANT_RISK_STANDARD.md` to select authorization, data separation, storage/cache/search, files/exports, background/AI, backup and cryptographic controls that require evidence. Verify allow/deny journeys only with tagged, uniquely owned synthetic tenant records on the authorized deployed candidate following `PHDK_PRODUCTION_VERIFICATION.md`—never real customer data, local behavioral tests, Docker or new test databases. Cross-tenant leakage is Critical/High; unavailable proof is BLOCKED/UNVERIFIED and requires safe automated fixture cleanup.
 
 ## Mandatory UAT Prep handoff
+**Versioned source baseline:** Under an explicitly initiated `PHDK uat`, resolve the exact intent/requirements/decision/plan baseline via [PHDK_DOCUMENTATION_STANDARD.md](PHDK_DOCUMENTATION_STANDARD.md) and `docs/INDEX.md` (or coherent legacy root paths); record its Git revision and version IDs in user stories, cases and evidence. Evidence can link to `docs/evidence/`, but existing UAT/lifecycle artifacts remain authoritative. A documentation index or approval status does **not** authorize UAT; Auto/Force still defer it.
+
 
 After a fresh explicit `PHDK uat` invocation, inspect `PHDK_UAT_PREP.md` and the **current** `UAT_AUTH_PLAN.md`, `UAT_ROLE_MATRIX.md`, `UAT_FIXTURE_MANIFEST.md`, `UAT_PREP_REPORT.md` for the exact deployed candidate, real seeded/provider-backed synthetic identity, role/tenant readiness and cleanup. That invocation authorizes necessary Prep before acceptance; complete or reuse it within the existing application's authentication and security boundaries, recording truthful per-role blockers when access or a safe mechanism is unavailable. In an explicitly initiated lifecycle run, retain `45-uat-prep/HANDOFF.md`. Auto and Auto Force never run Prep and do not require its handoff to complete development. Standalone `PHDK uat prep` prepares readiness only and does not start UAT. Do not mark Prep's non-browser evidence as acceptance/browser PASS. At stage 50 run `UAT_BROWSER_READINESS_STANDARD.md` independently; Prep does not grant browser access.
 
 ## JWT and synthetic authentication gate
 
-Before authenticated UAT/UAT Fix, read `JWT_STANDARD.md` and prepare `UAT_AUTH_PLAN.md`: map Company Co's fiction-only fixture users to **real provider/server-issued test sessions** for each actual application role, elevated admin/super_admin (tenancy-appropriate) included. Do not request passwords or raw bearer tokens from the owner, forge JWTs, add production backdoors or mistake a seed record for a logged-in identity. Use the existing legitimate application/provider mechanisms under `PHDK_PRODUCTION_VERIFICATION.md`; necessary readiness repairs belong to authorized Prep, while acceptance defects require explicitly authorized UAT Fix. Exercise positive/negative API and browser journeys only in the authorized UAT scope. Redact state, revoke grants and report evidence or precise remaining blockers.
+Before authenticated UAT/UAT Fix, use the [synthetic identity standard](UAT_SYNTHETIC_IDENTITY_STANDARD.md) and `JWT_STANDARD.md` to prepare `UAT_AUTH_PLAN.md`. Verify each required fixture subject and grant. Authenticate the run-owned elevated actor, then use the product's audited Test as control for ordinary role journeys. Record delegated and direct-login evidence per case. For a pre-live JWT campaign, apply the [pre-live MFA and JWT procedure](JWT_STANDARD.md#pre-live-synthetic-mfa-and-jwt-testing). Record the target warning and separate results for JWT, MFA and business role journeys. Do not request passwords or raw bearer tokens from the owner, forge JWTs, add production backdoors or mistake a seed record for a logged-in identity. Use the existing legitimate application/provider mechanisms under `PHDK_PRODUCTION_VERIFICATION.md`; necessary readiness repairs belong to authorized Prep, while acceptance defects require explicitly authorized UAT Fix. Exercise positive/negative API and browser journeys only in the authorized UAT scope. Redact state, revoke grants and report evidence or precise remaining blockers.
 
 ## Company Co standard fixture (mandatory evaluation)
-Before preparing UAT datasets, read `USE_COMPANY_CO_INFO_FOR_DEMOS.md` and `UAT_JOURNEY_STANDARD.md`. Use synthetic Company Co staff, 17 leaders/departments, buyer/customer and supplier profiles when applicable. Map the records to the actual schema, seed idempotently, provision scoped test accounts, prove Superadmin test-profile switching, and document all resulting UAT actions/evidence. Do not send bulk emails or use live financial transactions as fixture side effects.
+Before preparing UAT datasets, read `USE_COMPANY_CO_INFO_FOR_DEMOS.md` and `UAT_JOURNEY_STANDARD.md`. Select from Company Co's synthetic staff, its 17 department leaders and its commercial profiles to cover the applicable roles in each tested café tenant or in the single application. Map the records to the actual schema, seed idempotently, provision scoped test accounts, prove the applicable elevated actor’s Test as switch, and document all resulting UAT actions/evidence. Do not send bulk emails or use live financial transactions as fixture side effects.
 
 ## Mandatory persona journeys, test identities and next action
 
-Before executing explicitly authorized UAT, obey `UAT_JOURNEY_STANDARD.md` fully: inspect actual profiles and source-backed permissions, verify access to the existing deployed production candidate, prepare safe run-owned synthetic role accounts when absent, verify Superadmin audited role switching, plan stories by persona, execute observable browser/API journeys, retain per-step evidence and retest authorized repairs. Generate the role/access/stories/journey map and retest artifacts listed there. End every UAT/UAT Fix response with an exact `SIGUIENTE PASO` instruction; do not wait unnecessarily when autonomous work remains. Production URLs do not imply permission to affect real production data or bypass authentication.
+Before executing explicitly authorized UAT, obey `UAT_JOURNEY_STANDARD.md` fully: inspect actual profiles and source-backed permissions, verify access to the existing deployed production candidate, prepare safe run-owned synthetic role accounts when absent, verify the applicable elevated actor’s audited role switching, plan stories by persona, execute observable browser/API journeys, retain per-step evidence and retest authorized repairs. Generate the role/access/stories/journey map and retest artifacts listed there. End every UAT/UAT Fix response with an exact `SIGUIENTE PASO` instruction; do not wait unnecessarily when autonomous work remains. Production URLs do not imply permission to affect real production data or bypass authentication.
 
 ## CRUD acceptance gate
 
 For applicable projects, use `CRUD_STANDARD.md` and `CRUD_MATRIX.md` to exercise permitted Create, Read-list/detail, Update, and Delete/archive in real flows and negative tests for forbidden actions, direct API access, cross-tenant IDs, validation, failure states and persistence. A listed admin record without a working appropriate detail view is FAIL. Record evidence or BLOCKED/MANUAL; never infer PASS from buttons alone.
 
+Under the [tabular data exchange standard](TABULAR_DATA_EXCHANGE_STANDARD.md), exercise template download, each supported import and populated native XLSX export as distinct capabilities. The runner downloads and fills the template with synthetic data, or generates a schema-valid run-owned file for the applicable format. Test native XLSX and CSV by default, plus any declared TXT layout. Record an approved format exception or a separate gap for a missing required format. A missing required template gets its own defect ID and does not block independently testable imports. For each format verify actual rows or errors, persistence after the required approval, tenant scope and cleanup. If no safe schema or permitted harness exists, record the specific evidence gap.
+
 # PHDK UAT Standard
+
+## Scoped post-quantum interoperability acceptance (v4.4.0)
+
+Within an explicitly initiated applicable UAT run, use [PHDK_CRYPTOGRAPHY_STANDARD.md](PHDK_CRYPTOGRAPHY_STANDARD.md) and the existing cryptographic inventory to select bounded cases for the actual changed boundaries. Record the deployed revision, peers/termination hop, protocol, negotiated key-exchange group, certificate/peer validation, timestamp and sanitized evidence reference. Browser-to-edge success does not establish edge-to-origin, database or outbound API protection; hybrid TLS exchange does not establish post-quantum authentication. Reuse existing evidence when its exact scope and freshness remain valid.
+
+Verify supported-client interoperability, the required-PQC failure path and any expressly allowed compatibility fallback against the recorded policy; classical fallback cannot pass a case that requires PQC. Test rotation or versioned ciphertext compatibility only when changed and safely exercisable with run-owned synthetic material. Never record raw keys, session secrets, real customer records or TLS key logs; do not add endpoints, infrastructure, load tests or provider-setting changes. Mark unavailable permitted observations `UNVERIFIED`/BLOCKED for that case, never infer `PQC_VERIFIED` from source. Outside explicitly authorized UAT this section grants no execution authority.
 
 ## Mandatory UX/UI acceptance
 
-On UI-applicable projects, follow `PHDK_UX_UI.md` and deliver `UX_UI_AUDIT_REPORT.md` in the UAT handoff. Exercise critical user journeys and relevant state, responsive, keyboard/focus, contrast and interaction checks in the authorized UAT browser scope when available; classify untested browser evidence BLOCKED/MANUAL. P0/P1 confirmed usability/accessibility failures prevent ACCEPTED. Document in-scope repairs in `UX_UI_REMEDIATION_REPORT.md` and retest affected flows. Brownfield redesigns compare baseline vs target and verify preserved behavior. No browser actions outside permitted UAT/UAT Fix environments.
+On UI-applicable projects, follow `PHDK_UX_UI.md` and deliver `UX_UI_AUDIT_REPORT.md` in the UAT handoff. Exercise critical user journeys and relevant state, responsive, keyboard/focus, contrast and interaction checks in the authorized UAT browser scope when available; use the `PHDK_DESIGN_SYSTEM.md` motion interaction contract to observe relevant enter/exit, expand/collapse, menu/tab/route switching, modal focus/ARIA, repeated/reversed input and reduced-motion behavior with **before/action/after evidence**. A still screenshot cannot prove transition timing; classify untested required browser evidence BLOCKED/MANUAL. P0/P1 confirmed usability/accessibility failures prevent ACCEPTED. Document in-scope repairs in `UX_UI_REMEDIATION_REPORT.md` and retest affected flows. Brownfield redesigns compare baseline vs target and verify preserved behavior. No browser actions outside permitted UAT/UAT Fix environments.
+
+### Workflow acceptance decision
+
+For each case in `UAT_REPORT.md`, record **Functional result** (did the action produce the expected business outcome?) and **Workflow UX result** (could this role identify the needed information, choose the next action and recognize completion from the interface?). Link each result to its evidence. Apply the [rendered workflow walkthrough](PHDK_UX_UI.md#rendered-workflow-walkthrough) to UI journeys, including public and read-only flows. For a genuinely non-visual case, mark only the workflow UX result NOT APPLICABLE and state why. The functional result still requires evidence. A successful API call cannot exempt a linked UI journey.
+
+Count the case once. An observed failure of a required functional or UX criterion, including a confirmed P0/P1 usability defect, makes the case FAIL and the run NOT ACCEPTED. Track P2/P3 friction without failing an otherwise passing case unless it breaches a stated acceptance criterion. If a case has no confirmed failure but lacks required evidence, mark it BLOCKED or MANUAL. Such a gap makes the run ACCEPTANCE INCOMPLETE when no other case fails. A case can PASS only when all applicable results pass with evidence. Retest the affected journey on the repaired candidate, including both the visible decision and its functional outcome.
 
 ## Scoped browser exception for UAT and UAT Fix
 ### Mandatory browser entry and no-new-spend gate
@@ -53,7 +81,7 @@ Use explicit existing equivalents when the repository already defines them. Othe
 
 - `UAT_MILESTONE_MATRIX.md` — milestone → user story → requirement/criterion → UAT case → evidence traceability for projects with a milestone plan.
 - `UAT_CASES.md` — durable catalog of acceptance/use cases.
-- `UAT_REPORT.md` — evidence and conclusion for the current candidate/run.
+- `UAT_REPORT.md` — current run's evidence, live defect register and acceptance conclusion.
 
 ## Intent-first user stories and case catalog
 
@@ -81,7 +109,7 @@ Every case must contain:
 3. Intent source and requirement/acceptance-criterion traceability.
 4. Preconditions and test data/fixtures.
 5. User/business actions.
-6. Expected observable outcome.
+6. Expected observable outcome and, for a UI journey, the decision the role must be able to make from the screen.
 7. Permitted validation channel.
 8. Result: NOT RUN, PASS, FAIL, BLOCKED, MANUAL, or NOT APPLICABLE.
 9. Evidence reference.
@@ -128,11 +156,13 @@ Never convert BLOCKED or MANUAL to PASS by inference.
 
 ## Defects and autonomous repair
 
+Follow the [UAT defect workflow](UAT_DEFECT_WORKFLOW.md) during execution. On discovery, record the observed defect in the live defect register in `UAT_REPORT.md` before moving on to the next case. Keep one stable defect ID across affected cases, the original evidence, any authorized repair and the deployed retest. Continue independent cases. Record an unavailable prerequisite against its blocked case and link a defect only when there is evidence of one.
+
 Explicit `PHDK uat` prepares the necessary safe readiness, validates and reports the current candidate. It may repair UAT artifacts or in-scope preparation needed to obtain truthful evidence, but it does not silently change unrelated product behavior or authorize product defect remediation.
 
 After explicit `PHDK uat fix` or repair authorization within the active explicitly initiated UAT run, diagnose in-scope failures, make bounded repairs, deliver the changed candidate, rerun affected permitted cases and update the evidence without per-defect approval. Auto and Auto Force do not enter UAT Fix, rerun acceptance or reopen completed development because an earlier UAT report contains FAIL cases.
 
-A defect requiring a new material product decision, unavailable access, undisclosed sensitive behavior, or out-of-scope work remains FAIL/BLOCKED with a concrete explanation.
+When a material product decision, unavailable access or scope limit prevents repair or retest, retain the observed FAIL, the unresolved defect and the reason. Record dependent unexercised cases as BLOCKED or MANUAL as applicable.
 
 ## UAT report
 
@@ -145,10 +175,10 @@ A defect requiring a new material product decision, unavailable access, undisclo
 - UAT scope and source requirements;
 - exact deployed production environment/revision and permitted harness, distinguishing static source evidence from executed acceptance;
 - summary counts by PASS/FAIL/BLOCKED/MANUAL/NOT APPLICABLE;
-- every case ID, result, and evidence;
+- every case ID, functional and workflow UX results, evidence for each, and the single case result under the workflow acceptance decision;
 - commands/tests/harnesses actually executed;
 - defects and retest status;
-- for every FAIL: observed failure, expected behavior, probable root cause, affected requirement/story/case, affected component/files when identifiable, proposed repair, repair risk/scope, and exact retest needed;
+- for every FAIL: observed failure, expected behavior, root cause with supporting evidence or UNKNOWN pending diagnosis, affected requirement/story/case, affected component/files when identifiable, proposed repair, repair risk/scope, and exact retest needed;
 - coverage gaps and excluded channels;
 - an **Action Plan** for every FAIL, BLOCKED, and MANUAL case that prevents ACCEPTED status;
 - final conclusion: ACCEPTED, NOT ACCEPTED, or ACCEPTANCE INCOMPLETE.
@@ -180,7 +210,7 @@ Examples:
 - If a case is BLOCKED because a safe browser environment or manual flow is unavailable, say exactly which flow a human must exercise, what result to record, and what command/report to rerun afterward.
 - If a case is BLOCKED because an external secret/access/provider setting is missing, identify the missing prerequisite without exposing secrets, identify where it must be configured, and state what evidence should be supplied back.
 - If a case is MANUAL because visual/UX acceptance is required, provide a human review checklist and expected acceptance evidence.
-- If no FAIL exists but BLOCKED/MANUAL cases remain, explicitly say: **"No hay defectos de código reparables automáticamente; la aceptación está incompleta por estos prerequisitos/validaciones pendientes."**
+- If only BLOCKED/MANUAL cases remain, report the missing evidence and identify any blocker that Prep or authorized Fix can remove. Name the next owner or external action only when one is actually required.
 
 Never answer only "no hay FAIL" when acceptance is incomplete. Use **NOT ACCEPTED** when any applicable case FAILs. Use **ACCEPTANCE INCOMPLETE** when there are no FAIL cases but required cases remain BLOCKED or MANUAL.
 
@@ -188,21 +218,25 @@ Never claim production, browser, or human acceptance evidence that did not occur
 
 ## UAT lifecycle handoff
 
-At the end of UAT, create `docs/phdk/lifecycle/<run-id>/50-uat/HANDOFF.md` and snapshot `UAT_CASES.md` + `UAT_REPORT.md`. Record the acceptance conclusion and the exact inputs required by UAT Fix or Check.
+At the end of UAT, create `docs/phdk/lifecycle/<run-id>/50-uat/HANDOFF.md` and preserve the initial report, including its register, with the case catalog, journey map and other applicable stage-50 outputs under `PHDK_LIFECYCLE.md`. Record the acceptance conclusion and the exact inputs required by UAT Fix or Check.
 
 If the conclusion is ACCEPTED and no UAT remediation is required, record UAT Fix as NOT APPLICABLE for this run before Check starts.
+
+## Post-UAT Export Modules assessment at final acceptance (v2.91.0)
+
+After this *explicitly initiated* UAT has a genuinely verified `ACCEPTED` outcome on the exact currently deployed tested revision, with no unresolved required cases or defects, run the single **read-only** `PHDK_POST_UAT_EXPORT_STANDARD.md` assessment before closing stage 50 when Fix is NOT APPLICABLE. If product repair is required, defer until the owner-authorized stage 60 Fix and required deployed retests establish `ACCEPTED`. Failed, incomplete, revision-unverified or stale UAT means **no inventory**. Record the gate, `review_key`, evidence, and a single candidate batch or `NO_CANDIDATES` in the current UAT report/handoff; if inventory tooling is unavailable mark `POST_UAT_EXPORT_REVIEW: NOT_RUN` without changing proven UAT acceptance. Any actual export requires owner selection and verified separate rights.
 
 ## Repair command — PHDK uat fix
 
 `PHDK uat fix` takes the current `UAT_REPORT.md` and `UAT_CASES.md` as its repair backlog.
 
-For every FAIL, first normalize it into an actionable defect with:
+For every FAIL, verify or complete the existing defect record before repair. Reuse its stable ID and include:
 
 - defect ID;
 - UAT case/story/requirement links;
 - observed vs expected behavior;
 - evidence;
-- likely root cause and confidence;
+- supported diagnosis and confidence, or UNKNOWN with the next diagnostic step;
 - affected source/component;
 - proposed repair;
 - scope/risk classification;
@@ -218,17 +252,9 @@ If a FAIL requires a new material product decision, unavailable access, external
 
 `PHDK uat` authorizes acceptance and necessary Prep; product-code repairs from its failure backlog require explicit `PHDK uat fix` or specific repair authorization within that active explicitly initiated UAT run. Auto and Auto Force provide neither UAT execution nor UAT Fix authority. A prior failure report is evidence for a later authorized repair, not a command to resume one.
 
-Create/update `UAT_REMEDIATION.md` during UAT Fix. It must list each defect/blocker, root cause, repair/action, affected components, retest evidence, resolution state, and remaining manual/external action.
+During authorized UAT Fix, record the repair action and changed revision under the same ID in `UAT_REMEDIATION.md`. Deliver the candidate under `MAIN_DELIVERY_STANDARD.md` and verify the deployed revision. Rerun the affected cases and required regressions, then record the revision, results and redacted evidence in `UAT_RETEST_REPORT.md`. Update the current register and overall conclusion while retaining the original failed observation. A merged patch or a blocked retest leaves the defect open.
 
-After repair, rerun affected UAT cases and necessary regression checks, then regenerate `UAT_REPORT.md` with:
-- RESOLVED / STILL FAILING / BLOCKED status per defect;
-- repair commit/revision when available;
-- retest evidence;
-- updated final acceptance conclusion.
-
-Inside a lifecycle run, create `docs/phdk/lifecycle/<run-id>/60-uat-fix/HANDOFF.md` and snapshot `UAT_REMEDIATION.md`, `UAT_REPORT.md`, and `UAT_CASES.md`. Check must verify this latest handoff/status rather than assuming acceptance from an older report.
-
-If the user also requested normal repository delivery, follow `MAIN_DELIVERY_STANDARD.md`.
+Inside a lifecycle run, create `docs/phdk/lifecycle/<run-id>/60-uat-fix/HANDOFF.md` and snapshot `UAT_REMEDIATION.md`, `UAT_RETEST_REPORT.md`, the updated report, cases and journey map, plus applicable UX/UI remediation. Check verifies that handoff and its evidence.
 
 ## Relationship to Auto and delivery
 
@@ -238,9 +264,9 @@ When the owner later explicitly invokes `PHDK uat`, use the final integrated and
 
 ## Completion report
 
-Do not stop after generating cases. Execute every feasible case and produce the report in the same request. Report the conclusion, totals, candidate revision/version, artifact paths, failures/blocked/manual gaps, strongest evidence used, and a prioritized next-action plan whenever the conclusion is not ACCEPTED. When FAILs exist, include the recommended next command `PHDK uat fix`. When only BLOCKED/MANUAL items remain, explain exactly how to unblock/perform them and what to rerun afterward.
+Do not stop after generating cases. Execute every feasible case and produce the report in the same request. Report the conclusion, totals, candidate revision/version, artifact paths, failures/blocked/manual gaps, strongest evidence used, and a prioritized next-action plan whenever the conclusion is not ACCEPTED. Link the register and identify pending defects, repairs awaiting retest and outcomes verified on the deployed revision. Include the next action. If repair is needed and has not been authorized, recommend `PHDK uat fix`. If already authorized, continue eligible work. For remaining BLOCKED/MANUAL items, give the specific unblock or review step and retest.
 
 
 ## Production-first verification override (v2.58.0)
 
-**Mandatory:** Apply [PHDK_PRODUCTION_VERIFICATION.md](PHDK_PRODUCTION_VERIFICATION.md). Owner-authorized production-only UAT supersedes earlier local unit/in-process/runtime testing, staging-only identity, and blanket production-test prohibitions. Local operations are limited to static analysis, lint, typecheck and safe builds; Docker, local runtime tests and separate staging/databases are prohibited. UAT must use existing versioned production deployment and existing database, strictly scoped run-owned synthetic identities/records, audit, automated cleanup and verified revocation on success, failure and interruption. Never touch real data or bypass existing security hooks; apply the [hook decision procedure](PHDK_HOOK_COMPATIBILITY.md#decision-procedure) before reporting an unresolved verification gate BLOCKED.
+**Mandatory:** Apply [PHDK_PRODUCTION_VERIFICATION.md](PHDK_PRODUCTION_VERIFICATION.md). Owner-authorized production-only UAT remains the live acceptance boundary; the v3.4.0 hermetic local code-test exception does not authorize product/provider probes, staging-only identity, or blanket production-test prohibitions. Local operations are limited to static analysis, lint, typecheck and safe builds; Docker, local runtime tests and separate staging/databases are prohibited. UAT must use existing versioned production deployment and existing database, strictly scoped run-owned synthetic identities/records, audit, automated cleanup and verified revocation on success, failure and interruption. Never touch real data or bypass existing security hooks; apply the [hook decision procedure](PHDK_HOOK_COMPATIBILITY.md#decision-procedure) before reporting an unresolved verification gate BLOCKED.

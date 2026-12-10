@@ -1,4 +1,19 @@
+## ULEDS stack contract (v4.2.1)
+
+New interactive products implement `PHDK_ULEDS_STANDARD.md` with first-party event intake, `PHDK_CONTINUOUS_IMPROVEMENT_STANDARD.md` support/contextual 🤖 UI and `PHDK_DEVELOPMENT_LEDGER_STANDARD.md` product-owned persistence; prefer existing approved Node/DB/runtime and no new standalone monitor. `PHDK_OBSERVABILITY_ANALYTICS.md` external exporters, GA4, Clarity and paid LLM support remain owner opt-in. A deployment log stream without actual authorized integration is SOURCE_UNAVAILABLE, not permission to create a provider job. `PHDK_HEAL_STANDARD.md` is foreground developer-side analysis, never a server daemon. Vendored path is `TECHNICAL_STACK.md`, but references remain to the packaged ULEDS standards.
+
 # TECHNICAL_STACK.md
+
+## Post-quantum implementation baseline (v4.4.0)
+
+- Apply [PHDK_CRYPTOGRAPHY_STANDARD.md](PHDK_CRYPTOGRAPHY_STANDARD.md): **Post-Quantum by Default, Compatibility by Exception**. New implementations MUST enable applicable standardized, maintained and interoperable PQC in the authorized architecture; an inventory or migration plan alone does not satisfy implementation. Existing projects receive compatible repository-owned improvements within their current development mandate, with evidenced, time-bounded exceptions for actual constraints. Use ML-KEM only for supported protocol key establishment, ML-DSA/SLH-DSA only for interoperable signature formats, and authenticated symmetric encryption such as AES-256-GCM where data encryption is required. Preserve OAuth/JWT interoperability, secure password hashing and the existing runtime-major/provider authorization boundaries; no custom cryptographic construction, mandatory new package, proxy or service follows from this baseline.
+- For compatible TLS endpoints use TLS 1.3 with hybrid `X25519MLKEM768` through the maintained runtime/protocol implementation. Map browser-to-edge, edge-to-origin, service-to-service, outbound API and database connections separately. A Node/OpenSSL capability or HTTPS certificate does not prove the negotiated group, and a Railway-managed edge has independent configuration and evidence. Hybrid TLS key exchange does not establish post-quantum certificate authentication. Keep unsupported or unknown hops explicit; never disable peer/certificate verification or silently weaken an enforced PQC requirement.
+
+## Portfolio standardization and cloud-first rationale (v2.74.0)
+
+**Portfolio-first:** this is PHDK's opinionated, versioned stack baseline for sharing components, packages and learned practices between related projects. Prefer compatible standard-stack solutions and the evidence-based catalog in `PHDK_REUSE_CATALOG_STANDARD.md`; material deviations require explicit project ADRs, and future changes to the baseline are reviewed PHDK releases. Preserve healthy brownfield architecture unless its migration is authorized.
+
+**Lightweight local execution:** source review, formatting, linting, typechecking, compilation and safe builds are permitted; Docker/Compose, local containers, running application servers/databases and behavioral/runtime tests (including mocks) are not. Follow `PHDK_PRODUCTION_VERIFICATION.md`. Existing GitHub-to-Railway autodeploy is the preferred portfolio route where already configured; other existing authorized production hosts remain valid. A build or merge is not evidence of deployed behavior, and runtime UAT requires explicit owner opt-in.
 
 For explicit `PHDK auto`, `PHDK_AUTO.md` governs the whole goal's cadence: implement all agreed features and cross-package wiring before final integrated verification and versioned branch/PR delivery. Stack and build contracts below remain applicable; they do not impose a QA/release/approval cycle after each internal stage. Preserve actual mandatory controls and the provider/browser boundaries in `EXECUTION_SCOPE.md`.
 
@@ -22,11 +37,19 @@ Every agent must treat this file as the source of truth for technology choices. 
 Package manager:    pnpm
 Build system:       Turborepo
 Language:           TypeScript (strict mode)
-Node runtime:       Supported, security-patched LTS (see PHDK_SECURE.md)
+Node runtime:       Node.js 26.x Active LTS (patched; exceptions by ADR)
 Formatter:          Prettier
 ```
 
-Runtime selection and review follow [PHDK_SECURE.md](PHDK_SECURE.md#stack-security-review): prefer compatible Active LTS for new projects, with a documented supported Maintenance LTS fallback; patch an existing supported major before recommending a major migration. Reconcile runtime/package-manager declarations, lockfiles, build/image pins and observed deployment versions. A range or build log is not proof of the running patch.
+### Official Node.js 26 LTS selection and migration policy (v3.2.0)
+
+- **New Node projects:** default to the current security-patched **Node.js 26.x Active LTS (Lithium)**. Node 26 entered LTS on 2026-10-28; its scheduled EOL is 2029-04-30. Confirm the [official release schedule](https://github.com/nodejs/Release) and patched versions at selection time. Do not silently switch to another major in a future cycle without reviewing PHDK's named baseline.
+- **Exception:** if a framework, package manager, native addon, database driver, build tool or hosting platform demonstrably cannot support Node 26, use supported patched Node 24.x Maintenance LTS, or Node 22.x only while supported and compatible. Record reproducible incompatibility evidence, an architectural decision (ADR), the support deadline, risk and next Node 26 migration checkpoint; never default to Alpha, Current or EOL.
+- **Existing projects:** recommend a scoped Node 26 migration in Plan, Preflight, Upgrade's Stack Security Review and Secure, but do not modify their Node major without explicit owner authority and compatibility/rollback planning. Keep a supported older major on its latest compatible same-major security patch while the migration is planned. Node 20 and other EOL lines require prioritized migration to a supported line and explicit risk reporting.
+- **Source/build/deploy alignment:** where applicable and authorized, align root/workspace `package.json` `engines.node`, `.node-version`/`.nvmrc`/`.tool-versions`, pinned `packageManager` and lockfiles, CI/build images, Docker/base image, and existing hosting build and runtime declarations. Select the latest supported exact 26.x patch/image at review time; PHDK does not freeze an obsolete patch. Distinguish declared range, resolved packages, build runtime, deployed runtime major/patch, deployment SHA and observation time.
+- **Migration compatibility and verification:** assess ESM/CJS and removed APIs, framework/plugin engine support, native module ABI, TLS/crypto, package managers, drivers, images and Linux `libatomic` requirements of official Node 26 binaries when applicable. Run permitted source review, lint, typecheck, safe compilation and static checks; do not claim application behavior from these. Verify deployed Node and rollback evidence separately; explicit owner-invoked UAT remains required for behavioral acceptance. Do not use this baseline to provision providers, alter live infrastructure or update other repositories.
+
+[Secure and Stack Security Review](PHDK_SECURE.md#stack-security-review) governs implementation and review boundaries. A supported-LTS fallback is a documented exception, not authorization to use unsupported runtimes.
 
 Structure:
 
@@ -117,7 +140,7 @@ Database:           PostgreSQL — all environments
 Migration tool:     Drizzle Kit
 ```
 
-PostgreSQL is the application's supported runtime database. Runtime database infrastructure is an external prerequisite; PHDK implements its schema, migrations, queries, and configuration validation in the repository even when the runtime is not yet available. Do not provision a cloud database, start a local database/container, or replace the runtime database with SQLite. Local verification is static source, SQL, type and safe-build review under PHDK_PRODUCTION_VERIFICATION.md; do not execute test doubles, in-process adapters or database probes locally.
+PostgreSQL is the application's supported runtime database. Runtime database infrastructure is an external prerequisite; PHDK implements its schema, migrations, queries, and configuration validation in the repository even when the runtime is not yet available. Do not provision a cloud database, start a local database/container, or replace the runtime database with SQLite. Local product testing remains hermetic/static under PHDK_PRODUCTION_VERIFICATION.md and PHDK_TEST_AUTOMATION_STANDARD.md. **A current authorized task may separately perform bounded live database read-only diagnostics** under [PHDK_DATABASE_ACCESS_STANDARD.md](PHDK_DATABASE_ACCESS_STANDARD.md); inspection is not an acceptance test, migration or permission to run a local DB service.
 
 Configuration is environment-driven:
 
@@ -128,8 +151,8 @@ DATABASE_URL="..."
 
 ### Database code and static verification
 
-- Runtime connection values belong to the existing deployment environment; PHDK documents variable names in `.env.example` without retrieving or setting real credentials
-- Never run migrations, queries, seeds, or verification probes against a real dev, staging, or production database from the PHDK agent
+- Runtime connection values belong to the existing deployment environment; document only variable names in `.env.example`. Access real connection secrets only through an already authorized, secure credential mechanism when strictly needed for a task-scoped read-only diagnostic; never print, copy to chat, commit or configure them as a workaround.
+- Never run migrations, seeds, data-changing statements or live functional/verification probes against real databases as ordinary development or Check. **Targeted read-only diagnostics** of an existing dev/staging/production DB are allowed only when an authorized current task genuinely requires data evidence and all access/SQL/privacy/cleanup controls in `PHDK_DATABASE_ACCESS_STANDARD.md` are met; a generic task does not authorize exploration.
 - Review migration SQL, queries and compatibility statically; retain necessary test source and acceptance criteria for separately authorized deployed UAT without executing local behavioral tests
 - Test doubles must never become a silent production fallback; their presence does not authorize local runtime execution
 - If runtime `DATABASE_URL` is unset or unreachable, application code must fail clearly rather than fall back to SQLite or an in-memory store — see `QA_CHECKLIST.md` Database
