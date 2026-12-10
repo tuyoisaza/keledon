@@ -1,0 +1,442 @@
+{
+  "version": "2",
+  "profile": "security-maintenance",
+  "goal": "Publish compatible security maintenance milestones only; whole security evaluation remains incomplete",
+  "required_commitments": [
+    "MS-SEC-01",
+    "MS-SEC-02"
+  ],
+  "commitments": {
+    "MS-SEC-01": {
+      "status": "DONE",
+      "evidence": [
+        "PR302 merged 4ade47f86d9ccc08e31cf224f034fc5fccd23074"
+      ]
+    },
+    "MS-SEC-02": {
+      "status": "BLOCKED",
+      "evidence": [
+        "PR303 compatible source published; unresolved major-toolchain/provider/key decisions and incomplete security evidence retained in SECURITY_REPORT.md"
+      ]
+    }
+  },
+  "target_branch": "main",
+  "expected_version": "5.9.4",
+  "version_file": "services/api/package.json",
+  "version_property": "version",
+  "merged_commit_sha": "ceb577338c5058c28d6ba7cfd54fce5f20880184",
+  "pr_url": "https://github.com/tuyoisaza/keledon/pull/303",
+  "checks": {
+    "source_diff": {
+      "status": "PASS",
+      "evidence": "assistant diff review; scoped diff --check; branch tree identical to merged main"
+    },
+    "static_metadata": {
+      "status": "PASS",
+      "evidence": "package/lock alignment, node --check metadata script, PHDK coherence158, crypto inventory consistency28"
+    }
+  },
+  "acceptance": {
+    "status": "UAT NOT RUN",
+    "disposition": "DEFERRED \u2014 OWNER OPT-IN"
+  },
+  "whole_goal": "PARTIALLY_DELIVERED",
+  "stack_review_coverage": "PARTIAL",
+  "stack_security_status": "GAPS_FOUND",
+  "deployment": [
+    {
+      "url": "https://keledon.tuyoisaza.com/health/version",
+      "expected_sha": "ceb577338c5058c28d6ba7cfd54fce5f20880184",
+      "expected_version": "5.9.4",
+      "status": "DEPLOYMENT_UNVERIFIED",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://keledonapi.tuyoisaza.com/health/version",
+      "expected_sha": "ceb577338c5058c28d6ba7cfd54fce5f20880184",
+      "expected_version": "5.9.4",
+      "status": "DEPLOYMENT_UNVERIFIED",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "security_review": {
+    "repository_sha": "938ca41366e154d1b5b7af2cc4a52f9dde2e2b01",
+    "reviewed_at": "2026-12-10",
+    "input_evidence": [
+      "docs/phdk/lifecycle/20261209-security-maintenance/review-inputs.json",
+      "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+    ],
+    "categories": {
+      "runtime": {
+        "applicability": "APPLICABLE",
+        "rationale": "Repository manifests and provider/source declarations include this category; see six-category report.",
+        "evidence": [
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md",
+          "docs/phdk/lifecycle/20261209-security-maintenance/review-inputs.json",
+          "docs/phdk/lifecycle/20261209-security-maintenance/component-manifests.json"
+        ],
+        "evaluation": "INCOMPLETE",
+        "conclusion": "GAPS_FOUND or unavailable effective evidence; not a security clearance",
+        "authorization": "Compatible source maintenance only; no major/provider/key/UAT changes",
+        "implementation": "Compatible source changes published in PR302/303; remaining proposals retained",
+        "verification": "Static source/JSON review only; production and native artifacts unverified",
+        "next_action": "Obtain scoped modernization/provider authority as detailed in SECURITY_REPORT.md; retain owner local-verification exclusions",
+        "disposition": "DECISION_REQUIRED",
+        "remaining_authorized_actions": 0,
+        "node_present": true,
+        "major_assessment": {
+          "target": "Node26 Active LTS, separate migration proposal",
+          "framework": "Nest11 Node>=20 floor; no implied whole stack certification",
+          "native_addons": "Prisma5 OpenSSL engine and Electron distinct ABI/prebuild compatibility unverified",
+          "dependencies": "Review all resolved graphs including wrtc/media; no major override assumed safe",
+          "build_host": "Observed metadata host Node22; migrate authorized build host separately",
+          "rollback": "Recorded Node24.24.0 5.9.4 source/locks and prior immutable artifacts; no schema migration",
+          "recommendation": "Retain patched24 now; separately approve26 with native and production verification",
+          "evidence": [
+            "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+          ]
+        }
+      },
+      "dependencies": {
+        "applicability": "APPLICABLE",
+        "rationale": "Repository manifests and provider/source declarations include this category; see six-category report.",
+        "evidence": [
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md",
+          "docs/phdk/lifecycle/20261209-security-maintenance/review-inputs.json",
+          "docs/phdk/lifecycle/20261209-security-maintenance/component-manifests.json"
+        ],
+        "evaluation": "INCOMPLETE",
+        "conclusion": "GAPS_FOUND or unavailable effective evidence; not a security clearance",
+        "authorization": "Compatible source maintenance only; no major/provider/key/UAT changes",
+        "implementation": "Compatible source changes published in PR302/303; remaining proposals retained",
+        "verification": "Static source/JSON review only; production and native artifacts unverified",
+        "next_action": "Obtain scoped modernization/provider authority as detailed in SECURITY_REPORT.md; retain owner local-verification exclusions",
+        "disposition": "DECISION_REQUIRED",
+        "remaining_authorized_actions": 0
+      },
+      "frameworks_native": {
+        "applicability": "APPLICABLE",
+        "rationale": "Repository manifests and provider/source declarations include this category; see six-category report.",
+        "evidence": [
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md",
+          "docs/phdk/lifecycle/20261209-security-maintenance/review-inputs.json",
+          "docs/phdk/lifecycle/20261209-security-maintenance/component-manifests.json"
+        ],
+        "evaluation": "INCOMPLETE",
+        "conclusion": "GAPS_FOUND or unavailable effective evidence; not a security clearance",
+        "authorization": "Compatible source maintenance only; no major/provider/key/UAT changes",
+        "implementation": "Compatible source changes published in PR302/303; remaining proposals retained",
+        "verification": "Static source/JSON review only; production and native artifacts unverified",
+        "next_action": "Obtain scoped modernization/provider authority as detailed in SECURITY_REPORT.md; retain owner local-verification exclusions",
+        "disposition": "DECISION_REQUIRED",
+        "remaining_authorized_actions": 0
+      },
+      "build_images": {
+        "applicability": "APPLICABLE",
+        "rationale": "Repository manifests and provider/source declarations include this category; see six-category report.",
+        "evidence": [
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md",
+          "docs/phdk/lifecycle/20261209-security-maintenance/review-inputs.json",
+          "docs/phdk/lifecycle/20261209-security-maintenance/component-manifests.json"
+        ],
+        "evaluation": "INCOMPLETE",
+        "conclusion": "GAPS_FOUND or unavailable effective evidence; not a security clearance",
+        "authorization": "Compatible source maintenance only; no major/provider/key/UAT changes",
+        "implementation": "Compatible source changes published in PR302/303; remaining proposals retained",
+        "verification": "Static source/JSON review only; production and native artifacts unverified",
+        "next_action": "Obtain scoped modernization/provider authority as detailed in SECURITY_REPORT.md; retain owner local-verification exclusions",
+        "disposition": "DECISION_REQUIRED",
+        "remaining_authorized_actions": 0
+      },
+      "data_engines": {
+        "applicability": "APPLICABLE",
+        "rationale": "Repository manifests and provider/source declarations include this category; see six-category report.",
+        "evidence": [
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md",
+          "docs/phdk/lifecycle/20261209-security-maintenance/review-inputs.json",
+          "docs/phdk/lifecycle/20261209-security-maintenance/component-manifests.json"
+        ],
+        "evaluation": "INCOMPLETE",
+        "conclusion": "GAPS_FOUND or unavailable effective evidence; not a security clearance",
+        "authorization": "Compatible source maintenance only; no major/provider/key/UAT changes",
+        "implementation": "Compatible source changes published in PR302/303; remaining proposals retained",
+        "verification": "Static source/JSON review only; production and native artifacts unverified",
+        "next_action": "Obtain scoped modernization/provider authority as detailed in SECURITY_REPORT.md; retain owner local-verification exclusions",
+        "disposition": "DECISION_REQUIRED",
+        "remaining_authorized_actions": 0
+      },
+      "cryptography": {
+        "applicability": "APPLICABLE",
+        "rationale": "Repository manifests and provider/source declarations include this category; see six-category report.",
+        "evidence": [
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md",
+          "docs/phdk/lifecycle/20261209-security-maintenance/review-inputs.json",
+          "docs/phdk/lifecycle/20261209-security-maintenance/component-manifests.json"
+        ],
+        "evaluation": "INCOMPLETE",
+        "conclusion": "GAPS_FOUND or unavailable effective evidence; not a security clearance",
+        "authorization": "Compatible source maintenance only; no major/provider/key/UAT changes",
+        "implementation": "Compatible source changes published in PR302/303; remaining proposals retained",
+        "verification": "Static source/JSON review only; production and native artifacts unverified",
+        "next_action": "Obtain scoped modernization/provider authority as detailed in SECURITY_REPORT.md; retain owner local-verification exclusions",
+        "disposition": "DECISION_REQUIRED",
+        "remaining_authorized_actions": 0
+      }
+    },
+    "crypto_inventory": "cryptography-inventory.v1.json",
+    "crypto_coverage": {
+      "browser-edge": {
+        "research": [
+          "browser/src/cloud-trust.ts",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change.",
+        "evaluation": "INCOMPLETE",
+        "action": "DECISION_REQUIRED"
+      },
+      "edge-web": {
+        "research": [
+          "https://docs.railway.com/networking/edge-networking",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change.",
+        "evaluation": "INCOMPLETE",
+        "action": "DECISION_REQUIRED"
+      },
+      "edge-api": {
+        "research": [
+          "services/api/railway.toml",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change.",
+        "evaluation": "INCOMPLETE",
+        "action": "DECISION_REQUIRED"
+      },
+      "web-api": {
+        "research": [
+          "services/web/nginx.conf",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change.",
+        "evaluation": "INCOMPLETE",
+        "action": "DECISION_REQUIRED"
+      },
+      "api-postgres": {
+        "research": [
+          "services/api/prisma/schema.prisma",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change.",
+        "evaluation": "INCOMPLETE",
+        "action": "DECISION_REQUIRED"
+      },
+      "cloud-postgres": {
+        "research": [
+          "cloud/prisma/schema.prisma",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change.",
+        "evaluation": "INCOMPLETE",
+        "action": "DECISION_REQUIRED"
+      },
+      "api-qdrant": {
+        "research": [
+          "services/api/src/vector-store/vector-store.service.ts",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change.",
+        "evaluation": "INCOMPLETE",
+        "action": "DECISION_REQUIRED"
+      },
+      "cloud-qdrant": {
+        "research": [
+          "cloud/src/vector-store/vector-store.service.ts",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change.",
+        "evaluation": "INCOMPLETE",
+        "action": "DECISION_REQUIRED"
+      },
+      "api-openai": {
+        "research": [
+          "services/api/src/openai/openai.service.ts",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change.",
+        "evaluation": "INCOMPLETE",
+        "action": "DECISION_REQUIRED"
+      },
+      "api-anthropic": {
+        "research": [
+          "services/api/src/llm/llm.service.ts",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change.",
+        "evaluation": "INCOMPLETE",
+        "action": "DECISION_REQUIRED"
+      },
+      "api-google-ai": {
+        "research": [
+          "services/api/src/llm/llm.service.ts",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change.",
+        "evaluation": "INCOMPLETE",
+        "action": "DECISION_REQUIRED"
+      },
+      "api-ollama": {
+        "research": [
+          "services/api/src/llm/llm.service.ts",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change.",
+        "evaluation": "INCOMPLETE",
+        "action": "DECISION_REQUIRED"
+      },
+      "api-deepgram": {
+        "research": [
+          "services/api/src/voice/providers/configured-stt.ts",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change.",
+        "evaluation": "INCOMPLETE",
+        "action": "DECISION_REQUIRED"
+      },
+      "runtime-elevenlabs": {
+        "research": [
+          "runtime/src/media/tts-service.ts",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change.",
+        "evaluation": "INCOMPLETE",
+        "action": "DECISION_REQUIRED"
+      },
+      "api-speech": {
+        "research": [
+          "services/api/src/config/runtime-tier.ts",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change.",
+        "evaluation": "INCOMPLETE",
+        "action": "DECISION_REQUIRED"
+      },
+      "runtime-genesys": {
+        "research": [
+          "runtime/src/media/adapters/genesys-adapter.ts",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change.",
+        "evaluation": "INCOMPLETE",
+        "action": "DECISION_REQUIRED"
+      },
+      "browser-tenant-sites": {
+        "research": [
+          "browser/src/tab-manager.ts",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change.",
+        "evaluation": "INCOMPLETE",
+        "action": "DECISION_REQUIRED"
+      },
+      "media-webrtc": {
+        "research": [
+          "runtime/package.json",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change.",
+        "evaluation": "INCOMPLETE",
+        "action": "DECISION_REQUIRED"
+      },
+      "oauth-provider": {
+        "research": [
+          "services/api/src/auth-local/oauth-state.ts",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change.",
+        "evaluation": "INCOMPLETE",
+        "action": "DECISION_REQUIRED"
+      },
+      "artifact-download": {
+        "research": [
+          "services/api/Dockerfile",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change.",
+        "evaluation": "INCOMPLETE",
+        "action": "DECISION_REQUIRED"
+      },
+      "certificate-signatures": {
+        "research": [
+          "browser/src/cloud-trust.ts",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change.",
+        "evaluation": "INCOMPLETE",
+        "action": "DECISION_REQUIRED"
+      },
+      "installer-signatures": {
+        "research": [
+          "installer/package.json",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change.",
+        "evaluation": "INCOMPLETE",
+        "action": "DECISION_REQUIRED"
+      },
+      "backup-key-wrap": {
+        "research": [
+          "docs/phdk/lifecycle/20261209-security-maintenance/PROVIDER_EVIDENCE.json",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change.",
+        "evaluation": "INCOMPLETE",
+        "action": "DECISION_REQUIRED"
+      },
+      "vendor-storage": {
+        "research": [
+          "services/api/src/security/vendor-secret-crypto.ts",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; assess key custody/rotation separately, no key or data mutation authorized.",
+        "evaluation": "COMPLETE",
+        "action": "NONE"
+      },
+      "managed-storage": {
+        "research": [
+          "cloud/src/security/vendor-secret-crypto.ts",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; assess key custody/rotation separately, no key or data mutation authorized.",
+        "evaluation": "COMPLETE",
+        "action": "NONE"
+      },
+      "vendor-pairing": {
+        "research": [
+          "browser/src/vendor-secret-crypto.ts",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; assess key custody/rotation separately, no key or data mutation authorized.",
+        "evaluation": "COMPLETE",
+        "action": "NONE"
+      },
+      "passwords": {
+        "research": [
+          "services/api/src/auth-local/auth-local.service.ts",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; assess key custody/rotation separately, no key or data mutation authorized.",
+        "evaluation": "COMPLETE",
+        "action": "NONE"
+      },
+      "session-macs": {
+        "research": [
+          "services/api/src/guards/auth.guard.ts",
+          "docs/phdk/lifecycle/20261209-security-maintenance/SECURITY_REPORT.md"
+        ],
+        "next_action": "Retain ordinary controls; assess key custody/rotation separately, no key or data mutation authorized.",
+        "evaluation": "COMPLETE",
+        "action": "NONE"
+      }
+    }
+  }
+}

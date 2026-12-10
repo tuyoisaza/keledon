@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "mode": "AUTO_FORCE",
-  "status": "ACTIVE",
+  "status": "PARTIALLY_DELIVERED",
   "mandate": {
     "source": "Owner affirmative current conversation 2026-12-09",
     "quote": "S\u00ed, ejecuta PHDK auto force en KELEDON",
@@ -19,19 +19,21 @@
     "id": "01",
     "started_at": "2026-12-10T05:55:53.948379+00:00",
     "budget_minutes": 240,
-    "closeout_minutes": 20
+    "closeout_minutes": 20,
+    "ended_at": "2026-12-10T06:10:02.908339+00:00"
   },
   "delivery_watch": {
-    "active_minutes": 0,
+    "active_minutes": 14,
     "milestone": "MS-SEC-02",
-    "last_verified_main": "4ade47f86d9ccc08e31cf224f034fc5fccd23074"
+    "last_verified_main": "ceb577338c5058c28d6ba7cfd54fce5f20880184"
   },
   "progress": {
     "preflight": "CURRENT 5.0.0",
     "capture": "REUSED bounded scope",
     "design": "NOT_APPLICABLE no visual change",
     "uat": "DEFERRED \u2014 OWNER OPT-IN",
-    "security": "GAPS_FOUND / coverage PARTIAL; see SECURITY_REPORT.md"
+    "security": "GAPS_FOUND / coverage PARTIAL; see SECURITY_REPORT.md",
+    "delivery": "Two compatible source milestones published; whole-goal security closure not claimed"
   },
   "milestones": [
     {
@@ -43,8 +45,9 @@
     {
       "id": "MS-SEC-02",
       "scope": "cryptographic boundaries, remaining security/standards gaps, integrated Check and delivery",
-      "status": "IN_PROGRESS"
+      "status": "SOURCE_PUBLISHED_SECURITY_EVALUATION_INCOMPLETE",
+      "evidence": "PR303 / ceb577338c5058c28d6ba7cfd54fce5f20880184"
     }
   ],
-  "next_action": "publish MS-SEC-02 through PR and verify remote main; preserve incomplete security evaluation"
+  "next_action": "Owner scope decision on major toolchain modernization; separate provider/key authority remains excluded"
 }
