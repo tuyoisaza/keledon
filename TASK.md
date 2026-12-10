@@ -1,3 +1,9 @@
+# Current task — cumulative security Auto Force, 2026-12-10
+
+[Plan v3](docs/plans/security-maintenance.v3.md). Owner resumed security goal and explicitly approved Node 26.15.0. SEC-01/03 source delivered; SEC-02 assessment/PQC remains active; SEC-04 Node migration pending. Prior reduced-scope completion is superseded, not owner scope removal. No local application tests/build/lint, UAT, provider/key/data writes or spending. Next: scoped source changes, static review, PR/main verification; unresolved external evidence remains open.
+
+---
+
 # Current task — authorized modernization, 2026-12-10
 
 Owner approved packaging/RBAC/AutoBrowse major migrations and requested completion of Auto Force. [Plan v2](docs/plans/security-maintenance.v2.md). MS-SEC-03 source delivered in PR305, product5.9.5; approved migration scope complete. See run/SESSION_02_CLOSEOUT.md. Whole-product security partial and deployment UNVERIFIED; no local application tests/build/lint, no UAT/provider/key writes or installer publication. Prior scope restriction superseded only for the named components.

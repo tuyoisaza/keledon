@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "mode": "AUTO_FORCE",
-  "status": "COMPLETED_AUTHORIZED_MIGRATION_SCOPE",
+  "mode": "auto_force",
+  "status": "ACTIVE",
   "mandate": {
     "source": "Owner affirmative current conversation 2026-12-09",
-    "quote": "S\u00ed, ejecuta PHDK auto force en KELEDON",
+    "quote": "Sí, ejecuta PHDK auto force en KELEDON",
     "scope": "Prior maintenance plus explicitly approved packaging and legacy component major migrations; no historical MVP mission",
     "target": "origin/main",
     "scope_extension": {
@@ -23,15 +23,13 @@
     "no UAT/prep",
     "no provider/DB/secret/settings writes or spending",
     "preserve pre-existing dirty files; no other product work",
-    "major migrations limited to approved packaging/RBAC/AutoBrowse; Node major unchanged",
     "no installer binary publication"
   ],
   "session": {
-    "id": "02",
-    "started_at": "2026-12-10T06:21:58.889401+00:00",
+    "id": "03",
+    "started_at": "2026-12-10T07:16:10.955610+00:00",
     "budget_minutes": 240,
-    "closeout_minutes": 20,
-    "ended_at": "2026-12-10T06:29:12.615401+00:00"
+    "closeout_minutes": 20
   },
   "delivery_watch": {
     "active_minutes": 14,
@@ -39,35 +37,68 @@
     "last_verified_main": "996b755b79de449103d38705adad88e18b7e6278"
   },
   "progress": {
-    "preflight": "CURRENT 5.0.0",
+    "preflight": "CURRENT 5.1.0",
     "capture": "REUSED bounded scope",
     "design": "NOT_APPLICABLE no visual change",
-    "uat": "DEFERRED \u2014 OWNER OPT-IN",
+    "uat": "DEFERRED — OWNER OPT-IN",
     "security": "12 fresh lock queries: no Critical/High candidates; five moderate candidates; whole-product coverage PARTIAL",
-    "delivery": "Authorized migration source published5.9.5; no open implementation commitment within Plan v2 MS-SEC-03"
+    "delivery": "Three published source milestones; SEC-02 assessment/remediation unfinished. Earlier reduced-scope completion label corrected."
   },
   "milestones": [
     {
       "id": "MS-SEC-01",
       "scope": "supported runtime and compatible dependency remediation",
-      "status": "PUBLISHED",
-      "evidence": "PR302 / 4ade47f86d9ccc08e31cf224f034fc5fccd23074"
+      "status": "COMPLETE",
+      "evidence": [
+        "PR302 / 4ade47f86d9ccc08e31cf224f034fc5fccd23074"
+      ],
+      "commitment_ids": [
+        "SEC-01"
+      ],
+      "delivery_status": "PUBLISHED"
     },
     {
       "id": "MS-SEC-02",
       "scope": "cryptographic boundaries, remaining security/standards gaps, integrated Check and delivery",
-      "status": "SOURCE_PUBLISHED_SECURITY_EVALUATION_INCOMPLETE",
-      "evidence": "PR303 / ceb577338c5058c28d6ba7cfd54fce5f20880184"
+      "status": "ACTIVE",
+      "evidence": [
+        "PR303 / ceb577338c5058c28d6ba7cfd54fce5f20880184"
+      ],
+      "commitment_ids": [
+        "SEC-02"
+      ],
+      "delivery_status": "PUBLISHED"
     },
     {
       "id": "MS-SEC-03",
       "scope": "approved packaging and legacy major migrations",
-      "status": "PUBLISHED",
+      "status": "COMPLETE",
       "source_sha": "2bb63ceb45f0b24515984e8fd0f4803cd6d46aa8",
-      "evidence": "PR305 / 996b755b79de449103d38705adad88e18b7e6278"
+      "evidence": [
+        "PR305 / 996b755b79de449103d38705adad88e18b7e6278"
+      ],
+      "commitment_ids": [
+        "SEC-03"
+      ],
+      "delivery_status": "PUBLISHED"
+    },
+    {
+      "id": "MS-SEC-04",
+      "commitment_ids": [
+        "SEC-04"
+      ],
+      "scope": "Approved Node 26.15.0 source migration",
+      "status": "PENDING",
+      "delivery_status": "PENDING",
+      "evidence": [
+        "current-conversation/request_user_input_async/call_cfad224a817745b584e713b420c17fa2/0"
+      ]
     }
   ],
-  "next_action": "None for approved migration source delivery; external/provider/key/UAT scope remains excluded",
+  "next_action": {
+    "kind": "WORK",
+    "action": "Complete Node owner-choice assessment and implement supported Google API hybrid TLS; preserve all unresolved boundaries."
+  },
   "sessions_history": [
     {
       "id": "01",
@@ -75,7 +106,100 @@
       "budget_minutes": 240,
       "closeout_minutes": 20,
       "ended_at": "2026-12-10T06:10:02.908339+00:00"
+    },
+    {
+      "id": "02",
+      "started_at": "2026-12-10T06:21:58.889401+00:00",
+      "budget_minutes": 240,
+      "closeout_minutes": 20,
+      "ended_at": "2026-12-10T06:29:12.615401+00:00"
     }
   ],
-  "whole_product_security_status": "INCOMPLETE_NOT_CERTIFIED"
+  "whole_product_security_status": "INCOMPLETE_NOT_CERTIFIED",
+  "goal_status": "ACTIVE",
+  "run_id": "20261209-security-maintenance",
+  "repository": "tuyoisaza/KELEDON",
+  "target_branch": "main",
+  "authorization": {
+    "status": "active",
+    "source_ref": "current-conversation/2026-12-10/post-upgrade-5.1-affirmative",
+    "instruction": "si: resume cumulative security Auto Force including Node 26 decision and applicable PQC"
+  },
+  "scope_ledger": {
+    "initial_commitments": [
+      "SEC-01",
+      "SEC-02"
+    ],
+    "changes": [
+      {
+        "id": "OWNER-EXTENSION-01",
+        "kind": "ADD",
+        "commitment_ids": [
+          "SEC-03"
+        ],
+        "owner_decision": {
+          "source_ref": "current-conversation/packaging-rbac-autobrowse-approval",
+          "quote": "si, autorizado",
+          "recorded_at": "2026-12-10T07:16:10.955610+00:00"
+        }
+      },
+      {
+        "id": "OWNER-NODE26-01",
+        "kind": "ADD",
+        "commitment_ids": [
+          "SEC-04"
+        ],
+        "owner_decision": {
+          "source_ref": "current-conversation/request_user_input_async/call_cfad224a817745b584e713b420c17fa2/0",
+          "quote": "Sí, migrar a Node 26.15.0 (recomendado)",
+          "recorded_at": "2026-12-10T07:17:50.565590+00:00"
+        }
+      }
+    ]
+  },
+  "commitments": {
+    "SEC-01": {
+      "status": "DONE",
+      "evidence": [
+        "PR302 / 4ade47f86d9ccc08e31cf224f034fc5fccd23074"
+      ]
+    },
+    "SEC-02": {
+      "status": "PENDING",
+      "evidence": [
+        "PR303 / ceb577338c5058c28d6ba7cfd54fce5f20880184",
+        "docs/plans/security-maintenance.v1.md: original assessment and crypto obligations remain open"
+      ]
+    },
+    "SEC-03": {
+      "status": "DONE",
+      "evidence": [
+        "PR305 / 996b755b79de449103d38705adad88e18b7e6278"
+      ]
+    },
+    "SEC-04": {
+      "status": "PENDING",
+      "evidence": [
+        "docs/decisions/node26-assessment.v1.md",
+        "current-conversation/request_user_input_async/call_cfad224a817745b584e713b420c17fa2/0"
+      ]
+    }
+  },
+  "unresolved_commitments": [
+    "SEC-02",
+    "SEC-04"
+  ],
+  "node_owner_choice": {
+    "status": "APPROVED",
+    "standard": "PHDK_SECURE.md / TECHNICAL_STACK.md",
+    "recommendation": "Migrate repository Node hosts to 26.15.0 preserving bookworm",
+    "impact": "Native compatibility and deployed behavior unverified; no data migration",
+    "rollback": "Revert isolated Node source commit through PR",
+    "next_action": "Implement approved Node declaration migration",
+    "assessment_evidence": [
+      "docs/decisions/node26-assessment.v1.md"
+    ],
+    "owner_source_ref": "current-conversation/request_user_input_async/call_cfad224a817745b584e713b420c17fa2/0",
+    "owner_quote": "Sí, migrar a Node 26.15.0 (recomendado)"
+  }
 }

@@ -14,7 +14,7 @@ COPY package*.json ./
 RUN npm install
 COPY . .
 ARG RAILWAY_GIT_COMMIT_SHA
-ARG PHDK_BUILD_VERSION=5.0.0
+ARG PHDK_BUILD_VERSION=5.1.0
 RUN RAILWAY_GIT_COMMIT_SHA="$RAILWAY_GIT_COMMIT_SHA" PHDK_BUILD_VERSION="$PHDK_BUILD_VERSION" node scripts/write-build-info.cjs
 RUN npx prisma@5.22.0 generate && \
     npx tsc -p tsconfig.mvp.json
