@@ -1,7 +1,7 @@
 ---
 doc_id: security-maintenance
 version: v1
-status: active
+status: superseded
 created_at: 2026-12-09
 updated_at: 2026-12-09
 authority: owner-request
