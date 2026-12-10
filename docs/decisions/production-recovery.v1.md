@@ -19,3 +19,7 @@ The API's existing start.sh runs Prisma migrate deploy and empty-database seeds;
 Verification after authorization: inspect provider build/deploy state and one bounded version GET matching actual source/version, without browser journeys or acceptance calls. Rollback uses only an actually available verified prior build; the currently listed builds are removed, so rollback availability is UNVERIFIED, not promised. If no supported recovery is available, report the concrete failure and preserve source. UAT stays a separate opt-in.
 
 Source: authenticated list_deployments and describe_service, 2026-12-10; sanitized evidence in session03 closeout. Reference: https://docs.railway.com/deployments/github-autodeploys describes disabled/missing-permission possibilities, not a proven cause here.
+
+## Owner decision
+
+Manual recovery DECLINED in the current conversation: "olo push to main, railway es autodeploy". Delivery is only through main. No connect/redeploy/configuration call is authorized or executed. Source is published in PR308; state proof PR309. The declared autodeploy arrangement is not evidence of an observed deployment. This declines only manual provider recovery, not the remaining security assessment.
