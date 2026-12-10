@@ -1,7 +1,7 @@
 # KELEDON API Dockerfile — deploys from build context (no git clone source stage)
 # Build context is services/api/ via `railway up ./services/api --path-as-root`
 
-FROM node:24.24.0-slim AS builder
+FROM node:26.15.0-bookworm-slim AS builder
 
 # Prisma must detect the same OpenSSL ABI used in the runtime stage.
 RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates && rm -rf /var/lib/apt/lists/*
@@ -20,7 +20,7 @@ RUN npx prisma@5.22.0 generate && \
     npx tsc -p tsconfig.mvp.json
 RUN npm install --omit=dev
 
-FROM node:24.24.0-slim
+FROM node:26.15.0-bookworm-slim
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates openssl unzip && rm -rf /var/lib/apt/lists/*
 RUN mkdir -p /app/models && \

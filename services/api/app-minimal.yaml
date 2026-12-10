@@ -1,4 +1,4 @@
-runtime: nodejs24
+runtime: nodejs26
 
 # Simple configuration without problematic mappings
 manual_scaling:

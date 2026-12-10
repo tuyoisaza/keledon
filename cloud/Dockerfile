@@ -1,5 +1,5 @@
 # Stage 1: Build
-FROM node:24.24.0-bookworm AS builder
+FROM node:26.15.0-bookworm AS builder
 
 ARG CACHEBUST
 RUN echo "Build $CACHEBUST"
@@ -23,7 +23,7 @@ RUN npx prisma generate
 RUN npm run build
 
 # Stage 2: Runtime
-FROM node:24.24.0-bookworm
+FROM node:26.15.0-bookworm
 
 WORKDIR /app/cloud
 
