@@ -1,3 +1,9 @@
+# Current assessment — session 03, PHDK 5.1.0
+
+See [SESSION_03_REVIEW.md](SESSION_03_REVIEW.md) for Node26 and Google PQC implementation. Earlier findings below are historical; subsequent PR305 resolved the high packaging/RBAC findings. Current coverage remains PARTIAL/GAPS_FOUND, not completed.
+
+---
+
 # Security maintenance review — 2026-12-10
 
 Source: 938ca41366e154d1b5b7af2cc4a52f9dde2e2b01, product 5.9.4, PHDK 5.0.0. Scope is the owner's bounded compatible maintenance, not historical MVP completion or a security certification. Input hashes: review-inputs.json; manifests: component-manifests.json; resolved-package advisories: dependency-review-after.json (version-only 5.9.4 lock edits did not change package resolution). All six categories investigated. STANDARDS_SYNC=CURRENT; STACK_REVIEW_COVERAGE=PARTIAL (exact deployed/native/OS/auxiliary resolution remains unavailable); STACK_SECURITY_STATUS=GAPS_FOUND. This is an incomplete security evaluation retained with actionable next steps, not a clean result.
