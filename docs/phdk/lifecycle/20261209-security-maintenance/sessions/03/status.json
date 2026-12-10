@@ -1,0 +1,43 @@
+{
+  "language": "es",
+  "project": "KELEDON",
+  "session": "SESION 03 / PHDK 5.1.0",
+  "goal": "Mantenimiento acumulado de seguridad; entrega de Node26 y TLS hibrido de Google.",
+  "milestones": [
+    {
+      "id": "MS-SEC-01",
+      "title": "Parches compatibles publicados",
+      "status": "DONE"
+    },
+    {
+      "id": "MS-SEC-02",
+      "title": "Seguridad y criptografia: cobertura parcial",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "MS-SEC-03",
+      "title": "Packaging, RBAC y AutoBrowse publicados",
+      "status": "DONE"
+    },
+    {
+      "id": "MS-SEC-04",
+      "title": "Node26.15.0 publicado",
+      "status": "DONE"
+    }
+  ],
+  "current": [
+    "Google: PQC implementada en API/Cloud.",
+    "Otros22 limites criptograficos sin verificar."
+  ],
+  "configuration": [
+    "Node26.15.0 / PHDK5.1.0 / producto5.10.0",
+    "Solo main; Railway autodeploy, sin cambios manuales."
+  ],
+  "next_steps": [
+    "Retomar evaluaciones pendientes de SEC-02.",
+    "No inferir negociacion PQC del autodeploy."
+  ],
+  "publication": "PR308 y309 MERGED / main d5e8181b",
+  "deployment": "UNVERIFIED: /health/version devuelve403",
+  "acceptance": "UAT NOT RUN; sin pruebas locales"
+}

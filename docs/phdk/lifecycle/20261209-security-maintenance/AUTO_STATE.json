@@ -23,13 +23,16 @@
     "no UAT/prep",
     "no provider/DB/secret/settings writes or spending",
     "preserve pre-existing dirty files; no other product work",
-    "no installer binary publication"
+    "no installer binary publication",
+    "Current owner: only push/merge main; Railway autodeploy, no manual provider recovery"
   ],
   "session": {
     "id": "03",
     "started_at": "2026-12-10T07:16:10.955610+00:00",
     "budget_minutes": 240,
-    "closeout_minutes": 20
+    "closeout_minutes": 20,
+    "closed": true,
+    "ended_at": "2026-12-10T07:25:15.916042+00:00"
   },
   "delivery_watch": {
     "window_started_at": "2026-12-10T07:23:15.873655+00:00",
@@ -106,8 +109,8 @@
     }
   ],
   "next_action": {
-    "kind": "DECISION",
-    "action": "Owner Railway recovery choice pending; remaining source security assessments retained under SEC-02."
+    "kind": "HANDOFF",
+    "action": "Source 5.10.0 published; owner selects main-only delivery. Retain SEC-02 dependency/provenance/other-peer assessments for continuation; do not infer runtime/PQC verification from autodeploy."
   },
   "sessions_history": [
     {
@@ -213,16 +216,19 @@
     "owner_quote": "Sí, migrar a Node 26.15.0 (recomendado)"
   },
   "provider_owner_choice": {
-    "status": "ASKED",
+    "status": "DECLINED",
     "standard": "AGENTS.md provider boundary / EXECUTION_SCOPE.md",
     "recommendation": "Build current main on existing API/Web Railway services without new resources or scaling",
     "impact": "Existing usage resumes; API existing migration/empty-DB seed startup runs; no UAT",
     "rollback": "Only an available verified prior build; currently UNVERIFIED",
-    "next_action": "Await actual owner response; continue source/status evidence publication",
+    "next_action": "Publish only through main; no manual Railway writes. Deployment remains independently unverified.",
     "assessment_evidence": [
       "docs/decisions/production-recovery.v1.md"
     ],
     "question": "Authorize rebuild/deploy current main on existing Railway API/Web, preserving resources and no UAT?",
-    "question_ref": "current-conversation/2026-12-10/Railway-recovery-async-question"
-  }
+    "question_ref": "current-conversation/2026-12-10/Railway-recovery-async-question",
+    "owner_source_ref": "current-conversation/request_user_input_async/call_aacbd6bcaf104bc0b055572f3826afc8/0",
+    "owner_quote": "olo push to main, railway es autodeploy"
+  },
+  "session_handoff": "docs/phdk/lifecycle/20261209-security-maintenance/sessions/03/HANDOFF.md"
 }
