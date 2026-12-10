@@ -5,6 +5,8 @@
 
 <!-- PHDK-MANAGED:START -->
 
+- **Cumulative closure (v5.1.0):** Use `phdk-standards/PHDK_AUTO_CONTINUITY.md`, `phdk-standards/PHDK_COMPLETION_GATE.md` and `phdk-standards/PHDK_SECURE.md` to preserve original/additional commitments, cross-check the pinned baseline and ask one assessed nonautomatic standard choice with recommendation/impact/rollback. No silent scope reduction, invented owner approval or whole-goal completion from a published subtask.
+
 - **Security completion coverage (v5.0.0):** Follow `phdk-standards/PHDK_SECURE.md` and `phdk-standards/PHDK_COMPLETION_GATE.md` evidence v2; enumerate six categories and all crypto boundaries, retain incomplete evaluations, and distinguish milestone publication from goal completion. No automatic major migration, provider writes or UAT.
 - **Post-quantum implementation (v4.4.0):** Follow `phdk-standards/PHDK_CRYPTOGRAPHY_STANDARD.md` for applicable supported PQC in the authorized goal; readiness is not completion. Reuse the Stack Security Review inventory, record each hop/purpose and distinguish PQC_IMPLEMENTED from PQC_VERIFIED. Unknown support stays UNVERIFIED; exceptions need evidence, owner, review date and remediation. Preserve post-Upgrade Auto consent, provider scope and explicit-only UAT; no live probe or downstream rollout follows from this standard.
 

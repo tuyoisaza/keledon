@@ -1,0 +1,362 @@
+[
+  {
+    "path": "agent/package-lock.json",
+    "sha256": "da16f808103aebbebf09c98056b8fb02093e34b26fe101f23b7ade7416dbc1d3",
+    "advisories": {
+      "glob": [
+        {
+          "id": 1250742,
+          "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+          "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+          "severity": "moderate",
+          "vulnerable_versions": ">=9.0.0 <13.0.7",
+          "cwe": [
+            "CWE-400"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1250818,
+          "url": "https://github.com/advisories/GHSA-qxr8-q827-836c",
+          "title": "Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern`",
+          "severity": "moderate",
+          "vulnerable_versions": ">=13.0.5 <=14.0.5",
+          "cwe": [
+            "CWE-400",
+            "CWE-405",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251594,
+          "url": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
+          "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+          "severity": "moderate",
+          "vulnerable_versions": "<=14.0.5",
+          "cwe": [
+            "CWE-20",
+            "CWE-693"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        }
+      ],
+      "minimatch": [
+        {
+          "id": 1244623,
+          "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+          "title": "minimatch has potential denial of service via globparts amplification",
+          "severity": "moderate",
+          "vulnerable_versions": ">=7.0.0 <11.0.1",
+          "cwe": [
+            "CWE-405"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251034,
+          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+          "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+          "severity": "moderate",
+          "vulnerable_versions": ">=7.4.0 <=11.0.7",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+          }
+        }
+      ]
+    },
+    "versions": {
+      "glob": [
+        "10.5.0",
+        "13.0.7"
+      ],
+      "minimatch": [
+        "10.2.6",
+        "9.0.9"
+      ]
+    }
+  },
+  {
+    "path": "autobrowse-service/package-lock.json",
+    "sha256": "2384c3acf088704affd85a90a84d36bf9cff126f3fbb2330b7871c32be9ca4be",
+    "advisories": {},
+    "versions": {}
+  },
+  {
+    "path": "autobrowse/package-lock.json",
+    "sha256": "2384c3acf088704affd85a90a84d36bf9cff126f3fbb2330b7871c32be9ca4be",
+    "advisories": {},
+    "versions": {}
+  },
+  {
+    "path": "browser/package-lock.json",
+    "sha256": "ac9904fe8054dcc51168fbdf25ab9df02d2db9a86e69516c3c3a998e6f61a7af",
+    "advisories": {
+      "glob": [
+        {
+          "id": 1251594,
+          "url": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
+          "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+          "severity": "moderate",
+          "vulnerable_versions": "<=14.0.5",
+          "cwe": [
+            "CWE-20",
+            "CWE-693"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        }
+      ]
+    },
+    "versions": {
+      "glob": [
+        "14.0.9",
+        "7.2.3"
+      ]
+    }
+  },
+  {
+    "path": "cloud/package-lock.json",
+    "sha256": "3d44b2cf92274afe3916156d8a2321ed68fd350641d71f4e5937fb0fd8760d42",
+    "advisories": {
+      "glob": [
+        {
+          "id": 1250742,
+          "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+          "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+          "severity": "moderate",
+          "vulnerable_versions": ">=9.0.0 <13.0.7",
+          "cwe": [
+            "CWE-400"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1250818,
+          "url": "https://github.com/advisories/GHSA-qxr8-q827-836c",
+          "title": "Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern`",
+          "severity": "moderate",
+          "vulnerable_versions": ">=13.0.5 <=14.0.5",
+          "cwe": [
+            "CWE-400",
+            "CWE-405",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251594,
+          "url": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
+          "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+          "severity": "moderate",
+          "vulnerable_versions": "<=14.0.5",
+          "cwe": [
+            "CWE-20",
+            "CWE-693"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        }
+      ],
+      "minimatch": [
+        {
+          "id": 1244623,
+          "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+          "title": "minimatch has potential denial of service via globparts amplification",
+          "severity": "moderate",
+          "vulnerable_versions": ">=7.0.0 <11.0.1",
+          "cwe": [
+            "CWE-405"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251034,
+          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+          "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+          "severity": "moderate",
+          "vulnerable_versions": ">=7.4.0 <=11.0.7",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+          }
+        }
+      ]
+    },
+    "versions": {
+      "glob": [
+        "10.5.0",
+        "13.0.7"
+      ],
+      "minimatch": [
+        "10.2.6",
+        "11.0.12",
+        "3.1.5",
+        "9.0.9"
+      ]
+    }
+  },
+  {
+    "path": "installer/package-lock.json",
+    "sha256": "1c6d26ec9328714cad92b634436c1c6d09f4b3e5b6f9735bda5347363812327c",
+    "advisories": {},
+    "versions": {}
+  },
+  {
+    "path": "landing/package-lock.json",
+    "sha256": "d538c8c0fb29c806e1343912cf5e80b7f4563d1e29f59a7237c26552d8782244",
+    "advisories": {},
+    "versions": {}
+  },
+  {
+    "path": "package-lock.json",
+    "sha256": "d4a56b7763e60c8f1c627d2d5dc4d39a93cfc5d5a8f60b94bfab731aa7294ca9",
+    "advisories": {},
+    "versions": {}
+  },
+  {
+    "path": "rbac-backend/package-lock.json",
+    "sha256": "a17a7e9f32b8d71072d8771b6bec85f8fea8803e707ab8a80812eb96cb506f9b",
+    "advisories": {},
+    "versions": {}
+  },
+  {
+    "path": "runtime/package-lock.json",
+    "sha256": "b7f8eeb26d2af7f72eb462cddacee30f6e26dbff45db97faff14e54c1ff6976e",
+    "advisories": {},
+    "versions": {}
+  },
+  {
+    "path": "services/api/package-lock.json",
+    "sha256": "a0671ad2fcf6740e1e4ed7b9ad267ccd0620f26f8e777054313e4c91c9f4472e",
+    "advisories": {
+      "minimatch": [
+        {
+          "id": 1244623,
+          "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+          "title": "minimatch has potential denial of service via globparts amplification",
+          "severity": "moderate",
+          "vulnerable_versions": ">=7.0.0 <11.0.1",
+          "cwe": [
+            "CWE-405"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251034,
+          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+          "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+          "severity": "moderate",
+          "vulnerable_versions": ">=7.4.0 <=11.0.7",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+          }
+        }
+      ],
+      "glob": [
+        {
+          "id": 1250742,
+          "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+          "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+          "severity": "moderate",
+          "vulnerable_versions": ">=9.0.0 <13.0.7",
+          "cwe": [
+            "CWE-400"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1250818,
+          "url": "https://github.com/advisories/GHSA-qxr8-q827-836c",
+          "title": "Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern`",
+          "severity": "moderate",
+          "vulnerable_versions": ">=13.0.5 <=14.0.5",
+          "cwe": [
+            "CWE-400",
+            "CWE-405",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        },
+        {
+          "id": 1251594,
+          "url": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
+          "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+          "severity": "moderate",
+          "vulnerable_versions": "<=14.0.5",
+          "cwe": [
+            "CWE-20",
+            "CWE-693"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        }
+      ]
+    },
+    "versions": {
+      "minimatch": [
+        "10.2.6",
+        "11.0.12",
+        "3.1.5",
+        "9.0.9"
+      ],
+      "glob": [
+        "10.5.0",
+        "13.0.7"
+      ]
+    }
+  },
+  {
+    "path": "services/web/package-lock.json",
+    "sha256": "3a1dd72037666b56e135e902ba9ff5e1641d585f253f9c13ca2ce3c80a664e3d",
+    "advisories": {},
+    "versions": {}
+  }
+]
