@@ -1,3 +1,9 @@
+# Current task — authorized modernization, 2026-12-10
+
+Owner approved packaging/RBAC/AutoBrowse major migrations and requested completion of Auto Force. [Plan v2](docs/plans/security-maintenance.v2.md). MS-SEC-03 active; no local application tests/build/lint, no UAT/provider/key writes or installer publication. Prior scope restriction superseded only for the named components.
+
+---
+
 # Current task - Auto Force security maintenance, 2026-12-09
 
 Owner explicitly confirmed Auto Force. [Plan](docs/plans/security-maintenance.v1.md) and [run](docs/phdk/lifecycle/20261209-security-maintenance/AUTO_STATE.json). Compatible source published: PR302/303, product5.9.4. Whole security evaluation PARTIALLY_DELIVERED; see run/SECURITY_REPORT.md and docs/security/security-maintenance-completion.v1.json. Deployment UNVERIFIED (both version endpoints returned403). Next: explicit scope decision for major toolchain modernization; no background work. No local application tests/build/lint or UAT; preserve unrelated work.

@@ -1,0 +1,16 @@
+{
+  "repository_sha": "2bb63ceb45f0b24515984e8fd0f4803cd6d46aa8",
+  "reviewed_at": "2026-12-10",
+  "sha256": {
+    "browser/package.json": "b8e06d495532336c5ea5fc7105e5c3d25e824f773fd9bc6592425171a81f2aea",
+    "browser/package-lock.json": "ac9904fe8054dcc51168fbdf25ab9df02d2db9a86e69516c3c3a998e6f61a7af",
+    "installer/package.json": "66365e95ffba8d9255d19cdfb91aeaa15a7f3d33f1ddae9c558ca59f64dc5cdc",
+    "installer/package-lock.json": "1c6d26ec9328714cad92b634436c1c6d09f4b3e5b6f9735bda5347363812327c",
+    "rbac-backend/package.json": "d25183b80adbe917e46fe4497b2404f669b2ce3758121b275609d91bf0a4d683",
+    "rbac-backend/package-lock.json": "a17a7e9f32b8d71072d8771b6bec85f8fea8803e707ab8a80812eb96cb506f9b",
+    "autobrowse/package.json": "55098c2f8d2b62037154a483d432f6d0f84863d86735cc52a4d76dd3dcda211c",
+    "autobrowse/package-lock.json": "2384c3acf088704affd85a90a84d36bf9cff126f3fbb2330b7871c32be9ca4be",
+    "autobrowse-service/package.json": "55098c2f8d2b62037154a483d432f6d0f84863d86735cc52a4d76dd3dcda211c",
+    "autobrowse-service/package-lock.json": "2384c3acf088704affd85a90a84d36bf9cff126f3fbb2330b7871c32be9ca4be"
+  }
+}

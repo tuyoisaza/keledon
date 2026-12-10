@@ -1,0 +1,60 @@
+[
+  {
+    "path": "browser/package-lock.json",
+    "sha256": "ac9904fe8054dcc51168fbdf25ab9df02d2db9a86e69516c3c3a998e6f61a7af",
+    "advisories": {
+      "glob": [
+        {
+          "id": 1251594,
+          "url": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
+          "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+          "severity": "moderate",
+          "vulnerable_versions": "<=14.0.5",
+          "cwe": [
+            "CWE-20",
+            "CWE-693"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        }
+      ]
+    },
+    "versions": {
+      "glob": [
+        "14.0.9",
+        "7.2.3"
+      ]
+    },
+    "package_count": 384
+  },
+  {
+    "path": "installer/package-lock.json",
+    "sha256": "1c6d26ec9328714cad92b634436c1c6d09f4b3e5b6f9735bda5347363812327c",
+    "advisories": {},
+    "versions": {},
+    "package_count": 222
+  },
+  {
+    "path": "rbac-backend/package-lock.json",
+    "sha256": "a17a7e9f32b8d71072d8771b6bec85f8fea8803e707ab8a80812eb96cb506f9b",
+    "advisories": {},
+    "versions": {},
+    "package_count": 549
+  },
+  {
+    "path": "autobrowse/package-lock.json",
+    "sha256": "2384c3acf088704affd85a90a84d36bf9cff126f3fbb2330b7871c32be9ca4be",
+    "advisories": {},
+    "versions": {},
+    "package_count": 82
+  },
+  {
+    "path": "autobrowse-service/package-lock.json",
+    "sha256": "2384c3acf088704affd85a90a84d36bf9cff126f3fbb2330b7871c32be9ca4be",
+    "advisories": {},
+    "versions": {},
+    "package_count": 82
+  }
+]

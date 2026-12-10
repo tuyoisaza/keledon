@@ -1,26 +1,36 @@
 {
   "schema_version": 1,
   "mode": "AUTO_FORCE",
-  "status": "PARTIALLY_DELIVERED",
+  "status": "ACTIVE",
   "mandate": {
     "source": "Owner affirmative current conversation 2026-12-09",
     "quote": "S\u00ed, ejecuta PHDK auto force en KELEDON",
-    "scope": "bounded compatible security/standards maintenance following upgrade; no historical feature mission",
-    "target": "origin/main"
+    "scope": "Prior maintenance plus explicitly approved packaging and legacy component major migrations; no historical MVP mission",
+    "target": "origin/main",
+    "scope_extension": {
+      "quote": "si, autorizado",
+      "date": "2026-12-10",
+      "followup": "termina phdk auto force",
+      "includes": [
+        "Browser/installer tar8 and node-gyp13 tooling",
+        "RBAC Nest/CLI/editor modernization",
+        "AutoBrowse Fastify5 and reproducible locks"
+      ]
+    }
   },
   "restrictions": [
     "no local application tests/build/lint",
     "no UAT/prep",
-    "no major migrations",
     "no provider/DB/secret/settings writes or spending",
-    "preserve pre-existing dirty files; no other product work"
+    "preserve pre-existing dirty files; no other product work",
+    "major migrations limited to approved packaging/RBAC/AutoBrowse; Node major unchanged",
+    "no installer binary publication"
   ],
   "session": {
-    "id": "01",
-    "started_at": "2026-12-10T05:55:53.948379+00:00",
+    "id": "02",
+    "started_at": "2026-12-10T06:21:58.889401+00:00",
     "budget_minutes": 240,
-    "closeout_minutes": 20,
-    "ended_at": "2026-12-10T06:10:02.908339+00:00"
+    "closeout_minutes": 20
   },
   "delivery_watch": {
     "active_minutes": 14,
@@ -47,7 +57,22 @@
       "scope": "cryptographic boundaries, remaining security/standards gaps, integrated Check and delivery",
       "status": "SOURCE_PUBLISHED_SECURITY_EVALUATION_INCOMPLETE",
       "evidence": "PR303 / ceb577338c5058c28d6ba7cfd54fce5f20880184"
+    },
+    {
+      "id": "MS-SEC-03",
+      "scope": "approved packaging and legacy major migrations",
+      "status": "IMPLEMENTED_STATIC_REVIEWED",
+      "source_sha": "2bb63ceb45f0b24515984e8fd0f4803cd6d46aa8"
     }
   ],
-  "next_action": "Owner scope decision on major toolchain modernization; separate provider/key authority remains excluded"
+  "next_action": "publish completed MS-SEC-03 source through PR and verify remote main",
+  "sessions_history": [
+    {
+      "id": "01",
+      "started_at": "2026-12-10T05:55:53.948379+00:00",
+      "budget_minutes": 240,
+      "closeout_minutes": 20,
+      "ended_at": "2026-12-10T06:10:02.908339+00:00"
+    }
+  ]
 }
