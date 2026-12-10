@@ -1,0 +1,23 @@
+{
+  "observed_at": "2026-12-10",
+  "project_id": "ccc268b2-a167-4452-9932-ecc93d39e272",
+  "environment": "production",
+  "source": "Railway connected metadata tools",
+  "api_latest_listed": {
+    "deployment": "fe32b956-1315-46ab-99c5-b41c6cfc975e",
+    "status": "REMOVED",
+    "sha": "0d3d59058bd5573c79ef025f14643bb26d750e8a"
+  },
+  "web_latest_listed": {
+    "deployment": "76ec53ab-4116-44c4-9516-ddca9e26b7ba",
+    "status": "REMOVED",
+    "sha": "0d3d59058bd5573c79ef025f14643bb26d750e8a"
+  },
+  "data_images": {
+    "postgres": "ghcr.io/railwayapp-templates/postgres-ssl:18",
+    "qdrant": "qdrant/qdrant",
+    "speaches": "ghcr.io/speaches-ai/speaches:0.9.0-rc.3-cpu"
+  },
+  "effective_versions": "UNVERIFIED",
+  "writes": false
+}

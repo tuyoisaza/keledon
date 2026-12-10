@@ -1,3 +1,9 @@
+# Current task - Auto Force security maintenance, 2026-12-09
+
+Owner explicitly confirmed Auto Force. [Plan](docs/plans/security-maintenance.v1.md) and [run](docs/phdk/lifecycle/20261209-security-maintenance/AUTO_STATE.json). MS-SEC-01 active; MS-SEC-02 pending. No local application tests/build/lint or UAT; preserve unrelated work.
+
+---
+
 # Current request - 2026-12-09: PHDK upgrade force
 
 Scoped standards sync, bounded security review and publication. [Evidence](docs/evidence/phdk-upgrade-security-review.v1.md). Prior tasks are historical; no UAT or old mission activated.

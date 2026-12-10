@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "mode": "AUTO_FORCE",
+  "status": "ACTIVE",
+  "mandate": {
+    "source": "Owner affirmative current conversation 2026-12-09",
+    "quote": "S\u00ed, ejecuta PHDK auto force en KELEDON",
+    "scope": "bounded compatible security/standards maintenance following upgrade; no historical feature mission",
+    "target": "origin/main"
+  },
+  "restrictions": [
+    "no local application tests/build/lint",
+    "no UAT/prep",
+    "no major migrations",
+    "no provider/DB/secret/settings writes or spending",
+    "preserve pre-existing dirty files; no other product work"
+  ],
+  "session": {
+    "id": "01",
+    "started_at": "2026-12-10T05:55:53.948379+00:00",
+    "budget_minutes": 240,
+    "closeout_minutes": 20
+  },
+  "delivery_watch": {
+    "active_minutes": 0,
+    "milestone": "MS-SEC-01",
+    "last_verified_main": "b84f68ddfa463d949bf183a64ff687300a147098"
+  },
+  "progress": {
+    "preflight": "CURRENT 5.0.0",
+    "capture": "REUSED bounded scope",
+    "design": "NOT_APPLICABLE no visual change",
+    "uat": "DEFERRED \u2014 OWNER OPT-IN"
+  },
+  "milestones": [
+    {
+      "id": "MS-SEC-01",
+      "scope": "supported runtime and compatible dependency remediation",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": "MS-SEC-02",
+      "scope": "cryptographic boundaries, remaining security/standards gaps, integrated Check and delivery",
+      "status": "PENDING"
+    }
+  ],
+  "next_action": "resolve exact advisory applicability; same-major locked maintenance"
+}

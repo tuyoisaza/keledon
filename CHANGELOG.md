@@ -1,3 +1,9 @@
+# 5.9.3 - 2026-12-10
+- Patch Node24 to24.24.0 across declarations/builders and refresh compatible dependency locks without installation/scripts.
+- Raise vulnerable ws/cross-spawn and legacy-compatible dependency floors; preserve majors and owner controls.
+- Runtime/tooling security findings are distinguished; Electron packaging and legacy RBAC still need incompatible dependency decisions. No installer or product acceptance claim.
+- Static checks only; UAT NOT RUN.
+
 # PHDK 5.0.0 - 2026-12-09
 - Sync 158 canonical standards and managed instructions; preserve owner restrictions and unrelated work.
 - Record bounded stack review with findings and incomplete deployed/crypto coverage. Product remains 5.9.2.
