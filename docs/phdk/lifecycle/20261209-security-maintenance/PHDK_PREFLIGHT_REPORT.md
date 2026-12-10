@@ -1,0 +1,2 @@
+# Preflight
+PHDK 5.0.0 CURRENT; updater manifest snapshot verified against 1dc48ec375ac1543feb8be0692c663d48d1530a3. Native communication loaded. Built-in source review, Git/GitHub and primary-web research AVAILABLE. No external security skill installed; built-in review used. No delegated workers. Fresh upgrade lock hashes reused where unchanged; security outcomes PARTIAL / GAPS_FOUND. Owner local test/build/lint ban overrides generic hermetic allowance.

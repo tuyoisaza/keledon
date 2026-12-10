@@ -8,7 +8,7 @@
     "dev": "tsc --watch"
   },
   "dependencies": {
-    "ws": "^8.16.0",
+    "ws": "^8.23.2",
     "playwright-core": "^1.41.0"
   },
   "devDependencies": {
@@ -17,6 +17,10 @@
     "typescript": "^5.3.3"
   },
   "engines": {
-    "node": ">=24.22.1 <25"
+    "node": ">=24.24.0 <25"
+  },
+  "overrides": {
+    "cross-spawn@^7.0.0": "7.1.2",
+    "ws": "$ws"
   }
 }
