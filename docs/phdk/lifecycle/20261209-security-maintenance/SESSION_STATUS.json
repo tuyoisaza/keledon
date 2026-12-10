@@ -1,0 +1,33 @@
+{
+  "language": "es",
+  "project": "KELEDON \u00b7 v5.9.4",
+  "session": "AUTO FORCE / SESI\u00d3N 01 / CIERRE PARCIAL",
+  "goal": "Mantenimiento compatible publicado; evaluaci\u00f3n de seguridad incompleta.",
+  "milestones": [
+    {
+      "id": "MS-SEC-01",
+      "title": "Runtime y dependencias compatibles",
+      "status": "DONE"
+    },
+    {
+      "id": "MS-SEC-02",
+      "title": "C\u00f3digo publicado; evaluaci\u00f3n pendiente",
+      "status": "BLOCKED"
+    }
+  ],
+  "current": [
+    "Dos paquetes de cambios publicados en main.",
+    "Faltan decisiones y evidencia de seguridad."
+  ],
+  "configuration": [
+    "PHDK 5.0.0; Node declarado 24.24.0.",
+    "Sin pruebas/build/lint locales ni UAT."
+  ],
+  "next_steps": [
+    "Decidir alcance de migraciones mayores.",
+    "Proveedor y claves requieren alcance separado."
+  ],
+  "publication": "PR302 + PR303 / main ceb57733",
+  "deployment": "UNVERIFIED: Web/API responden 403",
+  "acceptance": "UAT NOT RUN / OWNER OPT-IN"
+}

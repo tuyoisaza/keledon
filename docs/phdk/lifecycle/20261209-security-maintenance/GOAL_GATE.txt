@@ -1,0 +1,60 @@
+BLOCKED: completion proof failed
+ - MS-SEC-02: unfinished commitment prevents goal completion
+ - runtime: incomplete evaluation
+ - runtime: unresolved action/decision prevents goal completion
+ - dependencies: incomplete evaluation
+ - dependencies: unresolved action/decision prevents goal completion
+ - frameworks_native: incomplete evaluation
+ - frameworks_native: unresolved action/decision prevents goal completion
+ - build_images: incomplete evaluation
+ - build_images: unresolved action/decision prevents goal completion
+ - data_engines: incomplete evaluation
+ - data_engines: unresolved action/decision prevents goal completion
+ - cryptography: incomplete evaluation
+ - cryptography: unresolved action/decision prevents goal completion
+ - browser-edge: incomplete boundary evaluation
+ - browser-edge: unresolved crypto action
+ - edge-web: incomplete boundary evaluation
+ - edge-web: unresolved crypto action
+ - edge-api: incomplete boundary evaluation
+ - edge-api: unresolved crypto action
+ - web-api: incomplete boundary evaluation
+ - web-api: unresolved crypto action
+ - api-postgres: incomplete boundary evaluation
+ - api-postgres: unresolved crypto action
+ - cloud-postgres: incomplete boundary evaluation
+ - cloud-postgres: unresolved crypto action
+ - api-qdrant: incomplete boundary evaluation
+ - api-qdrant: unresolved crypto action
+ - cloud-qdrant: incomplete boundary evaluation
+ - cloud-qdrant: unresolved crypto action
+ - api-openai: incomplete boundary evaluation
+ - api-openai: unresolved crypto action
+ - api-anthropic: incomplete boundary evaluation
+ - api-anthropic: unresolved crypto action
+ - api-google-ai: incomplete boundary evaluation
+ - api-google-ai: unresolved crypto action
+ - api-ollama: incomplete boundary evaluation
+ - api-ollama: unresolved crypto action
+ - api-deepgram: incomplete boundary evaluation
+ - api-deepgram: unresolved crypto action
+ - runtime-elevenlabs: incomplete boundary evaluation
+ - runtime-elevenlabs: unresolved crypto action
+ - api-speech: incomplete boundary evaluation
+ - api-speech: unresolved crypto action
+ - runtime-genesys: incomplete boundary evaluation
+ - runtime-genesys: unresolved crypto action
+ - browser-tenant-sites: incomplete boundary evaluation
+ - browser-tenant-sites: unresolved crypto action
+ - media-webrtc: incomplete boundary evaluation
+ - media-webrtc: unresolved crypto action
+ - oauth-provider: incomplete boundary evaluation
+ - oauth-provider: unresolved crypto action
+ - artifact-download: incomplete boundary evaluation
+ - artifact-download: unresolved crypto action
+ - certificate-signatures: incomplete boundary evaluation
+ - certificate-signatures: unresolved crypto action
+ - installer-signatures: incomplete boundary evaluation
+ - installer-signatures: unresolved crypto action
+ - backup-key-wrap: incomplete boundary evaluation
+ - backup-key-wrap: unresolved crypto action
