@@ -1,0 +1,38 @@
+{
+  "language": "es",
+  "project": "KELEDON \u00b7 v5.9.5",
+  "session": "AUTO FORCE / SESI\u00d3N 02 / ALCANCE ENTREGADO",
+  "goal": "Migraciones autorizadas publicadas; seguridad global y despliegue no certificados.",
+  "milestones": [
+    {
+      "id": "PKG",
+      "title": "Empaquetado tar8 / node-gyp13",
+      "status": "DONE"
+    },
+    {
+      "id": "RBAC",
+      "title": "Nest11 y herramientas heredadas",
+      "status": "DONE"
+    },
+    {
+      "id": "AUTO",
+      "title": "AutoBrowse Fastify5 y locks",
+      "status": "DONE"
+    }
+  ],
+  "current": [
+    "Alcance aprobado: 3/3 paquetes publicados.",
+    "Seguridad global conserva hallazgos moderados."
+  ],
+  "configuration": [
+    "Node24.24.0; PHDK5.0.0.",
+    "Sin pruebas/build/lint locales ni instalador."
+  ],
+  "next_steps": [
+    "Ninguno dentro de esta migraci\u00f3n autorizada.",
+    "UAT/proveedor/claves requieren alcance espec\u00edfico."
+  ],
+  "publication": "PR305 / main996b755b / v5.9.5",
+  "deployment": "UNVERIFIED: Web/API403",
+  "acceptance": "UAT NOT RUN / OWNER OPT-IN"
+}

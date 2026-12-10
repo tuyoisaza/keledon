@@ -1,6 +1,6 @@
 # Current task — authorized modernization, 2026-12-10
 
-Owner approved packaging/RBAC/AutoBrowse major migrations and requested completion of Auto Force. [Plan v2](docs/plans/security-maintenance.v2.md). MS-SEC-03 active; no local application tests/build/lint, no UAT/provider/key writes or installer publication. Prior scope restriction superseded only for the named components.
+Owner approved packaging/RBAC/AutoBrowse major migrations and requested completion of Auto Force. [Plan v2](docs/plans/security-maintenance.v2.md). MS-SEC-03 source delivered in PR305, product5.9.5; approved migration scope complete. See run/SESSION_02_CLOSEOUT.md. Whole-product security partial and deployment UNVERIFIED; no local application tests/build/lint, no UAT/provider/key writes or installer publication. Prior scope restriction superseded only for the named components.
 
 ---
 
