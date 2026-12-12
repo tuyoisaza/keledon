@@ -185,7 +185,8 @@ export function decryptVendorSecretAtRest(value: string): string {
 
 export function encryptVendorSecretAtRest(value: string): string {
   if (value === '') return value;
-  return encryptEnvelope(decryptVendorSecretAtRest(value), 'storage');
+  // CRUD values are new input. Only persisted records may enter legacy decoding.
+  return encryptEnvelope(value, 'storage');
 }
 
 export function encryptVendorSecretForPairing(value: string): string {

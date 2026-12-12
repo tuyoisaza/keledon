@@ -1,3 +1,6 @@
+# 5.10.2 - 2026-12-12
+- Restrict API and Cloud vendor updates to editable fields and reject object-shaped credential operations. Treat new credential strings literally before AES-GCM encryption. Existing stored credentials retain legacy read compatibility.
+
 # 5.10.1 - 2026-12-10
 - Apply approved scoped glob14/minimatch11 remediation and native literal-path temp cleanup adapter; repair existing peer metadata conflicts.
 - Pin five official base-image indexes, Python runtime/build dependencies with hashes and the Vosk model SHA-256; use the current websockets handler signature.

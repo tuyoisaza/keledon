@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { Prisma, Vendor } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { encryptVendorSecretAtRest } from '../security/vendor-secret-crypto';
@@ -24,6 +24,19 @@ type VendorPublicSource = Pick<
   | 'updatedAt'
 > &
   Partial<Pick<Vendor, 'password' | 'apiKey'>>;
+
+// Do not forward Prisma operations or relation changes from request bodies.
+function validateVendorFields(data: Record<string, unknown>) {
+  for (const field of ['name', 'type', 'username', 'password', 'apiKey', 'startGoal']) {
+    const value = data[field];
+    if (value != null && typeof value !== 'string') {
+      throw new BadRequestException('Invalid vendor field');
+    }
+  }
+  if (data.isActive !== undefined && typeof data.isActive !== 'boolean') {
+    throw new BadRequestException('Invalid vendor status');
+  }
+}
 
 @Injectable()
 export class CrudVendorService {
@@ -98,6 +111,7 @@ export class CrudVendorService {
     config?: Prisma.InputJsonObject;
     startGoal?: string;
   }) {
+    validateVendorFields(data);
     const safeConfig = assertNonSecretVendorConfig(data.config);
     const baseUrl = normalizeVendorBaseUrl(data.baseUrl);
     const allowedOrigins = normalizeVendorAllowedOrigins(
@@ -141,6 +155,7 @@ export class CrudVendorService {
       startGoal?: string;
     },
   ) {
+    validateVendorFields(data);
     const safeConfig = assertNonSecretVendorConfig(data.config);
     const current = await this.prisma.vendor.findUnique({
       where: { id },
@@ -165,22 +180,21 @@ export class CrudVendorService {
       baseUrl,
       data.allowedOrigins ?? safeConfig?.allowedOrigins ?? priorOrigins,
     );
-    const vendorFields = { ...data };
-    delete vendorFields.config;
-    delete vendorFields.allowedOrigins;
-    const updateData: Prisma.VendorUpdateInput = {
-      ...vendorFields,
+    const updateData = {
+      name: data.name,
+      type: data.type,
+      username: data.username,
+      password: data.password,
+      apiKey: data.apiKey,
+      startGoal: data.startGoal,
+      isActive: data.isActive,
       baseUrl,
-      config: {
-        ...currentConfig,
-        ...(safeConfig || {}),
-        allowedOrigins,
-      },
+      config: { ...currentConfig, ...(safeConfig || {}), allowedOrigins } as Prisma.InputJsonObject,
     };
     // Safety: never write masked placeholder values to the DB
-    if (updateData.username === '***') delete updateData.username;
-    if (updateData.password === '***') delete updateData.password;
-    if (updateData.apiKey === '***') delete updateData.apiKey;
+    if (updateData.username === '***') updateData.username = undefined;
+    if (updateData.password === '***') updateData.password = undefined;
+    if (updateData.apiKey === '***') updateData.apiKey = undefined;
     for (const field of ['username', 'password', 'apiKey'] as const) {
       if (typeof updateData[field] === 'string' && updateData[field] !== '') {
         updateData[field] = encryptVendorSecretAtRest(updateData[field]);
