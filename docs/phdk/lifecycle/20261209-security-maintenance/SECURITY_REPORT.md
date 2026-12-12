@@ -1,3 +1,20 @@
+# Security review | 2026-12-12 | 5.10.2 and runtime 0.0.2
+
+Verified main 32f6f49293285aaf2f3b938dcf7c2619a548c705. PHDK 5.1.0 CURRENT. STACK_REVIEW_COVERAGE PARTIAL. STACK_SECURITY_STATUS GAPS_FOUND. RUNTIME SECURITY VALIDATION NOT RUN.
+
+The six-category baseline in [session 04](SESSION_04_REVIEW.md) supersedes session 03 below. The npm and PyPI observations are dated December 10. Only package versions changed in the later manifest and lock updates. No new dependency clearance is inferred. Node 26.15.0 and the pinned images remain the declared targets. Native interoperability, deployed data engines and effective TLS remain unverified.
+
+| Finding | Source treatment | Residual action |
+|---|---|---|
+| Vendor writes and legacy input interpretation | 309e04a6 restricts editable fields and separates literal input from stored decoding | Confirm tenant denial and recovery separately. See [tenant assessment](TENANT_RISK_ASSESSMENT.md). |
+| Legacy CBC and unclassified stored strings | f0ed7738 supplies a manual bounded count with no migration or automatic execution | [Recovery criteria](LEGACY_READ_ASSESSMENT.md). Await scoped counts and key custodian evidence. |
+| Genesys HTTP, redirects and stale authorization | ff74859d requires direct HTTPS and invalidates prior sessions | Custom destinations must use final HTTPS URLs. Confirm regional group support before stricter negotiation. |
+| Hybrid public upstream and Google generation | d8d582df and PR308 require the hybrid group with peer verification | No runtime proof. Keep private WS independent. Coordinate a private listener and trust chain before changing that hop. |
+
+The [single inventory](../../../security/cryptography-inventory.v1.json) covers 29 entries. Two hybrid implementations, zero verified, 22 unverified and five outside asymmetric migration. Unknown support remains open. Do not infer broad protection from nginx or Node. No installer signing, key custody, provider or database actions were performed.
+
+---
+
 # Current assessment — session 03, PHDK 5.1.0
 
 See [SESSION_03_REVIEW.md](SESSION_03_REVIEW.md) for Node26 and Google PQC implementation. Earlier findings below are historical; subsequent PR305 resolved the high packaging/RBAC findings. Current coverage remains PARTIAL/GAPS_FOUND, not completed.

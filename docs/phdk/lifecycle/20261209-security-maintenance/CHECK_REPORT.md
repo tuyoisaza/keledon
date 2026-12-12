@@ -1,3 +1,18 @@
+# Integrated Check | 2026-12-12
+
+[Security review](SECURITY_REPORT.md) and [tenant assessment](TENANT_RISK_ASSESSMENT.md) cover API and Cloud 5.10.2 and runtime 0.0.2. SEC-01, SEC-03, SEC-04 and SEC-05 are published. SEC-02 remains partial. Direct main publication was verified independently. The completion validator requires an actual PR URL and cannot attest a direct push. No historical PR substitutes for this revision.
+
+## SEO
+The HTTPS upstream configuration retains public route selection, robots directives and SPA routing. No public content or indexing changes were introduced by the credential or runtime fixes.
+
+## AEO/GEO
+Public descriptions and structured content were unchanged. No crawler, ranking or served-header claims.
+
+## Verification
+Source syntax, version metadata and inventory consistency only. No local application tests, lint, build, Docker, UAT or manual deployment. Runtime acceptance remains deferred by owner instruction.
+
+---
+
 # Integrated scoped Check — 5.9.4
 
 Design: NOT_APPLICABLE, no UI redesign or new product journey. Scope: two compatible security maintenance milestones only. Six-category/security and crypto findings are retained in SECURITY_REPORT.md, not waived. Source regression tests written; execution NOT RUN by owner policy. Static source/JSON/diff review permitted. No runtime assertion is claimed.

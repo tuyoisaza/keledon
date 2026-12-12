@@ -1,0 +1,7 @@
+# Tenant risk assessment | 2026-12-12
+
+High sensitivity. Vendor account credentials can grant access to customer systems. A team reassignment, unmasked read or stale session could cross a tenant boundary. This is an impact rating. No production exposure has been established.
+
+API and Cloud attach CrudAccessGuard in src/crud/crud.controller.ts. The API guard resolves existing vendor ownership through findScopedRecord and checks the team before allowing scoped access. Both crud-vendor.service.ts implementations now construct explicit update objects, excluding teamId and relations. Credentials reject nested operations and new values are encrypted literally. Browser caches and offline clients require separate reconciliation. Runtime Genesys clears prior credentials on reconfiguration and rejects redirects. These controls require independent production denial evidence for functional acceptance.
+
+Keep the existing tenant checks and encrypted storage. Before changing shared key custody, compare tenant-specific key wrapping with dedicated storage against retention and contractual requirements. Dedicated databases alone do not protect secrets from an authorized application reader. New infrastructure, key rotation and costs require separate scope. The owner and custodian must confirm recovery before retiring readers. See LEGACY_READ_ASSESSMENT.md. No live records inspected or risk accepted.
