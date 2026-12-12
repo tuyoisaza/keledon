@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "mode": "auto_force",
-  "status": "PARTIALLY_DELIVERED",
+  "status": "ACTIVE",
   "mandate": {
     "source": "Owner affirmative current conversation 2026-12-09",
     "quote": "Sí, ejecuta PHDK auto force en KELEDON",
@@ -27,15 +27,13 @@
     "Current owner: only push/merge main; Railway autodeploy, no manual provider recovery"
   ],
   "session": {
-    "id": "03",
-    "started_at": "2026-12-10T07:16:10.955610+00:00",
+    "id": "04",
+    "started_at": "2026-12-10T07:28:08.832770+00:00",
     "budget_minutes": 240,
-    "closeout_minutes": 20,
-    "closed": true,
-    "ended_at": "2026-12-10T07:25:15.916042+00:00"
+    "closeout_minutes": 20
   },
   "delivery_watch": {
-    "window_started_at": "2026-12-10T07:23:15.873655+00:00",
+    "window_started_at": "2026-12-10T07:28:08.832770+00:00",
     "active_minutes_before_session": 0,
     "active_milestones": [
       "MS-SEC-02"
@@ -43,7 +41,7 @@
     "product_files_pending": 0,
     "standards_files_pending": 0,
     "nonprogress_cycles": 0,
-    "last_verified_main": "37440eb75e18f136fbd3d3c4d69ca397f2a5bc08",
+    "last_verified_main": "1d0eb62d04aed9e884b51f5f6afc87f37719a9fa",
     "last_merged_pr": "https://github.com/tuyoisaza/keledon/pull/308",
     "allowance_source": "UNKNOWN: no host allowance telemetry"
   },
@@ -52,8 +50,8 @@
     "capture": "REUSED bounded scope",
     "design": "NOT_APPLICABLE no visual change",
     "uat": "DEFERRED — OWNER OPT-IN",
-    "security": "1 PQC_IMPLEMENTED;0 PQC_VERIFIED;22 UNVERIFIED;5 N/A. Five moderate advisory candidates and provenance gaps remain.",
-    "delivery": "PR308 merged:5.10.0 Node26 and Google hybrid TLS; SEC-02 still incomplete"
+    "security": "5.10.1 source d8d582df5292d8e7301e8980190a4daa2baae53d | 2 implemented, 22 unverified, 5 N/A. Legacy retirement requires data and key coordination.",
+    "delivery": "5.10.1 source reviewed, awaiting main readback"
   },
   "milestones": [
     {
@@ -74,7 +72,8 @@
       "status": "ACTIVE",
       "evidence": [
         "PR303 / ceb577338c5058c28d6ba7cfd54fce5f20880184",
-        "https://github.com/tuyoisaza/keledon/pull/308 / 37440eb75e18f136fbd3d3c4d69ca397f2a5bc08; Google hybrid TLS implemented; full security assessment remains unfinished"
+        "https://github.com/tuyoisaza/keledon/pull/308 / 37440eb75e18f136fbd3d3c4d69ca397f2a5bc08; Google hybrid TLS implemented; full security assessment remains unfinished",
+        "d8d582df5292d8e7301e8980190a4daa2baae53d"
       ],
       "commitment_ids": [
         "SEC-02"
@@ -106,11 +105,24 @@
         "current-conversation/request_user_input_async/call_cfad224a817745b584e713b420c17fa2/0",
         "https://github.com/tuyoisaza/keledon/pull/308 / 37440eb75e18f136fbd3d3c4d69ca397f2a5bc08"
       ]
+    },
+    {
+      "id": "MS-SEC-05",
+      "scope": "Approved scoped glob/minimatch upgrades and temp cleanup adapter within SEC-02 delivery",
+      "status": "ACTIVE",
+      "commitment_ids": [
+        "SEC-05"
+      ],
+      "delivery_status": "NOT_PUBLISHED",
+      "evidence": [
+        "docs/decisions/sec02-dependencies.v1.md",
+        "d8d582df5292d8e7301e8980190a4daa2baae53d"
+      ]
     }
   ],
   "next_action": {
-    "kind": "HANDOFF",
-    "action": "Source 5.10.0 published; owner selects main-only delivery. Retain SEC-02 dependency/provenance/other-peer assessments for continuation; do not infer runtime/PQC verification from autodeploy."
+    "kind": "WORK",
+    "action": "Publish 5.10.1 and verify main. Preserve external evidence limitations and separate key migration."
   },
   "sessions_history": [
     {
@@ -126,17 +138,25 @@
       "budget_minutes": 240,
       "closeout_minutes": 20,
       "ended_at": "2026-12-10T06:29:12.615401+00:00"
+    },
+    {
+      "id": "03",
+      "started_at": "2026-12-10T07:16:10.955610+00:00",
+      "budget_minutes": 240,
+      "closeout_minutes": 20,
+      "closed": true,
+      "ended_at": "2026-12-10T07:25:15.916042+00:00"
     }
   ],
   "whole_product_security_status": "INCOMPLETE_NOT_CERTIFIED",
-  "goal_status": "PARTIALLY_DELIVERED",
+  "goal_status": "ACTIVE",
   "run_id": "20261209-security-maintenance",
   "repository": "tuyoisaza/KELEDON",
   "target_branch": "main",
   "authorization": {
     "status": "active",
-    "source_ref": "current-conversation/2026-12-10/post-upgrade-5.1-affirmative",
-    "instruction": "si: resume cumulative security Auto Force including Node 26 decision and applicable PQC"
+    "source_ref": "current-conversation/SEC-02-resume-after-PR310",
+    "instruction": "phdk auto force, continúa SEC-02 y termina los pendientes de seguridad en KELEDON. Solo push a main, Railway es autodeploy, sin UAT ni pruebas locales."
   },
   "scope_ledger": {
     "initial_commitments": [
@@ -167,6 +187,18 @@
           "quote": "Sí, migrar a Node 26.15.0 (recomendado)",
           "recorded_at": "2026-12-10T07:17:50.565590+00:00"
         }
+      },
+      {
+        "id": "OWNER-SEC02-DEPS-01",
+        "kind": "ADD",
+        "commitment_ids": [
+          "SEC-05"
+        ],
+        "owner_decision": {
+          "source_ref": "current-conversation/request_user_input_async/call_7923899a3d71400c9466cdff4e5e19c5/0",
+          "quote": "Sí, aplicar estas correcciones (recomendado)",
+          "recorded_at": "2026-12-10T07:38:24.172866+00:00"
+        }
       }
     ]
   },
@@ -181,7 +213,8 @@
       "status": "PENDING",
       "evidence": [
         "PR303 / ceb577338c5058c28d6ba7cfd54fce5f20880184",
-        "docs/plans/security-maintenance.v1.md: original assessment and crypto obligations remain open"
+        "docs/plans/security-maintenance.v1.md: original assessment and crypto obligations remain open",
+        "d8d582df5292d8e7301e8980190a4daa2baae53d"
       ]
     },
     "SEC-03": {
@@ -196,6 +229,14 @@
         "docs/decisions/node26-assessment.v1.md",
         "current-conversation/request_user_input_async/call_cfad224a817745b584e713b420c17fa2/0",
         "https://github.com/tuyoisaza/keledon/pull/308 / 37440eb75e18f136fbd3d3c4d69ca397f2a5bc08"
+      ]
+    },
+    "SEC-05": {
+      "status": "PENDING",
+      "evidence": [
+        "docs/decisions/sec02-dependencies.v1.md",
+        "current-conversation/request_user_input_async/call_7923899a3d71400c9466cdff4e5e19c5/0",
+        "d8d582df5292d8e7301e8980190a4daa2baae53d"
       ]
     }
   },
@@ -230,5 +271,11 @@
     "owner_source_ref": "current-conversation/request_user_input_async/call_aacbd6bcaf104bc0b055572f3826afc8/0",
     "owner_quote": "olo push to main, railway es autodeploy"
   },
-  "session_handoff": "docs/phdk/lifecycle/20261209-security-maintenance/sessions/03/HANDOFF.md"
+  "session_handoff": "docs/phdk/lifecycle/20261209-security-maintenance/sessions/03/HANDOFF.md",
+  "dependency_major_decision": {
+    "status": "APPROVED",
+    "source_ref": "current-conversation/request_user_input_async/call_7923899a3d71400c9466cdff4e5e19c5/0",
+    "quote": "Sí, aplicar estas correcciones (recomendado)",
+    "recorded_at": "2026-12-10T07:38:24.172866+00:00"
+  }
 }

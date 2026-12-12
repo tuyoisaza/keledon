@@ -1,0 +1,21 @@
+{
+  "reviewed_at": "2026-12-10",
+  "source": "https://registry.npmjs.org/-/npm/v1/security/advisories/bulk",
+  "scope": "Current tracked locks only; excludes immutable historical docs snapshots. Public package/version metadata; no application execution. Empty result is not security certification.",
+  "locks": [
+    "agent/package-lock.json",
+    "autobrowse-service/package-lock.json",
+    "autobrowse/package-lock.json",
+    "browser/package-lock.json",
+    "cloud/package-lock.json",
+    "installer/package-lock.json",
+    "landing/package-lock.json",
+    "package-lock.json",
+    "rbac-backend/package-lock.json",
+    "runtime/package-lock.json",
+    "services/api/package-lock.json",
+    "services/web/package-lock.json"
+  ],
+  "package_names": 1239,
+  "advisories": {}
+}

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project": "KELEDON",
-  "repository_sha": "f6d396fe057a6bf89926699a4ab6b1c92a683873",
-  "reviewed_at": "2026-12-10",
+  "repository_sha": "d8d582df5292d8e7301e8980190a4daa2baae53d",
+  "reviewed_at": "2026-12-12",
   "boundaries": [
     {
       "id": "browser-edge",
@@ -15,7 +15,9 @@
       "owner": "KELEDON owner; provider-controlled peer where identified",
       "support": "UNKNOWN",
       "support_evidence": [
-        "browser/src/cloud-trust.ts"
+        "browser/src/cloud-trust.ts",
+        "https://docs.railway.com/networking/public-networking/specs-and-limits",
+        "browser/package.json"
       ],
       "current_algorithm": null,
       "target_algorithm": "X25519MLKEM768",
@@ -24,7 +26,7 @@
       "verification": null,
       "exception": null,
       "not_applicable_reason": null,
-      "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change."
+      "next_action": "Confirm negotiated group by client and actual terminating domain. Browser policy and custom-domain intermediaries vary. Preserve native trust checks."
     },
     {
       "id": "edge-web",
@@ -37,7 +39,9 @@
       "owner": "KELEDON owner; provider-controlled peer where identified",
       "support": "UNKNOWN",
       "support_evidence": [
-        "https://docs.railway.com/networking/edge-networking"
+        "https://docs.railway.com/networking/edge-networking",
+        "https://docs.railway.com/networking/private-networking/how-it-works",
+        "https://docs.railway.com/networking/public-networking/specs-and-limits"
       ],
       "current_algorithm": null,
       "target_algorithm": "X25519MLKEM768",
@@ -46,7 +50,7 @@
       "verification": null,
       "exception": null,
       "not_applicable_reason": null,
-      "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change."
+      "next_action": "Obtain origin transport attestation separately from public TLS. Private certificate provisioning requires a coordinated provider change."
     },
     {
       "id": "edge-api",
@@ -59,7 +63,9 @@
       "owner": "KELEDON owner; provider-controlled peer where identified",
       "support": "UNKNOWN",
       "support_evidence": [
-        "services/api/railway.toml"
+        "services/api/railway.toml",
+        "https://docs.railway.com/networking/private-networking/how-it-works",
+        "https://docs.railway.com/networking/public-networking/specs-and-limits"
       ],
       "current_algorithm": null,
       "target_algorithm": "X25519MLKEM768",
@@ -68,29 +74,36 @@
       "verification": null,
       "exception": null,
       "not_applicable_reason": null,
-      "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change."
+      "next_action": "Obtain origin transport attestation separately from public TLS. Private certificate provisioning requires a coordinated provider change."
     },
     {
       "id": "web-api",
-      "scope": "nginx upstream to API, independent TLS policy and peer",
+      "scope": "nginx /api/, /tts/ and /socket.io/ HTTPS to keledon-api-production.up.railway.app",
       "purpose": "tls_key_establishment",
       "environment": "production target; source assessment only",
       "deployed_revision": null,
       "data_class": "tenant credentials, business data or software integrity",
       "confidentiality_years": null,
       "owner": "KELEDON owner; provider-controlled peer where identified",
-      "support": "UNKNOWN",
+      "support": "SUPPORTED",
       "support_evidence": [
-        "services/web/nginx.conf"
+        "services/web/nginx.conf",
+        "https://docs.railway.com/networking/public-networking/specs-and-limits",
+        "https://docs.openssl.org/3.5/man3/SSL_CONF_cmd/",
+        "https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_ssl_conf_command",
+        "services/web/Dockerfile"
       ],
-      "current_algorithm": null,
+      "current_algorithm": "X25519MLKEM768",
       "target_algorithm": "X25519MLKEM768",
-      "status": "UNVERIFIED",
-      "implementation": null,
+      "status": "PQC_IMPLEMENTED",
+      "implementation": {
+        "source": "services/web/nginx.conf and services/web/Dockerfile",
+        "repository_sha": "d8d582df5292d8e7301e8980190a4daa2baae53d"
+      },
       "verification": null,
       "exception": null,
       "not_applicable_reason": null,
-      "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change."
+      "next_action": "Verify group and hostname on deployed HTTPS upstream. Incompatible peers fail closed."
     },
     {
       "id": "api-postgres",
@@ -103,7 +116,9 @@
       "owner": "KELEDON owner; provider-controlled peer where identified",
       "support": "UNKNOWN",
       "support_evidence": [
-        "services/api/prisma/schema.prisma"
+        "services/api/prisma/schema.prisma",
+        "https://www.postgresql.org/docs/18/runtime-config-connection.html",
+        "docs\\phdk\\lifecycle\\20261209-security-maintenance\\PROVIDER_EVIDENCE.json"
       ],
       "current_algorithm": null,
       "target_algorithm": "X25519MLKEM768",
@@ -112,7 +127,7 @@
       "verification": null,
       "exception": null,
       "not_applicable_reason": null,
-      "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change."
+      "next_action": "Confirm Prisma native TLS build, strict CA and host checks, PostgreSQL ssl_groups and deployed patch before changing connection policy. Node TLS settings do not govern Prisma."
     },
     {
       "id": "cloud-postgres",
@@ -125,7 +140,9 @@
       "owner": "KELEDON owner; provider-controlled peer where identified",
       "support": "UNKNOWN",
       "support_evidence": [
-        "cloud/prisma/schema.prisma"
+        "cloud/prisma/schema.prisma",
+        "https://www.postgresql.org/docs/18/runtime-config-connection.html",
+        "docs\\phdk\\lifecycle\\20261209-security-maintenance\\PROVIDER_EVIDENCE.json"
       ],
       "current_algorithm": null,
       "target_algorithm": "X25519MLKEM768",
@@ -134,7 +151,7 @@
       "verification": null,
       "exception": null,
       "not_applicable_reason": null,
-      "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change."
+      "next_action": "Confirm Prisma native TLS build, strict CA and host checks, PostgreSQL ssl_groups and deployed patch before changing connection policy. Node TLS settings do not govern Prisma."
     },
     {
       "id": "api-qdrant",
@@ -147,7 +164,9 @@
       "owner": "KELEDON owner; provider-controlled peer where identified",
       "support": "UNKNOWN",
       "support_evidence": [
-        "services/api/src/vector-store/vector-store.service.ts"
+        "services/api/src/vector-store/vector-store.service.ts",
+        "https://qdrant.tech/documentation/security/",
+        "docs\\phdk\\lifecycle\\20261209-security-maintenance\\PROVIDER_EVIDENCE.json"
       ],
       "current_algorithm": null,
       "target_algorithm": "X25519MLKEM768",
@@ -156,7 +175,7 @@
       "verification": null,
       "exception": null,
       "not_applicable_reason": null,
-      "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change."
+      "next_action": "Establish actual listener, private hostname, CA, image digest and hybrid group. Coordinate private TLS before requiring it for loopback/private HTTP configurations."
     },
     {
       "id": "cloud-qdrant",
@@ -169,7 +188,9 @@
       "owner": "KELEDON owner; provider-controlled peer where identified",
       "support": "UNKNOWN",
       "support_evidence": [
-        "cloud/src/vector-store/vector-store.service.ts"
+        "cloud/src/vector-store/vector-store.service.ts",
+        "https://qdrant.tech/documentation/security/",
+        "docs\\phdk\\lifecycle\\20261209-security-maintenance\\PROVIDER_EVIDENCE.json"
       ],
       "current_algorithm": null,
       "target_algorithm": "X25519MLKEM768",
@@ -178,7 +199,7 @@
       "verification": null,
       "exception": null,
       "not_applicable_reason": null,
-      "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change."
+      "next_action": "Establish actual listener, private hostname, CA, image digest and hybrid group. Coordinate private TLS before requiring it for loopback/private HTTP configurations."
     },
     {
       "id": "api-openai",
@@ -191,7 +212,8 @@
       "owner": "KELEDON owner; provider-controlled peer where identified",
       "support": "UNKNOWN",
       "support_evidence": [
-        "services/api/src/openai/openai.service.ts"
+        "services/api/src/openai/openai.service.ts",
+        "https://developers.openai.com/api/docs/guides/your-data"
       ],
       "current_algorithm": null,
       "target_algorithm": "X25519MLKEM768",
@@ -200,7 +222,7 @@
       "verification": null,
       "exception": null,
       "not_applicable_reason": null,
-      "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change."
+      "next_action": "Obtain endpoint-specific group support for configured API regions. Data controls and mTLS do not establish hybrid exchange."
     },
     {
       "id": "api-anthropic",
@@ -213,7 +235,9 @@
       "owner": "KELEDON owner; provider-controlled peer where identified",
       "support": "UNKNOWN",
       "support_evidence": [
-        "services/api/src/llm/llm.service.ts"
+        "services/api/src/llm/llm.service.ts",
+        "https://docs.apitracker.io/post-quantum/anthropic",
+        "https://github.com/anthropics/claude-code/issues/106329"
       ],
       "current_algorithm": null,
       "target_algorithm": "X25519MLKEM768",
@@ -222,7 +246,7 @@
       "verification": null,
       "exception": null,
       "not_applicable_reason": null,
-      "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change."
+      "next_action": "Resolve inconsistent third-party handshake results across edges before requiring a single group in the SDK."
     },
     {
       "id": "api-google-ai",
@@ -245,7 +269,7 @@
       "status": "PQC_IMPLEMENTED",
       "implementation": {
         "source": "services/api/src/security/google-pqc-transport.ts; cloud/src/security/google-pqc-transport.ts; wired from both llm.service.ts",
-        "repository_sha": "f6d396fe057a6bf89926699a4ab6b1c92a683873"
+        "repository_sha": "d8d582df5292d8e7301e8980190a4daa2baae53d"
       },
       "verification": null,
       "exception": null,
@@ -263,7 +287,9 @@
       "owner": "KELEDON owner; provider-controlled peer where identified",
       "support": "UNKNOWN",
       "support_evidence": [
-        "services/api/src/llm/llm.service.ts"
+        "services/api/src/llm/llm.service.ts",
+        "https://docs.railway.com/networking/private-networking/how-it-works",
+        "services/api/src/config/runtime-tier.ts"
       ],
       "current_algorithm": null,
       "target_algorithm": "X25519MLKEM768",
@@ -272,7 +298,7 @@
       "verification": null,
       "exception": null,
       "not_applicable_reason": null,
-      "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change."
+      "next_action": "Distinguish loopback from private service endpoints and obtain listener TLS, certificate and supported group evidence before transport migration."
     },
     {
       "id": "api-deepgram",
@@ -285,7 +311,8 @@
       "owner": "KELEDON owner; provider-controlled peer where identified",
       "support": "UNKNOWN",
       "support_evidence": [
-        "services/api/src/voice/providers/configured-stt.ts"
+        "services/api/src/voice/providers/configured-stt.ts",
+        "https://developers.deepgram.com/trust-security/your-data"
       ],
       "current_algorithm": null,
       "target_algorithm": "X25519MLKEM768",
@@ -294,7 +321,7 @@
       "verification": null,
       "exception": null,
       "not_applicable_reason": null,
-      "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change."
+      "next_action": "Confirm streaming peer group support separately from TLS version."
     },
     {
       "id": "runtime-elevenlabs",
@@ -307,7 +334,8 @@
       "owner": "KELEDON owner; provider-controlled peer where identified",
       "support": "UNKNOWN",
       "support_evidence": [
-        "runtime/src/media/tts-service.ts"
+        "runtime/src/media/tts-service.ts",
+        "https://elevenlabs.io/docs/overview/administration/data-residency"
       ],
       "current_algorithm": null,
       "target_algorithm": "X25519MLKEM768",
@@ -316,7 +344,7 @@
       "verification": null,
       "exception": null,
       "not_applicable_reason": null,
-      "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change."
+      "next_action": "Confirm the selected TTS region and HTTPS groups. Residency controls do not identify them."
     },
     {
       "id": "api-speech",
@@ -329,7 +357,8 @@
       "owner": "KELEDON owner; provider-controlled peer where identified",
       "support": "UNKNOWN",
       "support_evidence": [
-        "services/api/src/config/runtime-tier.ts"
+        "services/api/src/config/runtime-tier.ts",
+        "https://docs.railway.com/networking/private-networking/how-it-works"
       ],
       "current_algorithm": null,
       "target_algorithm": "X25519MLKEM768",
@@ -338,7 +367,7 @@
       "verification": null,
       "exception": null,
       "not_applicable_reason": null,
-      "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change."
+      "next_action": "Distinguish loopback from private service endpoints and obtain listener TLS, certificate and supported group evidence before transport migration."
     },
     {
       "id": "runtime-genesys",
@@ -351,7 +380,8 @@
       "owner": "KELEDON owner; provider-controlled peer where identified",
       "support": "UNKNOWN",
       "support_evidence": [
-        "runtime/src/media/adapters/genesys-adapter.ts"
+        "runtime/src/media/adapters/genesys-adapter.ts",
+        "https://help.mypurecloud.com/wp-content/uploads/2025/02/pci-dss-requirements-v4.0.1.pdf"
       ],
       "current_algorithm": null,
       "target_algorithm": "X25519MLKEM768",
@@ -360,7 +390,7 @@
       "verification": null,
       "exception": null,
       "not_applicable_reason": null,
-      "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change."
+      "next_action": "Confirm regional or custom endpoint group support. TLS version alone is insufficient."
     },
     {
       "id": "browser-tenant-sites",
@@ -373,7 +403,8 @@
       "owner": "KELEDON owner; provider-controlled peer where identified",
       "support": "UNKNOWN",
       "support_evidence": [
-        "browser/src/tab-manager.ts"
+        "browser/src/tab-manager.ts",
+        "browser/package.json"
       ],
       "current_algorithm": null,
       "target_algorithm": "X25519MLKEM768",
@@ -382,7 +413,7 @@
       "verification": null,
       "exception": null,
       "not_applicable_reason": null,
-      "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change."
+      "next_action": "Retain Chromium native negotiation. Tenant-selected destination capability must be evaluated per origin."
     },
     {
       "id": "media-webrtc",
@@ -395,7 +426,8 @@
       "owner": "KELEDON owner; provider-controlled peer where identified",
       "support": "UNKNOWN",
       "support_evidence": [
-        "runtime/package.json"
+        "runtime/package.json",
+        "https://www.rfc-editor.org/rfc/rfc8827.html"
       ],
       "current_algorithm": null,
       "target_algorithm": "X25519MLKEM768",
@@ -404,7 +436,7 @@
       "verification": null,
       "exception": null,
       "not_applicable_reason": null,
-      "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change."
+      "next_action": "Require evidence from both DTLS-SRTP peers before changing the media protocol. HTTPS groups do not transfer."
     },
     {
       "id": "oauth-provider",
@@ -417,7 +449,8 @@
       "owner": "KELEDON owner; provider-controlled peer where identified",
       "support": "UNKNOWN",
       "support_evidence": [
-        "services/api/src/auth-local/oauth-state.ts"
+        "services/api/src/auth-local/oauth-state.ts",
+        "services/api/src/auth-local/auth-local.service.ts"
       ],
       "current_algorithm": null,
       "target_algorithm": "X25519MLKEM768",
@@ -426,7 +459,7 @@
       "verification": null,
       "exception": null,
       "not_applicable_reason": null,
-      "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change."
+      "next_action": "Check browser authorization and server token endpoints independently of OAuth state MACs and Google generation."
     },
     {
       "id": "artifact-download",
@@ -439,7 +472,8 @@
       "owner": "KELEDON owner; provider-controlled peer where identified",
       "support": "UNKNOWN",
       "support_evidence": [
-        "services/api/Dockerfile"
+        "services/api/Dockerfile",
+        "docs\\phdk\\lifecycle\\20261209-security-maintenance\\SESSION_04_PROVENANCE.json"
       ],
       "current_algorithm": null,
       "target_algorithm": "X25519MLKEM768",
@@ -448,7 +482,7 @@
       "verification": null,
       "exception": null,
       "not_applicable_reason": null,
-      "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change."
+      "next_action": "Refresh publisher hashes on upgrades. Obtain independent signature and downloader negotiation evidence."
     },
     {
       "id": "certificate-signatures",
@@ -461,7 +495,8 @@
       "owner": "KELEDON owner; provider-controlled peer where identified",
       "support": "UNKNOWN",
       "support_evidence": [
-        "browser/src/cloud-trust.ts"
+        "browser/src/cloud-trust.ts",
+        "https://docs.railway.com/networking/public-networking/specs-and-limits"
       ],
       "current_algorithm": null,
       "target_algorithm": "ML-DSA-65",
@@ -470,7 +505,7 @@
       "verification": null,
       "exception": null,
       "not_applicable_reason": null,
-      "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change."
+      "next_action": "Railway documents classical ECDSA. Await interoperable CA and verifier profile before changing authentication."
     },
     {
       "id": "installer-signatures",
@@ -483,7 +518,9 @@
       "owner": "KELEDON owner; provider-controlled peer where identified",
       "support": "UNKNOWN",
       "support_evidence": [
-        "installer/package.json"
+        "installer/package.json",
+        "browser/forge.config.js",
+        "https://www.electronforge.io/guides/code-signing/code-signing-windows"
       ],
       "current_algorithm": null,
       "target_algorithm": "ML-DSA-65",
@@ -492,7 +529,7 @@
       "verification": null,
       "exception": null,
       "not_applicable_reason": null,
-      "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change."
+      "next_action": "Forge has no configured signer here. Require approved signing custody and OS verifier support before binary distribution."
     },
     {
       "id": "backup-key-wrap",
@@ -505,7 +542,8 @@
       "owner": "KELEDON owner; provider-controlled peer where identified",
       "support": "UNKNOWN",
       "support_evidence": [
-        "docs/phdk/lifecycle/20261209-security-maintenance/PROVIDER_EVIDENCE.json"
+        "docs/phdk/lifecycle/20261209-security-maintenance/PROVIDER_EVIDENCE.json",
+        "https://docs.railway.com/enterprise/security"
       ],
       "current_algorithm": null,
       "target_algorithm": "ML-KEM-768",
@@ -514,7 +552,7 @@
       "verification": null,
       "exception": null,
       "not_applicable_reason": null,
-      "next_action": "Retain ordinary controls; obtain versioned peer capability and authorized per-hop negotiation evidence before any PQC claim or provider change."
+      "next_action": "Obtain actual wrapping algorithm, retention and recovery evidence. AES storage does not identify wrapping."
     },
     {
       "id": "vendor-storage",
@@ -527,7 +565,9 @@
       "owner": "KELEDON owner; provider-controlled peer where identified",
       "support": "UNKNOWN",
       "support_evidence": [
-        "services/api/src/security/vendor-secret-crypto.ts"
+        "services/api/src/security/vendor-secret-crypto.ts",
+        "browser/src/vendor-secret-crypto.ts",
+        "cloud/src/security/vendor-secret-crypto.ts"
       ],
       "current_algorithm": "AES-256-GCM",
       "target_algorithm": "AES-256-GCM",
@@ -536,7 +576,7 @@
       "verification": null,
       "exception": null,
       "not_applicable_reason": "Symmetric encryption is outside asymmetric PQC migration; this does not certify confidentiality, key custody or tenant binding.",
-      "next_action": "Retain ordinary controls; assess key custody/rotation separately, no key or data mutation authorized."
+      "next_action": "Before retiring legacy CBC and plaintext reads, inventory formats by count, preserve recovery keys, migrate with authenticated writes and reconcile readers. No data writes authorized."
     },
     {
       "id": "managed-storage",
@@ -571,7 +611,8 @@
       "owner": "KELEDON owner; provider-controlled peer where identified",
       "support": "UNKNOWN",
       "support_evidence": [
-        "browser/src/vendor-secret-crypto.ts"
+        "browser/src/vendor-secret-crypto.ts",
+        "cloud/src/security/vendor-secret-crypto.ts"
       ],
       "current_algorithm": "AES-256-GCM",
       "target_algorithm": "AES-256-GCM",
@@ -580,7 +621,7 @@
       "verification": null,
       "exception": null,
       "not_applicable_reason": "Symmetric encryption is outside asymmetric PQC migration; this does not certify confidentiality, key custody or tenant binding.",
-      "next_action": "Retain ordinary controls; assess key custody/rotation separately, no key or data mutation authorized."
+      "next_action": "Before retiring legacy CBC and plaintext reads, inventory formats by count, preserve recovery keys, migrate with authenticated writes and reconcile readers. No data writes authorized."
     },
     {
       "id": "passwords",
@@ -625,6 +666,29 @@
       "exception": null,
       "not_applicable_reason": "No asymmetric signature primitive at this boundary: HMAC-SHA256 shared-secret authentication. Assess truncation, key isolation and replay controls independently.",
       "next_action": "Retain ordinary controls; assess key custody/rotation separately, no key or data mutation authorized."
+    },
+    {
+      "id": "web-api-private",
+      "scope": "Private /ws/ from nginx to API over HTTP inside the Railway mesh",
+      "purpose": "tls_key_establishment",
+      "environment": "production target; source assessment only",
+      "deployed_revision": null,
+      "data_class": "tenant credentials, business data or software integrity",
+      "confidentiality_years": null,
+      "owner": "KELEDON owner; provider-controlled peer where identified",
+      "support": "UNKNOWN",
+      "support_evidence": [
+        "services/web/nginx.conf",
+        "https://docs.railway.com/networking/private-networking/how-it-works"
+      ],
+      "current_algorithm": "WireGuard Curve25519 (provider design)",
+      "target_algorithm": "X25519MLKEM768",
+      "status": "UNVERIFIED",
+      "implementation": null,
+      "verification": null,
+      "exception": null,
+      "not_applicable_reason": null,
+      "next_action": "Private HTTP has no application TLS. A private TLS listener, trusted certificate and client configuration are needed before cutover. Do not expose private WS publicly."
     }
   ]
 }
