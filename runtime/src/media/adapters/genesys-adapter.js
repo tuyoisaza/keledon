@@ -11,6 +11,24 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.genesysAdapter = exports.GenesysAdapter = void 0;
 const events_1 = require("events");
+function genesysEndpoint(session) {
+  if (!session) throw new Error('Genesys configuration required');
+  const region = session.region || 'us-east-1';
+  if (!session.endpoint && !/^[a-z0-9-]+$/i.test(region)) {
+    throw new Error('Invalid Genesys region');
+  }
+  let url;
+  try {
+    url = new URL(session.endpoint || `https://api.${region}.genesys.cloud`);
+  } catch {
+    throw new Error('Invalid Genesys endpoint');
+  }
+  if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash) {
+    throw new Error('Genesys requires HTTPS without credentials, query or fragment');
+  }
+  return url.href.replace(/\/+$/, '');
+}
+
 class GenesysAdapter extends events_1.EventEmitter {
     constructor(config) {
         super();
@@ -27,8 +45,12 @@ class GenesysAdapter extends events_1.EventEmitter {
      * Initialize with configuration
      */
     async initialize(config) {
-        this.config = config;
-        console.log('[Genesys] Initialized for region:', config.region || 'us-east-1');
+        this.stopMonitoring();
+        this.isConnected = false;
+        this.currentCall = null;
+        this.authToken = null;
+        this.config = { ...config };
+        console.log('[Genesys] Initialized');
     }
     /**
      * Authenticate with Genesys Cloud
@@ -37,10 +59,11 @@ class GenesysAdapter extends events_1.EventEmitter {
         if (!this.config?.apiKey || !this.config?.organizationId) {
             throw new Error('Genesys API key and organization ID required');
         }
-        const region = this.config.region || 'us-east-1';
-        const endpoint = this.config.endpoint || `https://api.${region}.genesys.cloud`;
+        const session = this.config;
+        const endpoint = genesysEndpoint(session);
         try {
             const response = await fetch(`${endpoint}/api/v2/authentication`, {
+                redirect: 'error',
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -53,6 +76,9 @@ class GenesysAdapter extends events_1.EventEmitter {
                 throw new Error(`Genesys auth failed: ${response.status}`);
             }
             const data = await response.json();
+            if (session !== this.config || typeof data.accessToken !== 'string' || !data.accessToken.trim()) {
+              throw new Error('Invalid or stale Genesys authentication');
+            }
             this.authToken = data.accessToken;
             this.isConnected = true;
             this.emit('authenticated');
@@ -70,10 +96,11 @@ class GenesysAdapter extends events_1.EventEmitter {
         if (!this.isConnected) {
             await this.authenticate();
         }
-        const region = this.config?.region || 'us-east-1';
-        const endpoint = this.config?.endpoint || `https://api.${region}.genesys.cloud`;
+        const session = this.config;
+        const endpoint = genesysEndpoint(session);
         try {
             const response = await fetch(`${endpoint}/api/v2/conversations/calls`, {
+                redirect: 'error',
                 headers: {
                     'Authorization': `Bearer ${this.authToken}`,
                     'Content-Type': 'application/json'
@@ -81,6 +108,7 @@ class GenesysAdapter extends events_1.EventEmitter {
             });
             if (response.ok) {
                 const data = await response.json();
+                if (session !== this.config) return null;
                 if (data.conversations && data.conversations.length > 0) {
                     this.currentCall = this.mapGenesysCall(data.conversations[0]);
                     return this.currentCall;
@@ -100,9 +128,10 @@ class GenesysAdapter extends events_1.EventEmitter {
         if (!this.isConnected) {
             throw new Error('Not authenticated');
         }
-        const region = this.config?.region || 'us-east-1';
-        const endpoint = this.config?.endpoint || `https://api.${region}.genesys.cloud`;
+        const session = this.config;
+        const endpoint = genesysEndpoint(session);
         const response = await fetch(`${endpoint}/api/v2/conversations/calls/${callId}/participants/connect`, {
+            redirect: 'error',
             method: 'POST',
             headers: {
                 'Authorization': `Bearer ${this.authToken}`,
@@ -112,6 +141,7 @@ class GenesysAdapter extends events_1.EventEmitter {
                 phoneNumber: ''
             })
         });
+        if (session !== this.config) throw new Error('Genesys configuration changed');
         if (response.ok) {
             this.currentCall = {
                 id: callId,
@@ -120,7 +150,7 @@ class GenesysAdapter extends events_1.EventEmitter {
                 direction: 'inbound'
             };
             this.emit('call:answered', { callId });
-            console.log('[Genesys] Call answered:', callId);
+            console.log('[Genesys] Call answered');
         }
         else {
             throw new Error(`Failed to answer call: ${response.status}`);
@@ -130,64 +160,81 @@ class GenesysAdapter extends events_1.EventEmitter {
      * Hold call
      */
     async holdCall(callId) {
-        const region = this.config?.region || 'us-east-1';
-        const endpoint = this.config?.endpoint || `https://api.${region}.genesys.cloud`;
-        await fetch(`${endpoint}/api/v2/conversations/calls/${callId}/participants/hold`, {
+        const session = this.config;
+        const endpoint = genesysEndpoint(session);
+        if (!this.isConnected || !this.authToken) throw new Error('Not authenticated');
+        const response = await fetch(`${endpoint}/api/v2/conversations/calls/${callId}/participants/hold`, {
+            redirect: 'error',
             method: 'POST',
             headers: {
                 'Authorization': `Bearer ${this.authToken}`,
                 'Content-Type': 'application/json'
             }
         });
+        if (session !== this.config || !response.ok) {
+          throw new Error('Genesys call operation failed');
+        }
         if (this.currentCall) {
             this.currentCall.state = 'held';
         }
         this.emit('call:held', { callId });
-        console.log('[Genesys] Call held:', callId);
+        console.log('[Genesys] Call held');
     }
     /**
      * Resume call from hold
      */
     async resumeCall(callId) {
-        const region = this.config?.region || 'us-east-1';
-        const endpoint = this.config?.endpoint || `https://api.${region}.genesys.cloud`;
-        await fetch(`${endpoint}/api/v2/conversations/calls/${callId}/participants/resume`, {
+        const session = this.config;
+        const endpoint = genesysEndpoint(session);
+        if (!this.isConnected || !this.authToken) throw new Error('Not authenticated');
+        const response = await fetch(`${endpoint}/api/v2/conversations/calls/${callId}/participants/resume`, {
+            redirect: 'error',
             method: 'POST',
             headers: {
                 'Authorization': `Bearer ${this.authToken}`,
                 'Content-Type': 'application/json'
             }
         });
+        if (session !== this.config || !response.ok) {
+          throw new Error('Genesys call operation failed');
+        }
         if (this.currentCall) {
             this.currentCall.state = 'connected';
         }
         this.emit('call:resumed', { callId });
-        console.log('[Genesys] Call resumed:', callId);
+        console.log('[Genesys] Call resumed');
     }
     /**
      * End call
      */
     async endCall(callId) {
-        const region = this.config?.region || 'us-east-1';
-        const endpoint = this.config?.endpoint || `https://api.${region}.genesys.cloud`;
-        await fetch(`${endpoint}/api/v2/conversations/calls/${callId}/participants/disconnect`, {
+        const session = this.config;
+        const endpoint = genesysEndpoint(session);
+        if (!this.isConnected || !this.authToken) throw new Error('Not authenticated');
+        const response = await fetch(`${endpoint}/api/v2/conversations/calls/${callId}/participants/disconnect`, {
+            redirect: 'error',
             method: 'POST',
             headers: {
                 'Authorization': `Bearer ${this.authToken}`,
                 'Content-Type': 'application/json'
             }
         });
+        if (session !== this.config || !response.ok) {
+          throw new Error('Genesys call operation failed');
+        }
         this.currentCall = null;
         this.emit('call:ended', { callId });
-        console.log('[Genesys] Call ended:', callId);
+        console.log('[Genesys] Call ended');
     }
     /**
      * Transfer call
      */
     async transferCall(callId, targetNumber) {
-        const region = this.config?.region || 'us-east-1';
-        const endpoint = this.config?.endpoint || `https://api.${region}.genesys.cloud`;
-        await fetch(`${endpoint}/api/v2/conversations/calls/${callId}/participants/transfer`, {
+        const session = this.config;
+        const endpoint = genesysEndpoint(session);
+        if (!this.isConnected || !this.authToken) throw new Error('Not authenticated');
+        const response = await fetch(`${endpoint}/api/v2/conversations/calls/${callId}/participants/transfer`, {
+            redirect: 'error',
             method: 'POST',
             headers: {
                 'Authorization': `Bearer ${this.authToken}`,
@@ -198,13 +245,17 @@ class GenesysAdapter extends events_1.EventEmitter {
                 userId: ''
             })
         });
+        if (session !== this.config || !response.ok) {
+          throw new Error('Genesys call operation failed');
+        }
         this.emit('call:transferred', { callId, target: targetNumber });
-        console.log('[Genesys] Call transferred to:', targetNumber);
+        console.log('[Genesys] Call transferred');
     }
     /**
      * Start monitoring for new calls (polling)
      */
     startMonitoring(pollIntervalMs = 5000) {
+        this.stopMonitoring();
         this.pollInterval = setInterval(async () => {
             const call = await this.getCurrentCall();
             if (call && call !== this.currentCall) {
@@ -238,6 +289,7 @@ class GenesysAdapter extends events_1.EventEmitter {
      * Disconnect
      */
     disconnect() {
+        if (this.config) this.config = { ...this.config };
         this.stopMonitoring();
         this.authToken = null;
         this.isConnected = false;
@@ -265,4 +317,3 @@ class GenesysAdapter extends events_1.EventEmitter {
 }
 exports.GenesysAdapter = GenesysAdapter;
 exports.genesysAdapter = new GenesysAdapter();
-//# sourceMappingURL=genesys-adapter.js.map
