@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "KELEDON",
-  "repository_sha": "d8d582df5292d8e7301e8980190a4daa2baae53d",
+  "repository_sha": "309e04a6073813a54a44420a285092d10e7626cc",
   "reviewed_at": "2026-12-12",
   "boundaries": [
     {
@@ -98,7 +98,7 @@
       "status": "PQC_IMPLEMENTED",
       "implementation": {
         "source": "services/web/nginx.conf and services/web/Dockerfile",
-        "repository_sha": "d8d582df5292d8e7301e8980190a4daa2baae53d"
+        "repository_sha": "309e04a6073813a54a44420a285092d10e7626cc"
       },
       "verification": null,
       "exception": null,
@@ -269,7 +269,7 @@
       "status": "PQC_IMPLEMENTED",
       "implementation": {
         "source": "services/api/src/security/google-pqc-transport.ts; cloud/src/security/google-pqc-transport.ts; wired from both llm.service.ts",
-        "repository_sha": "d8d582df5292d8e7301e8980190a4daa2baae53d"
+        "repository_sha": "309e04a6073813a54a44420a285092d10e7626cc"
       },
       "verification": null,
       "exception": null,
@@ -567,7 +567,9 @@
       "support_evidence": [
         "services/api/src/security/vendor-secret-crypto.ts",
         "browser/src/vendor-secret-crypto.ts",
-        "cloud/src/security/vendor-secret-crypto.ts"
+        "cloud/src/security/vendor-secret-crypto.ts",
+        "services/api/src/crud/crud-vendor.service.ts",
+        "cloud/src/crud/crud-vendor.service.ts"
       ],
       "current_algorithm": "AES-256-GCM",
       "target_algorithm": "AES-256-GCM",

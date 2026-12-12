@@ -1,3 +1,7 @@
+# SEC-02 | 5.10.2 | 2026-12-12
+
+API and Cloud now allowlist vendor edit fields and reject nested credential operations before Prisma. New strings go directly to GCM. Legacy decoding remains on persisted reads and device pairing. Static syntax and version checks only. No database, key, installer, Railway or UAT actions. Remaining prerequisite is an audited aggregate by stored format for vendors.username, password and apiKey and confirmation of recovery and paired client compatibility. Never retire a reader based on source alone.
+
 # SEC-02 / SEC-05 — 5.10.1
 
 [Source review and residual risks](docs\phdk\lifecycle\20261209-security-maintenance\SESSION_04_REVIEW.md). Main-only delivery. External evidence and legacy key retirement remain separate.

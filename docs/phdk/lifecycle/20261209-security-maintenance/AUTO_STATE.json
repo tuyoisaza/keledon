@@ -50,7 +50,7 @@
     "capture": "REUSED bounded scope",
     "design": "NOT_APPLICABLE no visual change",
     "uat": "DEFERRED — OWNER OPT-IN",
-    "security": "5.10.1 source d8d582df5292d8e7301e8980190a4daa2baae53d | 2 implemented, 22 unverified, 5 N/A. Legacy retirement requires data and key coordination.",
+    "security": "5.10.2 credential write isolation. Four TS sources parsed and five package/lock version pairs checked. Legacy storage and pairing retirement remain open.",
     "delivery": "5.10.1 verified by direct main push 6985bc36b37d55c326f9c4c39e7393a47043bf69. No PR URL. Production unverified."
   },
   "milestones": [
@@ -74,7 +74,8 @@
         "PR303 / ceb577338c5058c28d6ba7cfd54fce5f20880184",
         "https://github.com/tuyoisaza/keledon/pull/308 / 37440eb75e18f136fbd3d3c4d69ca397f2a5bc08; Google hybrid TLS implemented; full security assessment remains unfinished",
         "d8d582df5292d8e7301e8980190a4daa2baae53d",
-        "6985bc36b37d55c326f9c4c39e7393a47043bf69"
+        "6985bc36b37d55c326f9c4c39e7393a47043bf69",
+        "309e04a6073813a54a44420a285092d10e7626cc"
       ],
       "commitment_ids": [
         "SEC-02"
@@ -216,7 +217,8 @@
       "evidence": [
         "PR303 / ceb577338c5058c28d6ba7cfd54fce5f20880184",
         "docs/plans/security-maintenance.v1.md: original assessment and crypto obligations remain open",
-        "d8d582df5292d8e7301e8980190a4daa2baae53d"
+        "d8d582df5292d8e7301e8980190a4daa2baae53d",
+        "309e04a6073813a54a44420a285092d10e7626cc"
       ]
     },
     "SEC-03": {
