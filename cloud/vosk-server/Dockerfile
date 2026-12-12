@@ -1,4 +1,4 @@
-FROM python:3.11-slim
+FROM python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
 
 WORKDIR /app
 
@@ -7,7 +7,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
-RUN pip install --no-cache-dir vosk websockets
+COPY requirements-build.lock requirements-runtime.lock ./
+# Build tooling is locked too: srt is distributed only as source.
+RUN pip install --no-cache-dir --only-binary=:all: --require-hashes -r requirements-build.lock && \
+    pip install --no-cache-dir --no-build-isolation --only-binary=:all: --no-binary=srt --require-hashes -r requirements-runtime.lock
 
 COPY server.py ./
 

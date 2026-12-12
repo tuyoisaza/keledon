@@ -1,5 +1,5 @@
 # Build stage
-FROM node:26.15.0-alpine AS builder
+FROM node:26.15.0-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS builder
 
 WORKDIR /app
 
@@ -22,7 +22,7 @@ COPY public/ ./public/
 RUN npm run build
 
 # Production stage
-FROM nginx:alpine AS runtime
+FROM nginx:alpine@sha256:15306c4d74667b1bc983f3683fd35331b2eceb1325c860df6905b568b3a0ebbb AS runtime
 
 # Copy built application to nginx
 COPY --from=builder /app/dist /usr/share/nginx/html

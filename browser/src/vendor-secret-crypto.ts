@@ -49,8 +49,9 @@ function decryptPairingEnvelope(value: string): string {
 }
 
 function decryptLegacyPairingValue(value: string): string | undefined {
-  const [ivHex, ciphertext] = value.split(":");
+  const [ivHex, ciphertext, extra] = value.split(":");
   if (
+    extra !== undefined ||
     !/^[0-9a-f]{32}$/i.test(ivHex || "") ||
     !/^(?:[0-9a-f]{2})+$/i.test(ciphertext || "")
   ) {
@@ -83,6 +84,10 @@ function decryptLegacyPairingValue(value: string): string | undefined {
 export function decryptPairedVendorSecret(value: string): string {
   if (value.startsWith(`${PAIRING_PREFIX}:`)) {
     return decryptPairingEnvelope(value);
+  }
+  // Reserved versioned envelopes must never fall through as plaintext.
+  if (value.startsWith("keledon:")) {
+    throw new Error("Unsupported vendor-secret envelope");
   }
   return decryptLegacyPairingValue(value) ?? value;
 }

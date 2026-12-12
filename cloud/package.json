@@ -1,6 +1,6 @@
 {
   "name": "cloud",
-  "version": "5.10.0",
+  "version": "5.10.1",
   "description": "KELEDON Backend",
   "private": true,
   "license": "UNLICENSED",
@@ -38,7 +38,7 @@
     "@nestjs/platform-express": "^11.1.12",
     "@nestjs/platform-socket.io": "^11.1.12",
     "@nestjs/testing": "^11.1.12",
-    "@opentelemetry/api": "^1.9.0",
+    "@opentelemetry/api": "~1.9.1",
     "@opentelemetry/auto-instrumentations-node": "^0.81.0",
     "@opentelemetry/exporter-trace-otlp-http": "^0.223.0",
     "@opentelemetry/resources": "^2.5.0",
@@ -98,7 +98,25 @@
     "undici@^8.0.0": "8.12.3",
     "ws@^8.0.0": "8.23.2",
     "cross-spawn@^7.0.0": "7.1.2",
-    "glob@^13.0.0": "13.0.7"
+    "@jest/reporters": {
+      "glob": "14.0.9"
+    },
+    "jest-config": {
+      "glob": "14.0.9"
+    },
+    "jest-runtime": {
+      "glob": "14.0.9"
+    },
+    "@nestjs/cli": {
+      "glob": "14.0.9"
+    },
+    "rimraf@^5.0.0": {
+      "glob": "14.0.9"
+    },
+    "test-exclude": {
+      "glob": "14.0.9",
+      "minimatch": "11.0.12"
+    }
   },
   "engines": {
     "node": ">=26.15.0 <27"

@@ -80,7 +80,7 @@ class VOSKHandler(BaseHTTPRequestHandler):
             self.wfile.write(json.dumps({'status': 'demo'}).encode())
 
 
-async def websocket_handler(websocket, path):
+async def websocket_handler(websocket):
     client_id = id(websocket)
     print(f"[VOSK] WebSocket client {client_id} connected", flush=True)
     
@@ -122,9 +122,9 @@ async def websocket_handler(websocket, path):
 
 
 async def start_websocket_server():
-    import websockets
+    from websockets.asyncio.server import serve
     print(f"[VOSK] Starting WebSocket server on port {VOSK_WS_PORT}...", flush=True)
-    async with websockets.serve(websocket_handler, '127.0.0.1', VOSK_WS_PORT):
+    async with serve(websocket_handler, '127.0.0.1', VOSK_WS_PORT):
         print(f"[VOSK] WebSocket server running on port {VOSK_WS_PORT}", flush=True)
         await asyncio.Future()
 

@@ -1,3 +1,10 @@
+# 5.10.1 - 2026-12-10
+- Apply approved scoped glob14/minimatch11 remediation and native literal-path temp cleanup adapter; repair existing peer metadata conflicts.
+- Pin five official base-image indexes, Python runtime/build dependencies with hashes and the Vosk model SHA-256; use the current websockets handler signature.
+- Require TLS1.3 X25519MLKEM768 for nginx HTTPS calls to the Railway API edge, retaining certificate/SNI verification and separate private WebSocket routing.
+- Reject unknown versioned secret envelopes; retain legacy CBC compatibility pending a separately scoped key/data migration.
+- Static checks only; no local application tests/build/lint, no UAT, no manual Railway deployment. Source implementation is not verified production protection.
+
 # 5.10.0 - 2026-12-10
 - Apply owner-approved Node 26.15.0 host migration; retain Debian Bookworm and update App Engine source descriptors.
 - Enforce TLS 1.3 X25519MLKEM768 on Google text-generation calls in API/Cloud with native certificate validation and no classical fallback.

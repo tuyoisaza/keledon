@@ -1,6 +1,6 @@
 {
   "name": "keledon-desktop-agent",
-  "version": "5.10.0",
+  "version": "5.10.1",
   "description": "KELEDON Desktop Agent - Electron runtime with AutoBrowse",
   "author": "Keledon Team <team@keledon.com>",
   "main": "dist/main.js",
@@ -38,7 +38,9 @@
     "eslint": "^10.12.0",
     "globals": "^17.13.0",
     "typescript": "^5.3.3",
-    "typescript-eslint": "^8.71.2"
+    "typescript-eslint": "^8.71.2",
+    "@keledon/temp-rimraf": "file:vendor/temp-rimraf",
+    "electron-builder-squirrel-windows": "26.18.1"
   },
   "config": {
     "forge": "./forge.config.js"
@@ -126,6 +128,9 @@
     },
     "electron-winstaller": {
       "@electron/asar": "4.3.4"
+    },
+    "temp@0.9.4": {
+      "rimraf": "$@keledon/temp-rimraf"
     }
   }
 }
