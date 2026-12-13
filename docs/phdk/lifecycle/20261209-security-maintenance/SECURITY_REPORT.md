@@ -1,3 +1,12 @@
+# Compose security review | 2026-12-12
+
+Source a5ebdb8bcf9e4449ef109a3a21925110265ffff5. These five alternate Compose descriptors are distinct from Railway. No provider setting, database, secret, volume or running container was changed. Application packages remain 5.10.4.
+
+- Verified registry manifest digests for ten image references. The latest Qdrant index matched v1.20.3. Redis 7, pgvector PG16, nginx, Jaeger, Grafana and Supabase components retain their observed tags with content pins. Refresh after supplier advisories. Pinning does not establish vulnerability clearance.
+- Corrected an overlooked Node 24 observability proxy to the approved 26.15.0 Alpine index. The proxy uses native HTTP and fetch. Its local Supabase default now resolves supabase-auth on the shared Compose network. Separate projects must supply an approved reachable SUPABASE_URL_INTERNAL. Never route bearer tokens to an untrusted endpoint.
+- Restricted data, debugger, direct tracing and local Supabase host bindings to IPv4 loopback. Other containers can still reach services over their configured networks. Public app, reverse proxy and role-protected observer ports are unchanged. Production Compose now requires the existing POSTGRES_PASSWORD input. Setting it does not rotate credentials on an initialized volume.
+- YAML parsing and comparison with the prior tree confirmed only the declared image, port and environment changes. No Docker or local application execution. Verify stored-data compatibility and recovery before starting a different database image on an existing volume. Revert configuration via Git if necessary. Never downgrade persisted data by reverting a tag alone.
+
 # SEC-02 | 5.10.4 | 2026-12-12
 
 Source 89ad5842e182ff2549d44c5af9b0b6f3899f5a8c. API and Cloud now match Gaxios 6.7.1 string exclusions before allowing direct OAuth HTTPS. Destination validation precedes proxy evaluation. A bare wildcard cannot override a proxy. Both sources matched and parsed. Five package and lock version pairs were checked without application execution. Production routing remains unverified. The maintenance plan limits legacy key work to assessment and a recovery proposal. Actual retirement still requires scoped evidence. Direct main publication cannot supply the PR URL required by the formal verifier.
