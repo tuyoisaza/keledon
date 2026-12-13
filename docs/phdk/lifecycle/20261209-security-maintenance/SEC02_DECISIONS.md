@@ -1,0 +1,16 @@
+# SEC-02 | Remaining decisions | 2026-12-12
+
+The owner authorized a final branch, PR and merge to main after direct delivery of the implementation. No infrastructure, credential operations, binary distribution, live testing or acceptance of residual risk is implied. This review uses the [shared inventory](../../../security/cryptography-inventory.v1.json). Each group below retains its separate inventory IDs.
+
+| Boundary | Recommended action and prerequisite | Impact and reversal |
+|---|---|---|
+| edge-web, edge-api | Obtain separate origin routing attestations for nginx and Nest. If supported, establish authenticated private TLS on each origin before changing edge routing. | Trust or port mismatches can interrupt all traffic. Preserve previous listeners until the provider can restore the prior routing. |
+| web-api-private | Keep WebSocket traffic private. Provision a private API name and trust chain, then change only /ws/ to verified upstream TLS after confirming group support. | Long-lived clients may reconnect. Keep the previous private route available for a reviewed rollback. |
+| api-qdrant, cloud-qdrant | Establish actual topology independently for both clients. Configure a trusted TLS listener and certificate identity for remote traffic before requiring HTTPS. Keep loopback use distinct. | Index and retrieval can fail on a CA mismatch. Roll back client and listener configuration together without changing stored vectors. |
+| api-ollama, api-speech | Identify loopback versus remote deployments, including speech streaming. Require TLS and peer identity at each remote endpoint once supported. | Breaking private HTTP prematurely may disable inference or transcription. Preserve prior endpoint settings and restore via the approved configuration path. |
+| certificate-signatures | Require CA and client interoperability for a standardized signature profile. Do not replace the working chain based on key exchange support alone. | Incompatible clients may lose access. Retain a valid prior chain during any approved transition. |
+| installer-signatures | Select approved signing custody and OS-supported verification before distributing binaries. Require an interoperable verifier before adding PQ signatures. | May require hardware or paid signing. Withhold an incompatible artifact and retain the last trusted signed release if one exists. |
+| vendor-storage, vendor-pairing | Follow [reader retirement criteria](LEGACY_READ_ASSESSMENT.md). Count formats by authorized tenant, confirm recoverability and refresh offline clients separately. | Premature retirement may make credentials unreadable. Keep recovery keys and compatible readers through retention. Never roll back by writing plaintext. |
+| observer-auth, observer-grafana, observer-jaeger | For nonlocal deployments provision trusted HTTPS listeners on the identity and telemetry services before changing the proxy URLs. Keep the Compose network private. | A certificate mismatch can interrupt dashboards. Restore the prior private routes and trust bundle together. |
+
+The owner and service custodians control those transitions. No cutover has occurred. A PR for the final assessment can establish review provenance for that change only. It cannot retroactively convert direct pushes into merges, attest a negotiated group or authorize a provider change.
