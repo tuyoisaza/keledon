@@ -28,13 +28,6 @@ export class GoogleOAuthService {
       timeout: 15000,
       agent: (url: URL) => {
         // A custom Gaxios agent overrides proxy discovery. Never silently bypass it.
-        const bypass = (process.env.NO_PROXY || process.env.no_proxy || '')
-          .split(',').map(entry => entry.trim().toLowerCase());
-        const proxy = process.env.HTTPS_PROXY || process.env.https_proxy ||
-          process.env.HTTP_PROXY || process.env.http_proxy;
-        if (proxy && !bypass.includes('*') && !bypass.includes(url.hostname)) {
-          throw new Error('Google OAuth requires a reviewed direct TLS route');
-        }
         const allowed =
           (url.hostname === 'oauth2.googleapis.com' && url.pathname === '/token') ||
           (url.hostname === 'www.googleapis.com' &&
@@ -42,6 +35,23 @@ export class GoogleOAuthService {
         if (!allowed || url.protocol !== 'https:' || url.port || url.username ||
             url.password || url.search || url.hash) {
           throw new Error('Unexpected Google OAuth destination');
+        }
+        // Match Gaxios 6.7.1 string rules, including uppercase variable precedence.
+        // node-fetch 2 can supply a legacy parsed URL without an origin property.
+        const origin = `https://${url.hostname}`;
+        const bypass = (process.env.NO_PROXY ?? process.env.no_proxy ?? '')
+          .split(',').some(entry => {
+            const rule = entry.trim();
+            if (rule.startsWith('*.') || rule.startsWith('.')) {
+              const suffix = rule.startsWith('*.') ? rule.slice(1) : rule;
+              return url.hostname.endsWith(suffix);
+            }
+            return rule === url.hostname || rule === origin || rule === url.href;
+          });
+        const proxy = process.env.HTTPS_PROXY || process.env.https_proxy ||
+          process.env.HTTP_PROXY || process.env.http_proxy;
+        if (proxy && !bypass) {
+          throw new Error('Google OAuth requires a reviewed direct TLS route');
         }
         return agent;
       },

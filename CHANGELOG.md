@@ -1,3 +1,6 @@
+# 5.10.4 - 2026-12-12
+- Align Google OAuth direct-route exceptions with Gaxios 6.7.1. Honor exact host, origin, URL and dot-prefixed domain rules after destination validation. A standalone wildcard no longer bypasses an enforced proxy. Hybrid TLS and redirect denial remain mandatory.
+
 # 5.10.3 - 2026-12-12
 - Enforce TLS 1.3 X25519MLKEM768 on server-side Google OAuth token and certificate requests in API and Cloud. Keep tokens request-local. Direct connections only. Environments requiring an outbound proxy will fail closed unless the target is explicitly exempted by exact hostname or wildcard.
 - Browser authorization, certificate signatures and deployed negotiation remain independently unverified.
