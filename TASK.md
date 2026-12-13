@@ -1,3 +1,9 @@
+# SEC-02 | 5.10.3 | December 12, 2026
+
+Source 6fc88491c7b7f1b8e9f1a531675b670a36df6e90. Google OAuth token exchange and signing certificate retrieval use a scoped HTTPS agent in API and Cloud. Browser authorization remains separately unverified. The [Google capability statement](https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap) covers the two googleapis.com hosts. The inventory now records 31 uses, four implemented hybrid paths, zero verified, 22 unverified and five outside asymmetric migration.
+
+Static inspection traced google-auth-library 9.15.1 through DefaultTransporter and Gaxios 6.7.1 to node-fetch. Both service files match and parse. The agent restricts hosts and paths, rejects redirects and requires direct TLS 1.3 with X25519MLKEM768. A configured HTTP(S) proxy without an exact hostname or wildcard NO_PROXY exemption blocks the request. Confirm egress policy before relying on login. The SDK retains ID token signature and audience validation. Credentials stay request-local and nonce is required. No runtime verification, provider request, data migration or UAT. Revert the source commit through main if required after assessing any downgrade.
+
 # SEC-02 | 5.10.2 | 2026-12-12
 
 API and Cloud now allowlist vendor edit fields and reject nested credential operations before Prisma. New strings go directly to GCM. Legacy decoding remains on persisted reads and device pairing. Static syntax and version checks only. No database, key, installer, Railway or UAT actions. Remaining prerequisite is an audited aggregate by stored format for vendors.username, password and apiKey and confirmation of recovery and paired client compatibility. Never retire a reader based on source alone.

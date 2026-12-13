@@ -41,7 +41,7 @@
     "product_files_pending": 0,
     "standards_files_pending": 0,
     "nonprogress_cycles": 0,
-    "last_verified_main": "32f6f49293285aaf2f3b938dcf7c2619a548c705",
+    "last_verified_main": "bbb487a01caa10a6cfcb2ff9c8b99c9e3edea966",
     "last_merged_pr": "https://github.com/tuyoisaza/keledon/pull/308",
     "allowance_source": "UNKNOWN: no host allowance telemetry"
   },
@@ -50,7 +50,7 @@
     "capture": "REUSED bounded scope",
     "design": "NOT_APPLICABLE no visual change",
     "uat": "DEFERRED — OWNER OPT-IN",
-    "security": "5.10.2 credential write isolation. Four TS sources parsed and five package/lock version pairs checked. Legacy storage and pairing retirement remain open.",
+    "security": "5.10.3 Google OAuth token and cert requests harden two more server hops. 4 implemented, 0 verified, 22 unknown, 5 asymmetric N/A.",
     "delivery": "5.10.2 and runtime 0.0.2 published through 32f6f49293285aaf2f3b938dcf7c2619a548c705. Direct main push. Formal PR gate unavailable.",
     "genesys": "Runtime 0.0.2 TS and JS parsed. Direct HTTPS only, no redirects, stale session guards. No runtime verification."
   },
@@ -77,7 +77,8 @@
         "d8d582df5292d8e7301e8980190a4daa2baae53d",
         "6985bc36b37d55c326f9c4c39e7393a47043bf69",
         "309e04a6073813a54a44420a285092d10e7626cc",
-        "32f6f49293285aaf2f3b938dcf7c2619a548c705"
+        "32f6f49293285aaf2f3b938dcf7c2619a548c705",
+        "6fc88491c7b7f1b8e9f1a531675b670a36df6e90"
       ],
       "commitment_ids": [
         "SEC-02"
@@ -224,7 +225,8 @@
         "docs/phdk/lifecycle/20261209-security-maintenance/LEGACY_READ_ASSESSMENT.md",
         "ff74859d9c733b5040922955af85f5f4816ce744",
         "32f6f49293285aaf2f3b938dcf7c2619a548c705",
-        "docs/phdk/lifecycle/20261209-security-maintenance/68-secure/HANDOFF.md"
+        "docs/phdk/lifecycle/20261209-security-maintenance/68-secure/HANDOFF.md",
+        "6fc88491c7b7f1b8e9f1a531675b670a36df6e90"
       ]
     },
     "SEC-03": {

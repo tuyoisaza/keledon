@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "KELEDON",
-  "repository_sha": "ff74859d9c733b5040922955af85f5f4816ce744",
+  "repository_sha": "6fc88491c7b7f1b8e9f1a531675b670a36df6e90",
   "reviewed_at": "2026-12-12",
   "boundaries": [
     {
@@ -98,7 +98,7 @@
       "status": "PQC_IMPLEMENTED",
       "implementation": {
         "source": "services/web/nginx.conf and services/web/Dockerfile",
-        "repository_sha": "ff74859d9c733b5040922955af85f5f4816ce744"
+        "repository_sha": "6fc88491c7b7f1b8e9f1a531675b670a36df6e90"
       },
       "verification": null,
       "exception": null,
@@ -269,7 +269,7 @@
       "status": "PQC_IMPLEMENTED",
       "implementation": {
         "source": "services/api/src/security/google-pqc-transport.ts; cloud/src/security/google-pqc-transport.ts; wired from both llm.service.ts",
-        "repository_sha": "ff74859d9c733b5040922955af85f5f4816ce744"
+        "repository_sha": "6fc88491c7b7f1b8e9f1a531675b670a36df6e90"
       },
       "verification": null,
       "exception": null,
@@ -441,7 +441,7 @@
     },
     {
       "id": "oauth-provider",
-      "scope": "Local OAuth outbound provider transport",
+      "scope": "Browser to Google authorization page via SDK-generated URL",
       "purpose": "tls_key_establishment",
       "environment": "production target; source assessment only",
       "deployed_revision": null,
@@ -451,7 +451,8 @@
       "support": "UNKNOWN",
       "support_evidence": [
         "services/api/src/auth-local/oauth-state.ts",
-        "services/api/src/auth-local/auth-local.service.ts"
+        "services/api/src/auth-local/auth-local.service.ts",
+        "services/api/src/auth-local/google-oauth.service.ts"
       ],
       "current_algorithm": null,
       "target_algorithm": "X25519MLKEM768",
@@ -460,7 +461,7 @@
       "verification": null,
       "exception": null,
       "not_applicable_reason": null,
-      "next_action": "Check browser authorization and server token endpoints independently of OAuth state MACs and Google generation."
+      "next_action": "Confirm the actual browser and terminating peer separately from API token and certificate requests."
     },
     {
       "id": "artifact-download",
@@ -692,6 +693,68 @@
       "exception": null,
       "not_applicable_reason": null,
       "next_action": "Private HTTP has no application TLS. A private TLS listener, trusted certificate and client configuration are needed before cutover. Do not expose private WS publicly."
+    },
+    {
+      "id": "oauth-token",
+      "scope": "API and Cloud OAuth to oauth2.googleapis.com/token",
+      "purpose": "tls_key_establishment",
+      "environment": "production target; source assessment only",
+      "deployed_revision": null,
+      "data_class": "tenant credentials, business data or software integrity",
+      "confidentiality_years": null,
+      "owner": "KELEDON owner; provider-controlled peer where identified",
+      "support": "SUPPORTED",
+      "support_evidence": [
+        "services/api/src/auth-local/oauth-state.ts",
+        "services/api/src/auth-local/auth-local.service.ts",
+        "services/api/src/auth-local/google-oauth.service.ts",
+        "cloud/src/auth-local/google-oauth.service.ts",
+        "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap",
+        "services/api/package-lock.json",
+        "cloud/package-lock.json"
+      ],
+      "current_algorithm": "X25519MLKEM768",
+      "target_algorithm": "X25519MLKEM768",
+      "status": "PQC_IMPLEMENTED",
+      "implementation": {
+        "source": "services/api/src/auth-local/google-oauth.service.ts and cloud/src/auth-local/google-oauth.service.ts",
+        "repository_sha": "6fc88491c7b7f1b8e9f1a531675b670a36df6e90"
+      },
+      "verification": null,
+      "exception": null,
+      "not_applicable_reason": null,
+      "next_action": "Confirm direct egress and effective negotiated group on the deployed revision. No signature or browser protection claim."
+    },
+    {
+      "id": "oauth-certs",
+      "scope": "API and Cloud OAuth to www.googleapis.com/oauth2/v1/certs or /oauth2/v3/certs",
+      "purpose": "tls_key_establishment",
+      "environment": "production target; source assessment only",
+      "deployed_revision": null,
+      "data_class": "tenant credentials, business data or software integrity",
+      "confidentiality_years": null,
+      "owner": "KELEDON owner; provider-controlled peer where identified",
+      "support": "SUPPORTED",
+      "support_evidence": [
+        "services/api/src/auth-local/oauth-state.ts",
+        "services/api/src/auth-local/auth-local.service.ts",
+        "services/api/src/auth-local/google-oauth.service.ts",
+        "cloud/src/auth-local/google-oauth.service.ts",
+        "https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap",
+        "services/api/package-lock.json",
+        "cloud/package-lock.json"
+      ],
+      "current_algorithm": "X25519MLKEM768",
+      "target_algorithm": "X25519MLKEM768",
+      "status": "PQC_IMPLEMENTED",
+      "implementation": {
+        "source": "services/api/src/auth-local/google-oauth.service.ts and cloud/src/auth-local/google-oauth.service.ts",
+        "repository_sha": "6fc88491c7b7f1b8e9f1a531675b670a36df6e90"
+      },
+      "verification": null,
+      "exception": null,
+      "not_applicable_reason": null,
+      "next_action": "Confirm direct egress and effective negotiated group on the deployed revision. No signature or browser protection claim."
     }
   ]
 }
