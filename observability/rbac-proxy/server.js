@@ -28,7 +28,21 @@ async function verifySupabaseToken(token) {
   const authBaseUrl = supabaseUrlInternal || supabaseUrl;
   let response;
   try {
-    response = await fetch(`${authBaseUrl}/auth/v1/user`, {
+    const base = new URL(authBaseUrl);
+    if (base.username || base.password || base.search || base.hash) {
+      return { valid: false, error: 'invalid_auth_source' };
+    }
+    // The Compose GoTrue service exposes /user directly. Hosted Supabase uses the gateway.
+    const direct = base.origin === 'http://supabase-auth:9999' && base.pathname === '/';
+    const local = ['localhost', '127.0.0.1', '[::1]', 'host.docker.internal'].includes(base.hostname);
+    if (base.protocol !== 'https:' && !(base.protocol === 'http:' && (direct || local))) {
+      return { valid: false, error: 'insecure_auth_source' };
+    }
+    const userUrl = direct ? new URL('/user', base) :
+      new URL(base.href.replace(/\/+$/, '') + '/auth/v1/user');
+    response = await fetch(userUrl, {
+      redirect: 'error',
+      signal: AbortSignal.timeout(10000),
       method: 'GET',
       headers: {
         apikey: supabaseAnonKey,
@@ -43,52 +57,29 @@ async function verifySupabaseToken(token) {
     return { valid: false, error: `supabase_status_${response.status}` };
   }
 
-  const user = await response.json();
+  const user = await response.json().catch(() => null);
+  if (typeof user?.id !== 'string' || !user.id.trim()) {
+    return { valid: false, error: 'invalid_auth_response' };
+  }
   return { valid: true, user };
 }
 
-function extractUserRole(user) {
-  const appRoles = Array.isArray(user?.app_metadata?.roles) ? user.app_metadata.roles : [];
-  if (appRoles.length > 0) {
-    return appRoles[0];
-  }
-
-  if (typeof user?.app_metadata?.role === 'string') {
-    return user.app_metadata.role;
-  }
-
-  if (typeof user?.user_metadata?.role === 'string') {
-    return user.user_metadata.role;
-  }
-
-  if (typeof user?.role === 'string') {
-    return user.role;
-  }
-
-  return null;
-}
-
 function hasRequiredRole(user, roleName) {
-  const appRoles = Array.isArray(user?.app_metadata?.roles) ? user.app_metadata.roles : [];
-  const candidates = new Set([
-    ...appRoles,
-    user?.app_metadata?.role,
-    user?.user_metadata?.role,
-    user?.role,
-  ].filter(Boolean));
-
-  return candidates.has(roleName);
+  // Only administrator-managed claims may grant access to telemetry.
+  const metadata = user.app_metadata;
+  return metadata?.role === roleName ||
+    (Array.isArray(metadata?.roles) && metadata.roles.includes(roleName));
 }
 
 function resolveTarget(reqUrl) {
   const url = new URL(reqUrl, `http://localhost:${port}`);
 
-  if (url.pathname.startsWith('/grafana')) {
+  if (url.pathname === '/grafana' || url.pathname.startsWith('/grafana/')) {
     const upstreamPath = url.pathname.replace('/grafana', '') || '/';
     return `${grafanaUrl}${upstreamPath}${url.search}`;
   }
 
-  if (url.pathname.startsWith('/jaeger')) {
+  if (url.pathname === '/jaeger' || url.pathname.startsWith('/jaeger/')) {
     const upstreamPath = url.pathname.replace('/jaeger', '') || '/';
     return `${jaegerUrl}${upstreamPath}${url.search}`;
   }
@@ -98,7 +89,7 @@ function resolveTarget(reqUrl) {
 
 function dashboardIdFromPath(reqUrl) {
   const url = new URL(reqUrl, `http://localhost:${port}`);
-  const normalizedPath = url.pathname.startsWith('/grafana')
+  const normalizedPath = (url.pathname === '/grafana' || url.pathname.startsWith('/grafana/'))
     ? url.pathname.replace('/grafana', '') || '/'
     : url.pathname;
 
@@ -127,12 +118,27 @@ function auditAccessEvent({ userId, role, dashboardId, path, method, allowed, re
 }
 
 async function proxyRequest(req, res, upstreamUrl) {
-  const upstreamResponse = await fetch(upstreamUrl, {
-    method: req.method,
-    headers: {
-      accept: req.headers.accept || '*/*',
-    },
-  });
+  let target = new URL(upstreamUrl);
+  const origin = target.origin;
+  const signal = AbortSignal.timeout(30000);
+  let upstreamResponse;
+  for (let hops = 0; ; hops++) {
+    upstreamResponse = await fetch(target, {
+      method: req.method,
+      redirect: 'manual',
+      signal,
+      headers: { accept: req.headers.accept || '*/*' },
+    });
+    if (![301, 302, 303, 307, 308].includes(upstreamResponse.status)) break;
+    const location = upstreamResponse.headers.get('location');
+    await upstreamResponse.body?.cancel();
+    if (!location || hops >= 5) throw new Error('Invalid dashboard redirect');
+    const next = new URL(location, target);
+    if (next.origin !== origin || next.username || next.password) {
+      throw new Error('Disallowed dashboard redirect');
+    }
+    target = next;
+  }
 
   const body = Buffer.from(await upstreamResponse.arrayBuffer());
   const headers = {};
@@ -214,8 +220,8 @@ async function handleRequest(req, res) {
   }
 
   const user = verification.user;
-  const role = extractUserRole(user);
   const authorized = hasRequiredRole(user, requiredRole);
+  const role = authorized ? requiredRole : null;
 
   if (!authorized) {
     auditAccessEvent({
