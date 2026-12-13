@@ -1,3 +1,7 @@
+# 5.10.3 - 2026-12-12
+- Enforce TLS 1.3 X25519MLKEM768 on server-side Google OAuth token and certificate requests in API and Cloud. Keep tokens request-local. Direct connections only. Environments requiring an outbound proxy will fail closed unless the target is explicitly exempted by exact hostname or wildcard.
+- Browser authorization, certificate signatures and deployed negotiation remain independently unverified.
+
 # 5.10.2 - 2026-12-12
 - Restrict API and Cloud vendor updates to editable fields and reject object-shaped credential operations. Treat new credential strings literally before AES-GCM encryption. Existing stored credentials retain legacy read compatibility.
 

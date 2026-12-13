@@ -1,3 +1,5 @@
+import type { URL } from 'node:url';
+import { Agent } from 'node:https';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { OAuth2Client } from 'google-auth-library';
@@ -13,7 +15,40 @@ export class GoogleOAuthService {
       this.configService.get<string>('GOOGLE_REDIRECT_URI') ||
       'https://keledon.tuyoisaza.com/api/auth/google/callback';
 
-    this.oauth2Client = new OAuth2Client(clientId, clientSecret, redirectUri);
+    // Scope the strict group to Google's server-side OAuth calls only.
+    const agent = new Agent({
+      minVersion: 'TLSv1.3',
+      maxVersion: 'TLSv1.3',
+      ecdhCurve: 'X25519MLKEM768',
+      rejectUnauthorized: true,
+      maxCachedSessions: 0,
+    });
+    const transporterOptions = {
+      redirect: 'error' as const,
+      timeout: 15000,
+      agent: (url: URL) => {
+        // A custom Gaxios agent overrides proxy discovery. Never silently bypass it.
+        const bypass = (process.env.NO_PROXY || process.env.no_proxy || '')
+          .split(',').map(entry => entry.trim().toLowerCase());
+        const proxy = process.env.HTTPS_PROXY || process.env.https_proxy ||
+          process.env.HTTP_PROXY || process.env.http_proxy;
+        if (proxy && !bypass.includes('*') && !bypass.includes(url.hostname)) {
+          throw new Error('Google OAuth requires a reviewed direct TLS route');
+        }
+        const allowed =
+          (url.hostname === 'oauth2.googleapis.com' && url.pathname === '/token') ||
+          (url.hostname === 'www.googleapis.com' &&
+            ['/oauth2/v1/certs', '/oauth2/v3/certs'].includes(url.pathname));
+        if (!allowed || url.protocol !== 'https:' || url.port || url.username ||
+            url.password || url.search || url.hash) {
+          throw new Error('Unexpected Google OAuth destination');
+        }
+        return agent;
+      },
+    };
+    this.oauth2Client = new OAuth2Client({
+      clientId, clientSecret, redirectUri, transporterOptions,
+    });
   }
 
   getAuthUrl(state: string, nonce: string): string {
@@ -42,7 +77,8 @@ export class GoogleOAuthService {
       throw new Error('No access token received from Google');
     }
 
-    this.oauth2Client.setCredentials(tokens);
+    // Verification uses the ID token directly. Keep credentials request-local.
+    if (!tokens.id_token) throw new Error('Missing Google ID token');
 
     const ticket = await this.oauth2Client.verifyIdToken({
       idToken: tokens.id_token,
@@ -55,6 +91,7 @@ export class GoogleOAuthService {
       !payload ||
       !payload.email_verified ||
       !payload.email ||
+      !('nonce' in payload) ||
       payload.nonce !== expectedNonce
     ) {
       throw new Error('Invalid ID token payload');
