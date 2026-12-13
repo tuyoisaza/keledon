@@ -1,16 +1,16 @@
 services:
   keledon-jaeger:
-    image: jaegertracing/all-in-one:latest
+    image: jaegertracing/all-in-one:latest@sha256:ab6f1a1f0fb49ea08bcd19f6b84f6081d0d44b364b6de148e1798eb5816bacac
     container_name: keledon-jaeger
     environment:
       COLLECTOR_OTLP_ENABLED: "true"
     ports:
-      - "16686:16686"
-      - "4318:4318"
-      - "4317:4317"
+      - "127.0.0.1:16686:16686"
+      - "127.0.0.1:4318:4318"
+      - "127.0.0.1:4317:4317"
 
   keledon-grafana:
-    image: grafana/grafana:11.2.2
+    image: grafana/grafana:11.2.2@sha256:d5133220d770aba5cb655147b619fa8770b90f41d8489a821d33b1cd34d16f89
     depends_on:
       - keledon-jaeger
     environment:
@@ -27,13 +27,15 @@ services:
       - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
 
   keledon-observability-proxy:
-    image: node:24.24.0-alpine
+    image: node:26.15.0-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e
     depends_on:
       - keledon-grafana
       - keledon-jaeger
     env_file:
       - ./observability/.env.local.supabase
     environment:
+      # Local Supabase shares the default Compose network.
+      SUPABASE_URL_INTERNAL: "${SUPABASE_URL_INTERNAL:-http://supabase-auth:9999}"
       OBS_PROXY_PORT: "3014"
       OBS_GRAFANA_URL: "http://keledon-grafana:3000"
       OBS_JAEGER_URL: "http://keledon-jaeger:16686"
