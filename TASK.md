@@ -1,3 +1,9 @@
+# SEC-02 | Final source assessment | 5.10.4
+
+[Scope and recovery decisions](docs/phdk/lifecycle/20261209-security-maintenance/SEC02_DECISIONS.md) cover the remaining provider, certificate and key work. The six source categories are reviewed against 4b5818e5. STANDARDS_SYNC CURRENT 5.1.0. STACK_REVIEW_COVERAGE COMPLETE for the source assessment. STACK_SECURITY_STATUS GAPS_FOUND. The dated sections below record prior checkpoints.
+
+The inventory covers 34 uses including three Compose observer connections. Four enforce hybrid transport in source, 25 remain unverified and five are outside asymmetric migration. Zero negotiations verified. Owner-authorized publication includes this assessment through PR. No provider changes, key operations, DB reads or writes, build, local application tests, lint or UAT. Deployment remains unverified. The post-merge receipt is generated separately against remote main.
+
 # SEC-02 | 5.10.4 | 2026-12-12
 
 Source 89ad5842e182ff2549d44c5af9b0b6f3899f5a8c. API and Cloud now match Gaxios 6.7.1 string exclusions before allowing direct OAuth HTTPS. Destination validation precedes proxy evaluation. A bare wildcard cannot override a proxy. Both sources matched and parsed. Five package and lock version pairs were checked without application execution. Production routing remains unverified. The maintenance plan limits legacy key work to assessment and a recovery proposal. Actual retirement still requires scoped evidence. Direct main publication cannot supply the PR URL required by the formal verifier.

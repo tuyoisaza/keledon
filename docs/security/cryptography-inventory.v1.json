@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "KELEDON",
-  "repository_sha": "89ad5842e182ff2549d44c5af9b0b6f3899f5a8c",
+  "repository_sha": "4b5818e5e8de5124af1c47b207c6456d8e1cc1ba",
   "reviewed_at": "2026-12-12",
   "boundaries": [
     {
@@ -98,7 +98,7 @@
       "status": "PQC_IMPLEMENTED",
       "implementation": {
         "source": "services/web/nginx.conf and services/web/Dockerfile",
-        "repository_sha": "89ad5842e182ff2549d44c5af9b0b6f3899f5a8c"
+        "repository_sha": "4b5818e5e8de5124af1c47b207c6456d8e1cc1ba"
       },
       "verification": null,
       "exception": null,
@@ -269,7 +269,7 @@
       "status": "PQC_IMPLEMENTED",
       "implementation": {
         "source": "services/api/src/security/google-pqc-transport.ts; cloud/src/security/google-pqc-transport.ts; wired from both llm.service.ts",
-        "repository_sha": "89ad5842e182ff2549d44c5af9b0b6f3899f5a8c"
+        "repository_sha": "4b5818e5e8de5124af1c47b207c6456d8e1cc1ba"
       },
       "verification": null,
       "exception": null,
@@ -718,7 +718,7 @@
       "status": "PQC_IMPLEMENTED",
       "implementation": {
         "source": "services/api/src/auth-local/google-oauth.service.ts and cloud/src/auth-local/google-oauth.service.ts",
-        "repository_sha": "89ad5842e182ff2549d44c5af9b0b6f3899f5a8c"
+        "repository_sha": "4b5818e5e8de5124af1c47b207c6456d8e1cc1ba"
       },
       "verification": null,
       "exception": null,
@@ -749,12 +749,84 @@
       "status": "PQC_IMPLEMENTED",
       "implementation": {
         "source": "services/api/src/auth-local/google-oauth.service.ts and cloud/src/auth-local/google-oauth.service.ts",
-        "repository_sha": "89ad5842e182ff2549d44c5af9b0b6f3899f5a8c"
+        "repository_sha": "4b5818e5e8de5124af1c47b207c6456d8e1cc1ba"
       },
       "verification": null,
       "exception": null,
       "not_applicable_reason": null,
       "next_action": "Confirm direct egress and effective negotiated group on the deployed revision. No signature or browser protection claim."
+    },
+    {
+      "id": "observer-auth",
+      "scope": "Observer proxy to Supabase GoTrue identity verification",
+      "purpose": "tls_key_establishment",
+      "environment": "Alternate Compose configuration only",
+      "deployed_revision": null,
+      "data_class": "Bearer token and identity",
+      "confidentiality_years": null,
+      "owner": "KELEDON owner; provider-controlled peer where identified",
+      "support": "UNKNOWN",
+      "support_evidence": [
+        "observability/rbac-proxy/server.js",
+        "docker-compose.observability.yml",
+        "docker-compose.supabase.local.yml"
+      ],
+      "current_algorithm": "HTTP on Compose network by default",
+      "target_algorithm": "X25519MLKEM768",
+      "status": "UNVERIFIED",
+      "implementation": null,
+      "verification": null,
+      "exception": null,
+      "not_applicable_reason": null,
+      "next_action": "Coordinate private certificate issuance and verified HTTPS listeners before nonlocal use. Check hybrid support at each endpoint."
+    },
+    {
+      "id": "observer-grafana",
+      "scope": "Observer proxy to Grafana dashboard",
+      "purpose": "tls_key_establishment",
+      "environment": "Alternate Compose configuration only",
+      "deployed_revision": null,
+      "data_class": "Administrative telemetry",
+      "confidentiality_years": null,
+      "owner": "KELEDON owner; provider-controlled peer where identified",
+      "support": "UNKNOWN",
+      "support_evidence": [
+        "observability/rbac-proxy/server.js",
+        "docker-compose.observability.yml",
+        "docs/phdk/lifecycle/20261209-security-maintenance/SEC02_DECISIONS.md"
+      ],
+      "current_algorithm": "HTTP on Compose network by default",
+      "target_algorithm": "X25519MLKEM768",
+      "status": "UNVERIFIED",
+      "implementation": null,
+      "verification": null,
+      "exception": null,
+      "not_applicable_reason": null,
+      "next_action": "Coordinate private certificate issuance and verified HTTPS listeners before nonlocal use. Check hybrid support at each endpoint."
+    },
+    {
+      "id": "observer-jaeger",
+      "scope": "Observer proxy to Jaeger trace viewer",
+      "purpose": "tls_key_establishment",
+      "environment": "Alternate Compose configuration only",
+      "deployed_revision": null,
+      "data_class": "Administrative telemetry",
+      "confidentiality_years": null,
+      "owner": "KELEDON owner; provider-controlled peer where identified",
+      "support": "UNKNOWN",
+      "support_evidence": [
+        "observability/rbac-proxy/server.js",
+        "docker-compose.observability.yml",
+        "docs/phdk/lifecycle/20261209-security-maintenance/SEC02_DECISIONS.md"
+      ],
+      "current_algorithm": "HTTP on Compose network by default",
+      "target_algorithm": "X25519MLKEM768",
+      "status": "UNVERIFIED",
+      "implementation": null,
+      "verification": null,
+      "exception": null,
+      "not_applicable_reason": null,
+      "next_action": "Coordinate private certificate issuance and verified HTTPS listeners before nonlocal use. Check hybrid support at each endpoint."
     }
   ]
 }

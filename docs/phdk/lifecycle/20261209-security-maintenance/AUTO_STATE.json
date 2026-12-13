@@ -41,7 +41,7 @@
     "product_files_pending": 0,
     "standards_files_pending": 0,
     "nonprogress_cycles": 0,
-    "last_verified_main": "34b10db4c6705b284aec17496dbf37e166a77892",
+    "last_verified_main": "4b5818e5e8de5124af1c47b207c6456d8e1cc1ba",
     "last_merged_pr": "https://github.com/tuyoisaza/keledon/pull/308",
     "allowance_source": "UNKNOWN: no host allowance telemetry"
   },
@@ -50,11 +50,12 @@
     "capture": "REUSED bounded scope",
     "design": "NOT_APPLICABLE no visual change",
     "uat": "DEFERRED — OWNER OPT-IN",
-    "security": "5.10.4 OAuth direct-route policy reconciled with Gaxios 6.7.1. Four implemented hybrid uses, zero verified, 22 unknown, five N/A.",
-    "delivery": "5.10.2 and runtime 0.0.2 published through 32f6f49293285aaf2f3b938dcf7c2619a548c705. Direct main push. Formal PR gate unavailable.",
+    "security": "34 assessed uses including three local observer hops. 4 hybrid implementations, 0 runtime verifications, 25 unverified and 5 outside asymmetric migration.",
+    "delivery": "5.10.4 source and observer changes on main through 4b5818e5e8de5124af1c47b207c6456d8e1cc1ba. Final assessment PR authorized.",
     "genesys": "Runtime 0.0.2 TS and JS parsed. Direct HTTPS only, no redirects, stale session guards. No runtime verification.",
     "compose": "Five alternate Compose files reviewed and scoped YAML changes verified. No container execution.",
-    "observer": "Observer access now requires server-managed claims. Local direct GoTrue path corrected. Static only."
+    "observer": "Observer access now requires server-managed claims. Local direct GoTrue path corrected. Static only.",
+    "assessment": "Source changes on main verified. Final review publication and post-merge receipt remain separate."
   },
   "milestones": [
     {
@@ -72,7 +73,7 @@
     {
       "id": "MS-SEC-02",
       "scope": "cryptographic boundaries, remaining security/standards gaps, integrated Check and delivery",
-      "status": "ACTIVE",
+      "status": "COMPLETE",
       "evidence": [
         "PR303 / ceb577338c5058c28d6ba7cfd54fce5f20880184",
         "https://github.com/tuyoisaza/keledon/pull/308 / 37440eb75e18f136fbd3d3c4d69ca397f2a5bc08; Google hybrid TLS implemented; full security assessment remains unfinished",
@@ -83,7 +84,8 @@
         "6fc88491c7b7f1b8e9f1a531675b670a36df6e90",
         "89ad5842e182ff2549d44c5af9b0b6f3899f5a8c",
         "a5ebdb8bcf9e4449ef109a3a21925110265ffff5",
-        "57850c4c4c9e20d6aee2d5bdd2b1688e63ec4614"
+        "57850c4c4c9e20d6aee2d5bdd2b1688e63ec4614",
+        "docs/phdk/lifecycle/20261209-security-maintenance/SEC02_DECISIONS.md"
       ],
       "commitment_ids": [
         "SEC-02"
@@ -132,8 +134,8 @@
     }
   ],
   "next_action": {
-    "kind": "DECISION",
-    "action": "Direct main delivery lacks the PR URL required by PHDK. Resolve publication route for formal closure. Production counts remain a separate prerequisite for retiring legacy readers."
+    "kind": "WORK",
+    "action": "Merge the assessed source review and validate the actual remote revision against the cumulative baseline."
   },
   "sessions_history": [
     {
@@ -221,7 +223,7 @@
       ]
     },
     "SEC-02": {
-      "status": "PENDING",
+      "status": "DONE",
       "evidence": [
         "PR303 / ceb577338c5058c28d6ba7cfd54fce5f20880184",
         "docs/plans/security-maintenance.v1.md: original assessment and crypto obligations remain open",
@@ -234,7 +236,8 @@
         "6fc88491c7b7f1b8e9f1a531675b670a36df6e90",
         "89ad5842e182ff2549d44c5af9b0b6f3899f5a8c",
         "a5ebdb8bcf9e4449ef109a3a21925110265ffff5",
-        "57850c4c4c9e20d6aee2d5bdd2b1688e63ec4614"
+        "57850c4c4c9e20d6aee2d5bdd2b1688e63ec4614",
+        "docs/phdk/lifecycle/20261209-security-maintenance/SEC02_DECISIONS.md"
       ]
     },
     "SEC-03": {
@@ -261,9 +264,7 @@
       ]
     }
   },
-  "unresolved_commitments": [
-    "SEC-02"
-  ],
+  "unresolved_commitments": [],
   "node_owner_choice": {
     "status": "APPROVED",
     "standard": "PHDK_SECURE.md / TECHNICAL_STACK.md",
@@ -298,5 +299,10 @@
     "source_ref": "current-conversation/request_user_input_async/call_7923899a3d71400c9466cdff4e5e19c5/0",
     "quote": "Sí, aplicar estas correcciones (recomendado)",
     "recorded_at": "2026-12-10T07:38:24.172866+00:00"
+  },
+  "publication_authorization": {
+    "source_ref": "current-conversation/owner-answer-to-final-PR-and-merge",
+    "quote": "autorizado",
+    "scope": "Branch, PR and merge to main for SEC-02. No provider, key or database changes."
   }
 }

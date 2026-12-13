@@ -1,3 +1,9 @@
+# SEC-02 | Final source assessment | 5.10.4
+
+[Scope and recovery decisions](SEC02_DECISIONS.md) cover the remaining provider, certificate and key work. The six source categories are reviewed against 4b5818e5. STANDARDS_SYNC CURRENT 5.1.0. STACK_REVIEW_COVERAGE COMPLETE for the source assessment. STACK_SECURITY_STATUS GAPS_FOUND. The dated sections below record prior checkpoints.
+
+The inventory covers 34 uses including three Compose observer connections. Four enforce hybrid transport in source, 25 remain unverified and five are outside asymmetric migration. Zero negotiations verified. Owner-authorized publication includes this assessment through PR. No provider changes, key operations, DB reads or writes, build, local application tests, lint or UAT. Deployment remains unverified. The post-merge receipt is generated separately against remote main.
+
 # Observer authorization | December 12, 2026
 
 Source 57850c4c4c9e20d6aee2d5bdd2b1688e63ec4614. High-impact authorization finding in the optional Compose observer proxy. The prior check trusted user-editable role metadata. The proxy now requires an authenticated user id and the observer role in administrator-managed app_metadata, consistent with both scripts/otel-assign-observer-role scripts. No role assignment was run. Accounts relying on editable or generic roles lose dashboard access. See [Supabase authorization guidance](https://supabase.com/docs/guides/database/postgres/row-level-security).
