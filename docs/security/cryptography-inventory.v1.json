@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "KELEDON",
-  "repository_sha": "6fc88491c7b7f1b8e9f1a531675b670a36df6e90",
+  "repository_sha": "89ad5842e182ff2549d44c5af9b0b6f3899f5a8c",
   "reviewed_at": "2026-12-12",
   "boundaries": [
     {
@@ -98,7 +98,7 @@
       "status": "PQC_IMPLEMENTED",
       "implementation": {
         "source": "services/web/nginx.conf and services/web/Dockerfile",
-        "repository_sha": "6fc88491c7b7f1b8e9f1a531675b670a36df6e90"
+        "repository_sha": "89ad5842e182ff2549d44c5af9b0b6f3899f5a8c"
       },
       "verification": null,
       "exception": null,
@@ -269,7 +269,7 @@
       "status": "PQC_IMPLEMENTED",
       "implementation": {
         "source": "services/api/src/security/google-pqc-transport.ts; cloud/src/security/google-pqc-transport.ts; wired from both llm.service.ts",
-        "repository_sha": "6fc88491c7b7f1b8e9f1a531675b670a36df6e90"
+        "repository_sha": "89ad5842e182ff2549d44c5af9b0b6f3899f5a8c"
       },
       "verification": null,
       "exception": null,
@@ -718,7 +718,7 @@
       "status": "PQC_IMPLEMENTED",
       "implementation": {
         "source": "services/api/src/auth-local/google-oauth.service.ts and cloud/src/auth-local/google-oauth.service.ts",
-        "repository_sha": "6fc88491c7b7f1b8e9f1a531675b670a36df6e90"
+        "repository_sha": "89ad5842e182ff2549d44c5af9b0b6f3899f5a8c"
       },
       "verification": null,
       "exception": null,
@@ -749,7 +749,7 @@
       "status": "PQC_IMPLEMENTED",
       "implementation": {
         "source": "services/api/src/auth-local/google-oauth.service.ts and cloud/src/auth-local/google-oauth.service.ts",
-        "repository_sha": "6fc88491c7b7f1b8e9f1a531675b670a36df6e90"
+        "repository_sha": "89ad5842e182ff2549d44c5af9b0b6f3899f5a8c"
       },
       "verification": null,
       "exception": null,

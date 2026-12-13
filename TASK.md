@@ -1,3 +1,7 @@
+# SEC-02 | 5.10.4 | 2026-12-12
+
+Source 89ad5842e182ff2549d44c5af9b0b6f3899f5a8c. API and Cloud now match Gaxios 6.7.1 string exclusions before allowing direct OAuth HTTPS. Destination validation precedes proxy evaluation. A bare wildcard cannot override a proxy. Both sources matched and parsed. Five package and lock version pairs were checked without application execution. Production routing remains unverified. The maintenance plan limits legacy key work to assessment and a recovery proposal. Actual retirement still requires scoped evidence. Direct main publication cannot supply the PR URL required by the formal verifier.
+
 # SEC-02 | 5.10.3 | December 12, 2026
 
 Source 6fc88491c7b7f1b8e9f1a531675b670a36df6e90. Google OAuth token exchange and signing certificate retrieval use a scoped HTTPS agent in API and Cloud. Browser authorization remains separately unverified. The [Google capability statement](https://cloud.google.com/blog/products/identity-security/pqc-in-plaintext-google-clouds-post-quantum-cryptography-roadmap) covers the two googleapis.com hosts. The inventory now records 31 uses, four implemented hybrid paths, zero verified, 22 unverified and five outside asymmetric migration.
