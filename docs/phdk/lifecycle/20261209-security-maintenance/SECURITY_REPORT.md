@@ -1,3 +1,9 @@
+# Observer authorization | December 12, 2026
+
+Source 57850c4c4c9e20d6aee2d5bdd2b1688e63ec4614. High-impact authorization finding in the optional Compose observer proxy. The prior check trusted user-editable role metadata. The proxy now requires an authenticated user id and the observer role in administrator-managed app_metadata, consistent with both scripts/otel-assign-observer-role scripts. No role assignment was run. Accounts relying on editable or generic roles lose dashboard access. See [Supabase authorization guidance](https://supabase.com/docs/guides/database/postgres/row-level-security).
+
+The local [GoTrue v2.177.0 route](https://github.com/supabase/auth/blob/v2.177.0/internal/api/api.go) is /user on supabase-auth:9999. Hosted gateway calls retain /auth/v1/user. Authentication rejects redirects. Dashboard redirects are bounded to the same origin. Source syntax and diff reviewed. No application execution, identity lookup, UAT or provider operation. Production behavior remains unverified.
+
 # Compose security review | 2026-12-12
 
 Source a5ebdb8bcf9e4449ef109a3a21925110265ffff5. These five alternate Compose descriptors are distinct from Railway. No provider setting, database, secret, volume or running container was changed. Application packages remain 5.10.4.

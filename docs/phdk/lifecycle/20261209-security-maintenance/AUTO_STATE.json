@@ -41,7 +41,7 @@
     "product_files_pending": 0,
     "standards_files_pending": 0,
     "nonprogress_cycles": 0,
-    "last_verified_main": "52c4aedf86fb8b90d32f8bbdb56528e12e4aaccf",
+    "last_verified_main": "34b10db4c6705b284aec17496dbf37e166a77892",
     "last_merged_pr": "https://github.com/tuyoisaza/keledon/pull/308",
     "allowance_source": "UNKNOWN: no host allowance telemetry"
   },
@@ -53,7 +53,8 @@
     "security": "5.10.4 OAuth direct-route policy reconciled with Gaxios 6.7.1. Four implemented hybrid uses, zero verified, 22 unknown, five N/A.",
     "delivery": "5.10.2 and runtime 0.0.2 published through 32f6f49293285aaf2f3b938dcf7c2619a548c705. Direct main push. Formal PR gate unavailable.",
     "genesys": "Runtime 0.0.2 TS and JS parsed. Direct HTTPS only, no redirects, stale session guards. No runtime verification.",
-    "compose": "Five alternate Compose files reviewed and scoped YAML changes verified. No container execution."
+    "compose": "Five alternate Compose files reviewed and scoped YAML changes verified. No container execution.",
+    "observer": "Observer access now requires server-managed claims. Local direct GoTrue path corrected. Static only."
   },
   "milestones": [
     {
@@ -81,7 +82,8 @@
         "32f6f49293285aaf2f3b938dcf7c2619a548c705",
         "6fc88491c7b7f1b8e9f1a531675b670a36df6e90",
         "89ad5842e182ff2549d44c5af9b0b6f3899f5a8c",
-        "a5ebdb8bcf9e4449ef109a3a21925110265ffff5"
+        "a5ebdb8bcf9e4449ef109a3a21925110265ffff5",
+        "57850c4c4c9e20d6aee2d5bdd2b1688e63ec4614"
       ],
       "commitment_ids": [
         "SEC-02"
@@ -231,7 +233,8 @@
         "docs/phdk/lifecycle/20261209-security-maintenance/68-secure/HANDOFF.md",
         "6fc88491c7b7f1b8e9f1a531675b670a36df6e90",
         "89ad5842e182ff2549d44c5af9b0b6f3899f5a8c",
-        "a5ebdb8bcf9e4449ef109a3a21925110265ffff5"
+        "a5ebdb8bcf9e4449ef109a3a21925110265ffff5",
+        "57850c4c4c9e20d6aee2d5bdd2b1688e63ec4614"
       ]
     },
     "SEC-03": {
