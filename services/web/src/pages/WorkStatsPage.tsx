@@ -1,3 +1,4 @@
+import { readSessionMetrics } from '@/lib/session-metrics';
 import { useState, useEffect } from 'react';
 import { Phone, Clock, TrendingUp, Users, Target, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -47,7 +48,7 @@ export default function WorkStatsPage() {
                 setTotalCalls(sessions.length);
 
                 const totalDuration = sessions.reduce((sum, s) => {
-                    const metadata = s.metadata ? JSON.parse(s.metadata) : {};
+                    const metadata = readSessionMetrics(s.metadata);
                     return sum + (metadata.duration || 0);
                 }, 0);
                 setAvgHandleTime(sessions.length > 0 ? Math.round(totalDuration / sessions.length) : 0);
@@ -59,11 +60,11 @@ export default function WorkStatsPage() {
                 setEscalationRate(sessions.length > 0 ? Math.round((escalated / sessions.length) * 100) : 0);
 
                 if (user.role === 'superadmin' || user.role === 'admin' || user.role === 'coordinator') {
-                    const agentMap: Record<string, AgentStats> = {};
+                    const agentMap: Record<string, AgentStats> = Object.create(null);
 
                     sessions.forEach(s => {
                         const agentName = s.user?.name || 'Unknown';
-                        const metadata = s.metadata ? JSON.parse(s.metadata) : {};
+                        const metadata = readSessionMetrics(s.metadata);
                         if (!agentMap[agentName]) {
                             agentMap[agentName] = {
                                 name: agentName,

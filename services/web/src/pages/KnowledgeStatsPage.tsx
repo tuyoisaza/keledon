@@ -1,3 +1,4 @@
+import { readSessionMetrics } from '@/lib/session-metrics';
 import { useState, useEffect } from 'react';
 import { Brain, Target, AlertTriangle, TrendingUp, Zap, HelpCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -47,14 +48,14 @@ export default function KnowledgeStatsPage() {
                 setTotalSessions(sessions.length);
 
                 const confidenceSum = sessions.reduce((sum, s) => {
-                    const metadata = s.metadata ? JSON.parse(s.metadata) : {};
+                    const metadata = readSessionMetrics(s.metadata);
                     return sum + (metadata.confidence || 0);
                 }, 0);
                 const avgConf = sessions.length > 0 ? Math.round((confidenceSum / sessions.length) * 100) : 0;
 
                 const completed = sessions.filter(s => s.status === 'completed').length;
                 const noIntent = sessions.filter(s => {
-                    const metadata = s.metadata ? JSON.parse(s.metadata) : {};
+                    const metadata = readSessionMetrics(s.metadata);
                     return !metadata.intent || metadata.intent === 'unknown';
                 }).length;
 
@@ -65,9 +66,9 @@ export default function KnowledgeStatsPage() {
                 setContainmentRate(contRate);
                 setFallbackRate(fallRate);
 
-                const intentMap: Record<string, IntentStat> = {};
+                const intentMap: Record<string, IntentStat> = Object.create(null);
                 sessions.forEach(s => {
-                    const metadata = s.metadata ? JSON.parse(s.metadata) : {};
+                    const metadata = readSessionMetrics(s.metadata);
                     const intent = metadata.intent || 'unknown';
                     if (!intentMap[intent]) {
                         intentMap[intent] = {
@@ -94,7 +95,7 @@ export default function KnowledgeStatsPage() {
 
                 const gapSessions = sessions
                     .filter(s => {
-                        const metadata = s.metadata ? JSON.parse(s.metadata) : {};
+                        const metadata = readSessionMetrics(s.metadata);
                         return (metadata.confidence || 0) < 0.6 || s.status === 'escalated';
                     })
                     .slice(0, 10);
@@ -233,7 +234,7 @@ export default function KnowledgeStatsPage() {
                             </thead>
                             <tbody>
                                 {gaps.map((session, i) => {
-                                    const metadata = session.metadata ? JSON.parse(session.metadata) : {};
+                                    const metadata = readSessionMetrics(session.metadata);
                                     return (
                                         <tr key={i} className="border-b border-border hover:bg-muted/50">
                                             <td className="px-5 py-3 font-mono text-sm text-muted-foreground">

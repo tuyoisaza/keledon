@@ -1,3 +1,8 @@
+# 5.10.5 - 2026-12-25
+- Normalize persisted session analytics metadata consistently across Dashboard, Live Sessions, History, Work Stats and Knowledge Stats. Malformed JSON, null, incompatible fields and non-finite values no longer break the table or numeric reductions.
+- Preserve the existing missing-value display defaults and metric formulas; zero fallback is not evidence of measured duration or confidence. Intent and grouping names cannot collide with inherited object properties.
+- Regression fixtures authored; owner policy permits static source and version checks only. No local application tests, build, lint, production access or UAT performed.
+
 # 5.10.4 - 2026-12-12
 - Align Google OAuth direct-route exceptions with Gaxios 6.7.1. Honor exact host, origin, URL and dot-prefixed domain rules after destination validation. A standalone wildcard no longer bypasses an enforced proxy. Hybrid TLS and redirect denial remain mandatory.
 

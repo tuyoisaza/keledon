@@ -1,3 +1,4 @@
+import { readSessionMetrics } from '@/lib/session-metrics';
 import { useCallback, useState, useEffect } from 'react';
 import { getCompanies, getUsers, getSessions } from '@/lib/crud-api';
 import { Filter, RefreshCw, History } from 'lucide-react';
@@ -135,7 +136,7 @@ export default function SessionsHistoryPage() {
                             const sessionUser = session.user;
                             const userName = sessionUser?.name || t('sessions.unknownUser');
                             const status = session.status || 'unknown';
-                            const metadata = session.metadata ? JSON.parse(session.metadata) : {};
+                            const metadata = readSessionMetrics(session.metadata);
                             return (
                                 <tr key={session.id} className="border-b border-border hover:bg-muted/50">
                                     <td className="px-4 py-3 font-mono text-sm">{session.id.slice(0, 8)}</td>
