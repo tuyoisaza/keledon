@@ -1,3 +1,9 @@
+# Session analytics resilience | 5.10.5 candidate | 2026-12-25
+
+Owner's overnight development request, isolated patch from main a5d7027. Dashboard already guarded some aggregate metadata reads but still parsed the recent table without protection. Live/History/Work/Knowledge Stats repeated unguarded parsing. Shared presentation-boundary reader prevents malformed/null metadata from aborting a row or calculation; finite numeric duration and bounded confidence are required, and unknown intent remains literal text. Group dictionaries have no inherited keys. No backend contract, customer data, access, provider, network, payment or deployment changes.
+
+Static checks only as required by KELEDON owner policy. Regression fixture covers absent, malformed, null, non-object, invalid individual fields and prototype-like intent. UAT NOT RUN (owner opt-in); next acceptance uses authorized synthetic session records and verifies the five screens retain normal rows and existing missing-value defaults. Date-range behavior and metric definitions are unchanged. Scoped branch/PR only; no merge, tag or installer publishing. Prior security milestone records below are preserved, not reopened.
+
 # SEC-02 | Final source assessment | 5.10.4
 
 [Scope and recovery decisions](docs/phdk/lifecycle/20261209-security-maintenance/SEC02_DECISIONS.md) cover the remaining provider, certificate and key work. The six source categories are reviewed against 4b5818e5. STANDARDS_SYNC CURRENT 5.1.0. STACK_REVIEW_COVERAGE COMPLETE for the source assessment. STACK_SECURITY_STATUS GAPS_FOUND. The dated sections below record prior checkpoints.

@@ -1,3 +1,4 @@
+import { readSessionMetrics } from '@/lib/session-metrics';
 import { useCallback, useState, useEffect } from 'react';
 import { Phone, CheckCircle, AlertTriangle, Clock, Building2, LayoutGrid, Trash2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -16,18 +17,6 @@ interface DashboardAggregate {
     escalated: number;
     totalDuration: number;
     count: number;
-}
-
-function sessionDuration(metadata?: string): number {
-    if (!metadata) return 0;
-    try {
-        const parsed: unknown = JSON.parse(metadata);
-        if (typeof parsed !== 'object' || parsed === null || !('duration' in parsed)) return 0;
-        const duration = parsed.duration;
-        return typeof duration === 'number' && Number.isFinite(duration) && duration > 0 ? duration : 0;
-    } catch {
-        return 0;
-    }
 }
 
 const statusStyles: Record<string, string> = {
@@ -78,7 +67,7 @@ export default function DashboardPage() {
 
     const calculateAggregation = useCallback((data: Session[], role: string) => {
         if (role === 'superadmin') {
-            const groups: Record<string, DashboardAggregate> = {};
+            const groups: Record<string, DashboardAggregate> = Object.create(null);
 
             data.forEach(s => {
                 const companyName = s.team?.brand?.company?.name || t('dashboard.unknownClient');
@@ -96,13 +85,13 @@ export default function DashboardPage() {
                 if (s.status === 'active') groups[companyName].active++;
                 if (s.status === 'completed') groups[companyName].completed++;
                 if (s.status === 'escalated') groups[companyName].escalated++;
-                groups[companyName].totalDuration += sessionDuration(s.metadata);
+                groups[companyName].totalDuration += readSessionMetrics(s.metadata).duration;
             });
 
             setAggregatedData(Object.values(groups));
 
         } else if (role === 'admin' || role === 'coordinator') {
-            const groups: Record<string, DashboardAggregate> = {};
+            const groups: Record<string, DashboardAggregate> = Object.create(null);
 
             data.forEach(s => {
                 const brandName = s.team?.brand?.name || t('dashboard.unknownBrand');
@@ -125,7 +114,7 @@ export default function DashboardPage() {
                 if (s.status === 'active') groups[key].active++;
                 if (s.status === 'completed') groups[key].completed++;
                 if (s.status === 'escalated') groups[key].escalated++;
-                groups[key].totalDuration += sessionDuration(s.metadata);
+                groups[key].totalDuration += readSessionMetrics(s.metadata).duration;
             });
 
             setAggregatedData(Object.values(groups));
@@ -312,7 +301,7 @@ export default function DashboardPage() {
                             ) : sessions.length === 0 ? (
                                 <tr><td colSpan={6} className="text-center py-8 text-muted-foreground">{t('dashboard.noSessionsToday')}</td></tr>
                             ) : sessions.slice(0, 5).map((session) => {
-                                const metadata = session.metadata ? JSON.parse(session.metadata) : {};
+                                const metadata = readSessionMetrics(session.metadata);
                                 return (
                                     <tr key={session.id} className="border-b border-border hover:bg-muted/50 transition-colors">
                                         <td className="px-4 py-3 text-sm font-medium">
