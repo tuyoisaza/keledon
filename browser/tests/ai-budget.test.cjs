@@ -50,6 +50,7 @@ const common={Injectable:decorator,Logger:class {log(value){logs.push(value)}war
  const {TTSService}=load('../../services/api/src/tts/tts.service.ts',{
   '@nestjs/common':common,'../mvp/mvp-store.service':{MvpStoreService:class{}},'../prisma/prisma.service':{PrismaService:class{}},'../version':{getApiVersion:()=> 'test'},
   '../llm/runtime-ai-budget':{runtimeAiBudget:new RuntimeAiBudget()},
+  './openai-speech-readiness':load('../../services/api/src/tts/openai-speech-readiness.ts'),
   './tts-http-providers':load('../../services/api/src/tts/tts-http-providers.ts',{
    './tts-language':{detectLanguage:()=> 'en'},'./tts-utils':{estimateDuration:()=>1},
   },{fetch:async (url,options)=>{fetches++;fetchOptions=options;assert.equal(url,'https://tenant.invalid/v1/audio/speech');return new Response(Buffer.from('synthetic-audio'));}}),

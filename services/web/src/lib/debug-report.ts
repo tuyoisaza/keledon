@@ -29,6 +29,7 @@ type SafeBackendSummary = {
   databaseStatus: string;
   migrationStatus: string;
   providers: Record<string, string>;
+  openAiSpeechReadiness: 'retirement_announced' | 'retirement_date_reached' | 'incompatible_transport' | 'unverified' | 'protected' | 'unavailable';
   featureFlags: Record<string, boolean>;
   meteredUsage:
     | {
@@ -156,8 +157,15 @@ export const debugCapture = {
       })() : {}),
     } : { status: rawUsage.status === 'protected' ? 'protected' as const : 'unavailable' as const };
     const safeStatus = (status: unknown) => typeof status === 'string' && /^(healthy|degraded|unhealthy|present|unavailable)$/.test(status) ? status : 'unavailable';
+    const rawSpeechReadiness = data.openAiSpeechReadiness && typeof data.openAiSpeechReadiness === 'object'
+      ? data.openAiSpeechReadiness as Record<string, unknown> : {};
+    const speechStatus = rawSpeechReadiness.status;
+    const openAiSpeechReadiness = speechStatus === 'retirement_announced' || speechStatus === 'retirement_date_reached' ||
+      speechStatus === 'incompatible_transport' || speechStatus === 'unverified' || speechStatus === 'protected'
+      ? speechStatus : 'unavailable';
     backendSummary = {
       status: safeStatus(data.status),
+      openAiSpeechReadiness,
       databaseStatus: safeStatus(database.status),
       migrationStatus: safeStatus(database.migrations),
       providers: Object.fromEntries(['anthropic', 'deepgram', 'elevenlabs', 'google', 'ollama', 'openai', 'speaches', 'kokoro'].map(provider => [provider, metered[provider] === 'configured' ? 'configured' : 'not_configured'])),
@@ -358,6 +366,7 @@ export function getDebugInfo(context: SafeAuthContext = {}): string {
     `DB provider: ${diagnosticsAuthorized ? 'PostgreSQL/Prisma; connection details withheld' : 'Not exposed to this user'}`,
     `Safe backend diagnostics: ${diagnosticsAuthorized && backendSummary ? `status=${backendSummary.status} database=${backendSummary.databaseStatus} migrations=${backendSummary.migrationStatus}` : 'Unavailable or protected'}`,
     `Metered provider process-environment configuration (tenant credentials not enumerated): ${diagnosticsAuthorized && backendSummary ? Object.entries(backendSummary.providers).map(([provider, status]) => `${provider}=${status}`).join(', ') : 'Unavailable or protected'}`,
+    `OpenAI Audio Speech model readiness (global setting only; provider selection and availability not verified): ${diagnosticsAuthorized && context.user?.role === 'superadmin' && backendSummary ? `${backendSummary.openAiSpeechReadiness}${backendSummary.openAiSpeechReadiness === 'retirement_announced' || backendSummary.openAiSpeechReadiness === 'retirement_date_reached' ? ' (announced date: 2027-01-06)' : ''}` : 'Unavailable or protected'}`,
     '',
     `Recent frontend logs (${recentEvents.length} of ${visibleEvents.length} available; maximum 100):`,
     recentLogLines,

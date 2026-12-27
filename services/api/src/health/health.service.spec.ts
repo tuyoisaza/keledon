@@ -55,9 +55,13 @@ describe('HealthService diagnostics', () => {
 
     const adminHealth = await guardedService.getDeepHealth('actor-admin');
     expect(adminHealth.meteredUsage).toEqual({ status: 'protected' });
+    expect(adminHealth.openAiSpeechReadiness).toEqual({ status: 'protected' });
     role = 'superadmin';
     const superadminHealth = await guardedService.getDeepHealth('actor-root');
     expect(superadminHealth.meteredUsage.status).toBe('measured');
+    expect(superadminHealth.openAiSpeechReadiness).toMatchObject({
+      scope: 'global_audio_speech_model_only', providerSelection: 'not_assessed', probeCallsMade: 0,
+    });
     expect(superadminHealth.featureFlags).toEqual({ realAuth: true });
     expect(guardedPrisma.user.findUnique).toHaveBeenNthCalledWith(2, {
       where: { id: 'actor-root' },
