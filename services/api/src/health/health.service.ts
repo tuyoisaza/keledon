@@ -6,6 +6,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { EndpointDiagnosticsRegistry } from './endpoint-diagnostics.registry';
 import { getApiVersion } from '../version';
 import { runtimeAiBudget } from '../llm/runtime-ai-budget';
+import { getOpenAiSpeechReadiness } from '../tts/openai-speech-readiness';
 
 export type DiagnosticProbeMode =
   'safe_read' | 'validation_only' | 'dry_run' | 'manual_only';
@@ -151,6 +152,9 @@ export class HealthService {
         tenantProviderCredentials: 'not_enumerated',
       },
       meteredUsage,
+      openAiSpeechReadiness: currentActorRole === 'superadmin'
+        ? getOpenAiSpeechReadiness(process.env.OPENAI_TTS_MODEL)
+        : { status: 'protected' as const },
       featureFlags: { ...featureFlags },
       latestSafeProbes: this.probeHistory.map((probe) => ({ ...probe })),
       endpointDiagnostics: this.endpointRegistry.list(),

@@ -1,3 +1,8 @@
+# 5.10.6 - 2026-12-26
+- Expose a superadmin-only OpenAI Audio Speech model-retirement configuration status in deep health and the sanitized copied diagnostics. Announced shutdown date is January 6, 2027; no provider availability or selection is inferred.
+- Refuse Realtime model names on the incompatible Audio Speech transport in API and retained Cloud; do not automatically substitute models, voices or providers. Existing Audio Speech defaults and explicit overrides remain unchanged.
+- Candidate patch on 5.10.4 main; independent 5.10.5 draft remains untouched. Source/static review only; regression fixtures authored, NOT RUN. No UAT, deployment or provider calls.
+
 # 5.10.4 - 2026-12-12
 - Align Google OAuth direct-route exceptions with Gaxios 6.7.1. Honor exact host, origin, URL and dot-prefixed domain rules after destination validation. A standalone wildcard no longer bypasses an enforced proxy. Hybrid TLS and redirect denial remain mandatory.
 

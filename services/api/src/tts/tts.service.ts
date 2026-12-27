@@ -3,6 +3,7 @@ import { runtimeAiBudget } from '../llm/runtime-ai-budget';
 import { Injectable } from '@nestjs/common';
 import { EventEmitter } from 'events';
 import { Readable } from 'stream';
+import { INCOMPATIBLE_OPENAI_SPEECH_MODEL, isOpenAiRealtimeModel, resolveOpenAiSpeechModel } from './openai-speech-readiness';
 import { MvpStoreService } from '../mvp/mvp-store.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { getApiVersion } from '../version';
@@ -480,6 +481,10 @@ export class TTSService {
       return { error: 'OPENAI_API_KEY not configured' };
     }
 
+    const configuredModel = resolveOpenAiSpeechModel(process.env.OPENAI_TTS_MODEL);
+    if (isOpenAiRealtimeModel(configuredModel))
+      return { error: INCOMPATIBLE_OPENAI_SPEECH_MODEL };
+
     try {
       const { OpenAI } = await import('openai');
       const openai = new OpenAI({ apiKey, timeout: 30000, maxRetries: 0 });
@@ -494,7 +499,7 @@ export class TTSService {
         | 'onyx'
         | 'sage'
         | 'shimmer';
-      const model = (process.env.OPENAI_TTS_MODEL || 'tts-1') as
+      const model = configuredModel as
         'tts-1' | 'tts-1-hd' | 'gpt-4o-mini-tts';
 
       const response = await openai.audio.speech.create({

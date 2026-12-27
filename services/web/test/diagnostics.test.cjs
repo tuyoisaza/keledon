@@ -66,7 +66,7 @@ test('report capture never stores private messages or request URLs and handles c
   for(const required of ['=== PHDK Debug Diagnostics Report ===','Project: KELEDON','Version: v5.1.11','Git SHA: abcdef123456','Build: 2026-10-13T00:00:00.000Z','Route: /management/users/[redacted]','User ID: user-123','Role: admin','API: api.example.test','Recent failed API requests','status=401 correlation=req-1234.abcd','Last endpoint probe: Unavailable'])assert.ok(copied.includes(required),required);
   assert.equal(copied.includes('Bearer'),false);reject=false;copied='';assert.equal(await api.copyDebugReport(),true);assert.ok(copied.includes('User ID: Not authenticated'));assert.ok(!copied.includes('user-123'));reject=true;assert.equal(await api.copyDebugReport(),false);
   api.debugCapture.setEndpointDiagnostics([{id:'health.deep',method:'GET',path:'/health/deep',expectedStatuses:[200],sanitizedRequestExample:null,sanitizedSuccessExample:{status:'healthy',key:'private-secret',url:'https://private.example'},sanitizedErrorExamples:[{statusCode:403,message:'Forbidden'}]}]);
-  api.debugCapture.setBackendSummary({status:'healthy',database:{status:'healthy',migrations:'present'},meteredProviders:{deepgram:'configured',openai:'not_configured',anthropic:'configured',secretProvider:'private'},featureFlags:{realAuth:true,realStt:false,realTts:true,rpa:false,otel:true,vectorStore:true,secretFlag:'private'},meteredUsage:{status:'measured',windowMinutes:60,elapsedMinutes:12,calls:12,failures:3,retryCountLastCall:0,lastCall:{provider:'openai',at:'2026-10-13T00:00:00.000Z',success:false,retryCount:0,failureCode:'AI_PROVIDER_CALL_FAILED',correlationId:'req_0123456789abcdef0123456789abcdef'},providers:[{provider:'openai',calls:5,failures:2},{provider:'deepgram',calls:7,failures:1},{provider:'secret-provider',calls:1,failures:1}],requestBudget:{calls:13,actors:2,perActorLimit:120,totalLimit:10000,actorCardinalityLimit:5000},killSwitches:{ai:true,voice:false},automaticRetriesEnabled:false}});
+  api.debugCapture.setBackendSummary({status:'healthy',database:{status:'healthy',migrations:'present'},meteredProviders:{deepgram:'configured',openai:'not_configured',anthropic:'configured',secretProvider:'private'},featureFlags:{realAuth:true,realStt:false,realTts:true,rpa:false,otel:true,vectorStore:true,secretFlag:'private'},openAiSpeechReadiness:{status:'retirement_announced',model:'private-model-value'},meteredUsage:{status:'measured',windowMinutes:60,elapsedMinutes:12,calls:12,failures:3,retryCountLastCall:0,lastCall:{provider:'openai',at:'2026-10-13T00:00:00.000Z',success:false,retryCount:0,failureCode:'AI_PROVIDER_CALL_FAILED',correlationId:'req_0123456789abcdef0123456789abcdef'},providers:[{provider:'openai',calls:5,failures:2},{provider:'deepgram',calls:7,failures:1},{provider:'secret-provider',calls:1,failures:1}],requestBudget:{calls:13,actors:2,perActorLimit:120,totalLimit:10000,actorCardinalityLimit:5000},killSwitches:{ai:true,voice:false},automaticRetriesEnabled:false}});
   api.debugCapture.recordEvent({kind:'action',level:'info',endpoint:'/health/deep',method:'POST',status:200,durationMs:7,correlationId:'diag-1234',stage:'probe',outcome:'pass',diagnosticId:'health.deep',expectedStatus:200});
   reject=false;copied='';assert.equal(await api.copyDebugReport({isAuthenticated:true,user:{role:'admin'}}),true);
   assert.ok(copied.includes('id=health.deep method=POST path=/health/deep expected=200 actual=200 latencyMs=7 correlation=diag-1234'));
@@ -79,6 +79,10 @@ test('report capture never stores private messages or request URLs and handles c
   assert.ok(copied.includes('perActorLimit=120/hour totalLimit=10000/hour actorCardinalityLimit=5000/hour aiKillSwitch=active voiceKillSwitch=inactive automaticRetries=disabled'));
   assert.ok(!copied.includes('secret-provider'));assert.ok(!copied.includes('secretFlag'));
   assert.ok(!copied.includes('private-secret'));assert.ok(!copied.includes('private.example'));assert.ok(!copied.includes('secretProvider'));
+  assert.ok(copied.includes('provider selection and availability not verified): Unavailable or protected'));
+  copied='';assert.equal(await api.copyDebugReport({isAuthenticated:true,user:{role:'superadmin'}}),true);
+  assert.ok(copied.includes('provider selection and availability not verified): retirement_announced (announced date: 2027-01-06)'));
+  assert.ok(!copied.includes('private-model-value'));
   copied='';assert.equal(await api.copyDebugReport({isAuthenticated:true,user:{id:'user-2',role:'user'}}),true);
   assert.ok(copied.includes('Safe backend diagnostics: Unavailable or protected'));
   assert.ok(copied.includes('Last endpoint probe: Unavailable (no authorized probe result)'));
@@ -87,6 +91,10 @@ test('report capture never stores private messages or request URLs and handles c
   assert.ok(copied.includes('Safe backend diagnostics: Unavailable or protected'));
   assert.ok(!copied.includes('deepgram=configured'));assert.ok(!copied.includes('id=health.deep'));
   api.debugCapture.setDebugMode(true);
+  api.debugCapture.setBackendSummary({openAiSpeechReadiness:{status:'synthetic-private-status'}});
+  copied='';assert.equal(await api.copyDebugReport({isAuthenticated:true,user:{role:'superadmin'}}),true);
+  assert.ok(copied.includes('provider selection and availability not verified): unavailable'));
+  assert.ok(!copied.includes('synthetic-private-status'));
   api.debugCapture.stopCapture();assert.equal(window.fetch,original);assert.equal(listeners.size,0);
 });
 test('web/legacy shared diagnostics behavior stays aligned across separate service contexts',()=>{
